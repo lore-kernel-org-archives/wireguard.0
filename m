@@ -2,53 +2,51 @@ Received: from lists.zx2c4.com (lists.zx2c4.com [165.227.139.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30124606A32F
-	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 09:54:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 403B1606A32F
+	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 10:08:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=badcode.im header.i=@badcode.im header.a=rsa-sha256 header.s=dkim header.b=TJsi6xOc
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=VYj4Dliy
 Received: 
-	by lists.zx2c4.com (OpenSMTPD) with ESMTP id bd5ae07d;
-	Sat, 19 Dec 2026 09:00:15 +0000 (UTC)
-Received: from badcode.im (badcode.im [185.185.58.180])
- by lists.zx2c4.com (OpenSMTPD) with ESMTPS id dd37b1cf
- (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
+	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 580b7694;
+	Sat, 19 Dec 2026 09:01:17 +0000 (UTC)
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com
+ [111.22.67.137])
+ by lists.zx2c4.com (OpenSMTPD) with ESMTP id 763eedfe
  for <wireguard@lists.zx2c4.com>;
- Tue, 10 Nov 2026 18:04:56 +0000 (UTC)
+ Thu, 12 Nov 2026 02:30:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=cmss.chinamobile.com; s=default; l=0;
+ h=from:subject:message-id:to:cc:mime-version;
+ bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+ b=VYj4DliyMQ4bzc2JVPNp3ba7I66E3rTO8N2X7pTWuWwOckkzH2Qp7HaJfR2awzOTKW5DqKfeN+9Yu
+ jiulTiXtCL5zlfLUQG1Ekkreh3tlVuwlKolVMn+vS1peZ6NLmCOZbpQh8o64laswr2HV3LCx/NrCP9
+ 835UCkorNJAgc81k=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG: 00000000
+Received: from spf.mail.chinamobile.com (unknown[10.188.0.87])
+ by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46af524bf5d9-7c59f;
+ Thu, 12 Nov 2026 10:30:23 +0800 (CST)
+X-RM-TRANSID: 2ee46af524bf5d9-7c59f
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG: 00000000
+Received: from devin-VMware-Virtual-Platform (unknown[10.55.1.72])
+ by rmsmtp-syy-appsvr03-12003 (RichMail) with SMTP id 2ee36af524bdef0-ee27f;
+ Thu, 12 Nov 2026 10:30:23 +0800 (CST)
+X-RM-TRANSID: 2ee36af524bdef0-ee27f
+From: Zhu Jun <zhujun2@cmss.chinamobile.com>
+To: Jason@zx2c4.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, wireguard@lists.zx2c4.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Zhu Jun <zhujun2@cmss.chinamobile.com>
+Subject: [PATCH] wireguard: Mark concurrent accesses to reused indices
+Date: Thu, 12 Nov 2026 10:30:22 +0800
+Message-ID: <20261112023022.118119-1-zhujun2@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.51.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=badcode.im; s=dkim;
- t=1794333893;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=tFC1/zd3nxHzjRH04sJaqyMgJFbd+VOxt+WEsgK8g+o=;
- b=TJsi6xOcL7o4hwcc+kzuVE5bejYXgRcJ56IqTxiEJnkvpCQEfNnQ+wXZ1INo/lfio0uaxk
- 0CjGdfdsqxuDUDBMWcJPaUXpfmBi65HVJLkHu7I4ssBLlDSfMko98bj2pQjxtcrOJJ1/Fj
- mPrOMkD0Of9bJDFCD9W/OnXzz+p6Zs2joWHLgewA1lrkXGuHHSKHkssZuhf41M8SUGceR3
- xmEKgJDBw5U/ZI/c1n/9IeqkbifTD60Dwik7rGV2Dw4j9oEsRJmkb8I6eqaCYJFOe2L/i1
- c8KQdPaMZ1LI+glSD3hv680+D6/YjduxBUb/tkzaKNVyTCV2ifQmBDJ6NkPnEg==
-Authentication-Results: badcode.im;
-	auth=pass smtp.mailfrom=alex@badcode.im
-Date: Tue, 10 Nov 2026 18:04:51 +0000
-From: alex@badcode.im
-To: "Jason A. Donenfeld" <Jason@zx2c4.com>
-Cc: wireguard@lists.zx2c4.com, netdev@vger.kernel.org, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net 1/2] wireguard: account peer and allowedips
- allocations to memcg
-In-Reply-To: <avNM9dfdW1uULJUf@zx2c4.com>
-References: <20261105141006.95083-1-alex@badcode.im>
- <20261105141006.95083-2-alex@badcode.im> <avNM9dfdW1uULJUf@zx2c4.com>
-Message-ID: <a979d36bb97608275f9f8884764afd41@badcode.im>
-X-Sender: alex@badcode.im
-Content-Type: text/plain; charset=UTF-8;
- format=flowed
 Content-Transfer-Encoding: 8bit
-X-Spamd-Bar: +
-X-Mailman-Approved-At: Sat, 19 Dec 2026 09:00:11 +0000
+X-Mailman-Approved-At: Sat, 19 Dec 2026 09:01:15 +0000
 X-BeenThere: wireguard@lists.zx2c4.com
 X-Mailman-Version: 2.1.30rc1
 Precedence: list
@@ -59,87 +57,68 @@ List-Help: <mailto:wireguard-request@lists.zx2c4.com?subject=help>
 List-Subscribe: <https://lists.zx2c4.com/mailman/listinfo/wireguard>,
  <mailto:wireguard-request@lists.zx2c4.com?subject=subscribe>
 Sender: "WireGuard" <wireguard-bounces@lists.zx2c4.com>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Yes, it is the documented expectation for long-lived objects whose
-allocation userspace can trigger. 
-Documentation/core-api/memory-allocation.rst
-says:
+Removing a handshake entry from the index table does not wait for RCU
+readers that already found it. Reinserting the entry assigns a new index
+while those readers may still compare the old entry's index, which KCSAN
+reports as a data race.
 
-     Untrusted allocations triggered from userspace should be a subject
-     of kmem accounting and must have __GFP_ACCOUNT bit set.
+Use WRITE_ONCE() for index reassignment and READ_ONCE() for index
+comparisons in the table walks. Keep the existing RCU lifetime protection
+and locked collision check.
 
-Most hardware drivers don't need it because their allocations are sized
-by the hardware, not by userspace. Virtual devices configured over
-netlink from inside a user namespace are a different case, and the core
-stack has been converted for that reason. For example:
+OpenAI Codex assisted with analysis and patch preparation.
 
-     6126891c6d4f ("memcg: enable accounting for IP address and 
-routing-related objects")
-     c948f51c1654 ("memcg: enable accounting for net_device and Tx/Rx 
-queues")
-     a89893dd7b08 ("memcg: enable accounting for VLAN group array")
-     961c6136359e ("net: enable memcg accounting for veth queues")
-     33758c891479 ("memcg: enable accounting for nft objects")
+Fixes: e7096c131e51 ("net: WireGuard secure network tunnel")
+Signed-off-by: Zhu Jun <zhujun2@cmss.chinamobile.com>
+---
+ drivers/net/wireguard/peerlookup.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-and more recently:
+diff --git a/drivers/net/wireguard/peerlookup.c b/drivers/net/wireguard/peerlookup.c
+index 99651a86ac95..c8d943711a6a 100644
+--- a/drivers/net/wireguard/peerlookup.c
++++ b/drivers/net/wireguard/peerlookup.c
+@@ -129,11 +129,11 @@ __le32 wg_index_hashtable_insert(struct index_hashtable *table,
+ 
+ search_unused_slot:
+ 	/* First we try to find an unused slot, randomly, while unlocked. */
+-	entry->index = (__force __le32)get_random_u32();
++	WRITE_ONCE(entry->index, (__force __le32)get_random_u32());
+ 	hlist_for_each_entry_rcu_bh(existing_entry,
+ 				    index_bucket(table, entry->index),
+ 				    index_hash) {
+-		if (existing_entry->index == entry->index)
++		if (READ_ONCE(existing_entry->index) == entry->index)
+ 			/* If it's already in use, we continue searching. */
+ 			goto search_unused_slot;
+ 	}
+@@ -145,7 +145,7 @@ __le32 wg_index_hashtable_insert(struct index_hashtable *table,
+ 	hlist_for_each_entry_rcu_bh(existing_entry,
+ 				    index_bucket(table, entry->index),
+ 				    index_hash) {
+-		if (existing_entry->index == entry->index) {
++		if (READ_ONCE(existing_entry->index) == entry->index) {
+ 			spin_unlock_bh(&table->lock);
+ 			/* If it was stolen, we start over. */
+ 			goto search_unused_slot;
+@@ -208,7 +208,7 @@ wg_index_hashtable_lookup(struct index_hashtable *table,
+ 	rcu_read_lock_bh();
+ 	hlist_for_each_entry_rcu_bh(iter_entry, index_bucket(table, index),
+ 				    index_hash) {
+-		if (iter_entry->index == index) {
++		if (READ_ONCE(iter_entry->index) == index) {
+ 			if (likely(iter_entry->type & type_mask))
+ 				entry = iter_entry;
+ 			break;
+-- 
+2.51.0
 
-     1beb81947eb4 ("net/sched: account classifier filter allocations to 
-memcg")
-     b0057c68df71 ("xsk: account ring allocations to memcg")
 
-The fib_trie, ip6_fib and ip6 dst caches are created with SLAB_ACCOUNT,
-and the netdev queues and VLAN array use GFP_KERNEL_ACCOUNT. The first
-commit describes the same situation as here: a netadmin inside a
-container adds many addresses/routes and makes the kernel allocate
-unaccounted long-lived memory. WireGuard peers and allowed IPs are the
-same kind of object, so they should be charged to the same memcg.
 
-There is no functional change unless a memcg limit is set. Then the
-configuring process gets -ENOMEM (or the memcg OOM killer runs) instead
-of the allocations silently going past the limit.
-
-Thanks,
-Alexander
-
--------- Исходное сообщение --------
-Тема: Re: [PATCH net 1/2] wireguard: account peer and allowedips 
-allocations to memcg
-Дата: 10.11.2026 16:57
-От: "Jason A. Donenfeld" <Jason@zx2c4.com>
-Кому: Alexander Ildiyarov <alex@badcode.im>
-
-On Thu, Nov 05, 2026 at 05:10:05PM +0300, Alexander Ildiyarov wrote:
-> Peers, allowed IP trie nodes, the per-peer dst_cache and the per-device
-> hashtables are all allocated in the context of the process that
-> configures the device over netlink, but none of these allocations are
-> charged to that process's memory cgroup: the wg_peer and 
-> allowedips_node
-> caches are created without SLAB_ACCOUNT, and the hashtables and
-> dst_cache use plain GFP_KERNEL.
-> 
-> The amount of memory is bounded only by MAX_PEERS_PER_DEVICE (2^20) per
-> device, with no limit on the number of devices or on the number of
-> allowed IPs per peer. Since WG_CMD_SET_DEVICE uses GENL_UNS_ADMIN_PERM,
-> any user who can create a user and network namespace can do this, and
-> thereby escape the memory limits of the cgroup it runs in.
-> 
-> For example, a process in a cgroup with memory.max=64M that adds 100000
-> peers with 20 /128 allowed IPs each grows Slab by ~790 MiB, yet the
-> cgroup's memory.current stays below 1 MiB and its memory limit is never
-> hit.
-> 
-> Fix this by creating the two caches with SLAB_ACCOUNT and using
-> GFP_KERNEL_ACCOUNT for the hashtables and the dst_cache. The keypair
-> allocations are left alone, as they happen from the handshake worker 
-> and
-> are bounded to three per peer.
-
-I wasn't aware of this trick, I think mostly because most drivers don't
-use this. Does any other part of the networking stack do this? Is this a
-normal thing?
