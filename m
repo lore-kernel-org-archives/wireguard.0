@@ -2,73 +2,73 @@ Received: from lists.zx2c4.com (lists.zx2c4.com [165.227.139.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1705F606A32F
-	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 09:05:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 998B0606A32F
+	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 09:49:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=permerror header.d=gmail.com header.i=@gmail.com header.a=rsa-sha1 header.s=20260707 header.b=I7o9D5cB
+	dkim=permerror header.d=gmail.com header.i=@gmail.com header.a=rsa-sha1 header.s=20260707 header.b=Km/CVcrF
 Received: 
-	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 1751ab75;
-	Sat, 19 Dec 2026 08:59:36 +0000 (UTC)
-Received: from mail-dy1-x132c.google.com (mail-dy1-x132c.google.com
- [2607:f8b0:4864:20::132c])
- by lists.zx2c4.com (OpenSMTPD) with ESMTPS id bd80bb0a
+	by lists.zx2c4.com (OpenSMTPD) with ESMTP id b4e0156b;
+	Sat, 19 Dec 2026 08:59:38 +0000 (UTC)
+Received: from mail-pl1-x631.google.com (mail-pl1-x631.google.com
+ [2607:f8b0:4864:20::631])
+ by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 47d44dec
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
  for <wireguard@lists.zx2c4.com>;
- Tue, 10 Nov 2026 12:07:32 +0000 (UTC)
-Received: by mail-dy1-x132c.google.com with SMTP id
- 5a478bee46e88-33fb4680717so868571eec.1
- for <wireguard@lists.zx2c4.com>; Tue, 10 Nov 2026 04:07:32 -0800 (PST)
+ Mon, 16 Nov 2026 00:25:49 +0000 (UTC)
+Received: by mail-pl1-x631.google.com with SMTP id
+ d9443c01a7336-2e99b1e5b4cso16176765ad.0
+ for <wireguard@lists.zx2c4.com>; Sun, 15 Nov 2026 16:25:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1794312451; x=1794917251; darn=lists.zx2c4.com;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=prVEcaaeDYY+OPcvzKPeeWFWN2xgS126mT2Rh4ZOB6E=;
- b=I7o9D5cB72eFwlmoA+AnN4gHcAMwumQSHUG0i0lqlOzrI7PGNhOoPslHxAfQS33XqM
- X689rX4gpWl41zAE8BxGLHBR3m60A5ulo5DtvxvPCElF4jc9LLQ3biXCH/Jtxipt2Q9B
- DPXW0QuveiMKoy3fyOPEr8/Afh+0+FpqhJnp/0Y37n5GKrF62uvP3oVmDsaQVfaOJzH5
- xzjc/xPuGJNcyWZ8bz+Ne+KUEigYeVNoETqqz9B7q2H6HKFiwFt8GJ2Mwx5k/bFHNSdQ
- NLzglorJ6caszvsVadgT/nODEprBKCLpxdCvFZz8vv8epMFx7t+OWStdu69MMtfsAV92
- /44g==
+ d=gmail.com; s=20260707; t=1794788748; x=1795393548; darn=lists.zx2c4.com;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=4z5debMFLOXIAafQHaMm/j5f4+tm6EfTYaF76WUjGLI=;
+ b=Km/CVcrF0xSP+IxV8D3yhRNcq18+jK0C/zKuRA/uG3M3bVAA2jmH4NNC5pReveHP9h
+ kehVEyn2xU9Xi5O3t8G6g9Y7w5nehgRNWCgOLnJKYSfNxwR1pnd3YGakpIVEagUEpVy/
+ xGIbm4lFGB/WLdH9kQ8obW/CpwL8O8ymAp7ouddUIPc81gAteJEr68QJoESb68RGmaA9
+ Fot71PGI9wDreP9wthvQth5/swdK7iVQ5w0A6k7PrpGXSrfch7uZc+lgMXg4gEJ5We1p
+ JTy3rrehx2GAb9UXUZ2G+K8NXqYmK+IO0BK5YbFSViflubVQAD5V8QsdZHl9u2304U8L
+ xQ1A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1794312451; x=1794917251;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=1e100.net; s=20260707; t=1794788748; x=1795393548;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=prVEcaaeDYY+OPcvzKPeeWFWN2xgS126mT2Rh4ZOB6E=;
- b=kgETXYENgx/CC8KHDonpYBtwV+iy/2hgXNyjBML5Q3X0qjwBuKQySIzNWz3coD6Coo
- 2/Mq21M/Ap5PU6yK37eDLovzwpAmmif06TBe9ZUpZezRkoyoTH8WWagta188RKn4pa44
- iZa89VasYXF37ogyFek7e3nEw9UaYvcjoSVtUejwxHSIY0WH9KZ5nb8y+ZJhwuquc4oN
- zWhq4G8jNQjF9bVcIlffd9CAqZh+e49y87oHBC1+Rapg6rrc6igW5mymcJnc/+sGYwxp
- 1TNvGB+dl/RxYKZCtQ5sUsPN1LmHIBGnWAfmpvtU2tqs046K1CtxoN93LND2RejxdTtc
- KOCQ==
-X-Gm-Message-State: APuU4Z+URz4bzjNUHLHdq81Pim+a644v5NBnKec2o1uCIhzQHUKO8vKS
- kYNVJ7dk1odX59HHS0FGenbMTwv/O3qWqs0IuQhcTLyg535fzzoIDVL6KbJHYFhS
-X-Gm-Gg: AYBFou0Q1Vrcd4NohdILkdTypNEsHU8mXwFDUC/n+48sDLhMkarP7Nm4mNg1pQgzjKA
- TWkGXh4MJNwpUh1/ECwLqqbM8AIo6Y/ESw4GzQ6vy9dDCVB7NJSfqMPpDRHkJe1QYIpMNWIzGFV
- Esj2r8K8FBC5/5HhYhoxvnrORC01VNrkbiyYl3haSYOKwF5PM9AbndP/MAuLmxQwBTH5t0FtCC8
- FJl9QX5CbOXOk86IjJwHBiPf6m6tGt+XgYzyNah9lnXSrutZ64MxCNzvEUgaOuOV61z1o3XUkq4
- t4GdMVpqjO7XNTGwtynSzE9DLOWNbaWHZ9JZYZGTN0QH6Ou0/ho1bCoFSPhus1bQQUmDcsZQp6l
- VT44peslGvrseCAauAiLqfwTQ3OaQMpLtH3QaApryFc5KGddBRfu9A6h7cDnCKC6xUYTx7kmZkc
- VfTgnl6Yg19JHD0ofT2q+ViKccJkZ8XrktmVi2KaTY3T60xDrnrLxAlu82q/8BM3rAF8L7tYMyM
- etxHF1Rsbgc7wJk7EYXib+Zmljb+RaKrYYdxiJO/cEOBll0RWqG5JB3Z3Y3bHak7N7go5NnhvZi
- t86RFlvH84WyH9BuW/wHHtHb/CJ0W0koMcovkSmb6lW9XIhhhIHe1KxJcqmeUYWGQ5fQqBifvG/
- 08s38hA==
-X-Received: by 2002:a05:693c:8809:10b0:374:e25e:a533 with SMTP id
- 5a478bee46e88-37520216dccmr3341203eec.35.1794312450437; 
- Tue, 10 Nov 2026 04:07:30 -0800 (PST)
-Received: from localhost ([106.222.204.62]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-3751fe32276sm6387816eec.8.2026.11.10.04.07.28
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Tue, 10 Nov 2026 04:07:29 -0800 (PST)
-From: Aditya Merchant <adityamerchant08@gmail.com>
+ bh=4z5debMFLOXIAafQHaMm/j5f4+tm6EfTYaF76WUjGLI=;
+ b=oHmy+MJMb3IsIydGmZ1oYiBvvV6DX6OervQVZHdSM/m9/bz8puM/1SnUFlTZ1S0G+0
+ QXJ+Yo6dpSEYDaiy1AsDazintys0ITrsID/5BCYLcf9P+CUbwTA9tl15E8eY1ENrjGAo
+ 5gC/GlNsiwa4PGgplMPXy8N1tHET5ODA7af4GOCBOWp1wdvwTB92pArlnT444h4DgtMC
+ d7u8hvROxzKfOCz+2E07Yc5yRiMT1NbQCA7m9DEAFHyJORSsiBvAX9/4bMBi+RlXQlZU
+ xSTTCY4SCDN+aoGTm56I6d79NZfmLbt8TEUtnydgbjn1dCX/jdpOtgmueZq12ybo2B6i
+ eneA==
+X-Gm-Message-State: APuU4Z8nEn6SsWdNbFZt6cV7rcBA91ovmpthlhEYJbjiQ2lew4cRBVPq
+ QGfm2XTgWADi4ql/CiTic2s5NdNqDwqzJSZHmD1tfLl6CWfVS1XnauVfVdgV+MQ+
+X-Gm-Gg: AYBFou1KFwf9IT4+uEscwHBUk+ihz1GFQyrzSQUaoeM0KUlrGOJ0vDy9HSGhnaUXsWj
+ D2/c/A7uk11cSl4UIjpECO9r44l16hQ3oBRS7o+XWOaaS/iwe5Cs3HkpDtSQBCFPLx9V5r/G0TY
+ fUFp4hgU3Y3swKx5R5Decw7nhhILeByfU2lf3/UTQgS1qWlYblwupaAnOrTyhQvoFzYwI2OTxUP
+ 43o+YPR9pZK6EcmxmhHhk3kocYeGJoQ70gFA48WeaC9n9U6a4RC/0ULjy9v2LMgWyb1p+j6cd1l
+ geh5m/ckjjOIocdkO36lbJw4DmMsZEqXkPKvlH/gH9Dq67SQGA5J+gxQdFigSuiFljHzjA8dBU2
+ 5DZKRTXXZOPlAVwU3U1ZqVQTUP9FqRAIroFT5jUoRs6mPuPnBzqtPXC91j8dbu8Efdt/gEsI3Sv
+ nbM9eYilpessPXLiJtltj3cRsyO3MTzV9P7XZDlhrQbCm1dPpyrJO9WyXcMHojvi7aTCRBlyx5U
+ ehLHjJ335DZ9yyawp9lfwwUMgsy3LNgF1ex9j5G+N+LQvEN/yXeZjtl1AHt1uEhFY7illBLyG5D
+ ZF3J3Oq4QMcyy/b1lqW6Ou1BvvU=
+X-Received: by 2002:a17:903:2b04:b0:2e9:4d43:d58a with SMTP id
+ d9443c01a7336-2ee0d65fb59mr87026255ad.1.1794788747687; 
+ Sun, 15 Nov 2026 16:25:47 -0800 (PST)
+Received: from localhost ([140.213.4.239]) by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2ee0f76007bsm30476145ad.24.2026.11.15.16.25.45
+ for <wireguard@lists.zx2c4.com>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 15 Nov 2026 16:25:45 -0800 (PST)
+From: delay.split69@gmail.com
 To: wireguard@lists.zx2c4.com
-Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>
-Subject: [PATCH wireguard-go] tun/netstack: disable TCP RACK
-Date: Tue, 10 Nov 2026 17:37:25 +0530
-Message-ID: <20261110120726.17073-1-adityamerchant08@gmail.com>
-X-Mailer: git-send-email 2.50.1
+Subject: WireGuard Android: tunnel restored at boot despite "Connect on boot"
+ disabled
+Date: Mon, 16 Nov 2026 07:25:36 +0700
+Message-ID: <1794788736.844@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Sat, 19 Dec 2026 08:59:25 +0000
 X-BeenThere: wireguard@lists.zx2c4.com
@@ -81,61 +81,106 @@ List-Help: <mailto:wireguard-request@lists.zx2c4.com?subject=help>
 List-Subscribe: <https://lists.zx2c4.com/mailman/listinfo/wireguard>,
  <mailto:wireguard-request@lists.zx2c4.com?subject=subscribe>
 Sender: "WireGuard" <wireguard-bounces@lists.zx2c4.com>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-0.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-gVisor enables RACK loss detection by default. In the gVisor pinned
-here, after a burst of losses takes out everything in flight, RACK
-recovers only about two segments per retransmission timeout, so a
-transfer sent from the netstack can stall for minutes. A 2.8 MB
-response that loses its tail takes about 105 s at a 3 ms RTT with RACK
-on, and 0.55 s with it off. Tailscale disabled RACK in its netstack for
-the same stall, in tailscale/tailscale#22092.
+Hello,
 
-Without RACK, gVisor recovers with SACK, as it does for Tailscale.
+I would like to report a bug in the WireGuard Android app. A tunnel is
+brought up automatically after reboot even though "Connect on boot" is
+disabled.
 
-Signed-off-by: Aditya Merchant <adityamerchant08@gmail.com>
----
-This is also open as https://github.com/WireGuard/wireguard-go/pull/155
-(no replies since 3 Nov). I'm sending it here as well in case the list
-is the better place for it.
+Environment
+-----------
+- Device: Motorola moto g45 5G
+- OS: Android 16
+- App: com.wireguard.android 1.0.20260315 (latest tag; the same code is
+  still present on master as of 2026-11-16)
+- Backend: GoBackend (userspace; enable_kernel_module is not set)
+- Only user 0 exists on the device
+- The device is rooted with KernelSU. Root was only used later to disable
+  the receiver as a workaround; the automatic connection itself uses the
+  normal userspace backend.
 
-Measured through Pangolin's newt, whose main tunnel runs on this
-netstack, to Linux WireGuard and curl at a 30 ms RTT:
+Steps to reproduce
+------------------
+1. Turn off "Connect on boot" in the app settings
+   (restore_on_boot=false).
+2. Connect a tunnel.
+3. Reboot the device without disconnecting the tunnel first.
+4. The tunnel is connected automatically after boot.
+5. Disconnect, reboot again: same result.
 
-  2.8 MB, a burst of loss:          4 of 5 stuck at 120 s -> 0.94-0.99 s
-  20 MB, 100 Mbit/s, no other loss: 4.1-48.1 s -> 2.6-2.7 s
+Expected behavior
+-----------------
+With "Connect on boot" disabled, no tunnel should be started at boot.
 
-The cost: without RACK, reordering looks like loss, so paths that
-reorder get slower. flyctl and wireproxy use this netstack too. Setup
-and raw results:
-https://github.com/adios-404/netstack-rack-repro/tree/main/results/2026-11-03
+Actual behavior
+---------------
+The tunnel that was active before shutdown is restored automatically.
 
- tun/netstack/tun.go | 5 +++++
- 1 file changed, 5 insertions(+)
+Evidence
+--------
+- settings.preferences_pb contains:
+    last_used_tunnel = warp
+    restore_on_boot = false
+- logcat around boot shows:
+    06:25:58.110  process started for
+                  com.wireguard.android/.BootShutdownReceiver
+    06:25:58.883  Vpn.establish
+    06:25:58.930  netd: created tun0 VPN network
+- The receiver is declared in the manifest and enabled by default.
 
-diff --git a/tun/netstack/tun.go b/tun/netstack/tun.go
-index a7aec9e..0d8c0b6 100644
---- a/tun/netstack/tun.go
-+++ b/tun/netstack/tun.go
-@@ -71,6 +71,11 @@ func CreateNetTUN(localAddresses, dnsServers []netip.Addr, mtu int) (tun.Device,
- 	if tcpipErr != nil {
- 		return nil, nil, fmt.Errorf("could not enable TCP SACK: %v", tcpipErr)
- 	}
-+	recoveryOpt := tcpip.TCPRecovery(0) // TCP RACK is enabled by default, but stalls after a burst of losses
-+	tcpipErr = dev.stack.SetTransportProtocolOption(tcp.ProtocolNumber, &recoveryOpt)
-+	if tcpipErr != nil {
-+		return nil, nil, fmt.Errorf("could not disable TCP RACK: %v", tcpipErr)
-+	}
- 	dev.notifyHandle = dev.ep.AddNotify(dev)
- 	tcpipErr = dev.stack.CreateNIC(1, dev.ep)
- 	if tcpipErr != nil {
--- 
-2.50.1 (Apple Git-155)
+Root cause
+----------
+BootShutdownReceiver.onReceive() calls tunnelManager.restoreState(false),
+which does respect the preference:
 
+    if (!haveLoaded || (!force && !UserKnobs.restoreOnBoot.first()))
+        return
+
+However, delivering BOOT_COMPLETED starts the app process. During process
+startup, Application.onCreate() calls TunnelManager.onCreate(), and
+onTunnelsLoaded() unconditionally calls:
+
+    restoreState(true)
+
+The force=true argument skips the restoreOnBoot check, so the saved
+runningTunnels set (enabled_configs, written while the tunnel was up) is
+restored regardless of the user setting. The receiver's own
+restoreState(false) call is effectively redundant and may even return
+early because haveLoaded is not set yet.
+
+Relevant files (tag 1.0.20260315):
+- ui/src/main/java/com/wireguard/android/BootShutdownReceiver.kt
+- ui/src/main/java/com/wireguard/android/model/TunnelManager.kt
+- ui/src/main/java/com/wireguard/android/Application.kt
+
+Temporary workaround
+--------------------
+Disabling the receiver prevents the process from being started at boot:
+
+    pm disable --user 0 com.wireguard.android/.BootShutdownReceiver
+
+With that component disabled, the device no longer auto-connects after a
+reboot. This confirms the receiver is the trigger. It requires root or
+ADB and is not something regular users can do.
+
+Suggested fix
+-------------
+The forced restore should be limited to cases that genuinely need it
+(e.g. the always-on VPN callback, GoBackend.setAlwaysOnCallback), while
+normal process startup should honor restoreOnBoot. One possible fix is to
+call restoreState(false) from onTunnelsLoaded() and keep restoreState(true)
+for the always-on callback. If restoring after a process kill is
+intentional, the boot path should be distinguished from an ordinary app
+start so that force=true is not used at boot when restore_on_boot is
+false.
+
+I am happy to test a patch or provide more logs.
+
+Thanks,
