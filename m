@@ -2,54 +2,49 @@ Received: from lists.zx2c4.com (lists.zx2c4.com [165.227.139.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F288F606A330
-	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 21 Nov 2026 14:48:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF282606A32A
+	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 21 Nov 2026 20:38:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LQaaQTSD
 Received: 
-	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 19aed40e;
-	Sat, 21 Nov 2026 14:48:52 +0000 (UTC)
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com
- [209.85.167.200])
- by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 1373629e
+	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 8951ab56;
+	Sat, 21 Nov 2026 20:37:32 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 3299c3a2
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
  for <wireguard@lists.zx2c4.com>;
- Sat, 21 Nov 2026 14:48:49 +0000 (UTC)
-Received: by mail-oi1-f200.google.com with SMTP id
- 5614622812f47-4f8281066c4so2383434b6e.2
- for <wireguard@lists.zx2c4.com>; Sat, 21 Nov 2026 06:48:49 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795272528; x=1795877328;
- h=content-type:to:from:subject:message-id:date:mime-version
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=BQumXRQl87bc44nKVouFo9VGgnHpda2MT0aPk1KmvGk=;
- b=ooUpxPAeVXmg0SbCkdyRjIgxKslWXT58a5aHvXglytS0NaqvkhQhmk4pbkBaRwhV5D
- 6EAzgNDgrfVGpQ8VD7m2COKoSLL8jxlq8/WlXRmru7nwcf9rQz0NbbvFkamSf0vWRJB1
- ERecAqPrZ+hHgrkOlqNAP5u/NHAhWgWjDIUrwk96DpPtmSvOLVaNj8IKj0SllF//O3Up
- jO+5z8e73VBf9uhd7ZI1oPYKSOK/ljg7D5YULwdVPYhKy0D2sUHD1Sv39r+EuvbprDUh
- 3QYnBcsL17lYMmqKkaXoUYqqS8X0k42Cz8XWmzmwbVDy67dVASC0XJeYHCNmixrblFnq
- pvMw==
-X-Forwarded-Encrypted: i=1;
- AL+hErHGo8YpevX0/ke4eGZ3VOzhpb0qJg3iJmwZbz0SRZkv+0tJDS2OSerzQ4oict10mHdUL5JH+bCbBLc=@lists.zx2c4.com
-X-Gm-Message-State: APuU4Z/+esJOjOtI63gG1WHXy9IQLQ2y3yvEE8obam5idHvOsDMiD1dn
- +SR14AEp0HUgeOC2Q0diwaXNQPNY/8EGTRP4Nfp+1yhQDYi9MeQFuCo1LZAwYG7C1UEkbXj9MuQ
- uqadrVYto1csZ1V3VLe7tS0F7bLYXfHjceQlmk+Z1iLMnuVPcxREKfJeGv9s=
+ Sat, 21 Nov 2026 20:37:30 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id E457E60D1C;
+ Sat, 21 Nov 2026 20:37:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E3F21F000C4;
+ Sat, 21 Nov 2026 20:37:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1795293448;
+ bh=Ght0jMClRvRbVsMcJvSI10A8vVgfhTEERWLX+iA+QgI=;
+ h=Subject:From:To:Cc:Date:In-Reply-To:References;
+ b=LQaaQTSDhZob8ozFLXa9bJ8/+7zhC6zCRuIni14PFynEbyGw/jWytUlYhcBPWlui9
+ gb6pgD0n8V4X9DuL5C22+jRh+8Yku087bdUvSpiJTn6C3FP4rKwK9bkEDIpz+7B0H5
+ NJ38ol/VSL2fw8j7hrYKJZf0g1cYKDogGSwGUHtXVWVu3X5XB5rvyM+mswWymgU6f9
+ c5TL/g7iQumBVH41rZ51KyMNGR+c4SiA90ifaEVkBqez2arnoBsLo6BTvkYcklZQDL
+ qwchWyoBmHuIKfRBoWyeUf+oyQ+T4erqp6pEBhGa+ONFSR9MD+jSlNwSyEjUfkxGgH
+ KyTDUFUD67tFQ==
+Subject: Re: [PATCH net v3] wireguard: drain per-peer queues with sentinels
+From: netdev-bot+sashiko@kernel.org
+To: carges@cloudflare.com
+Cc: Jason@zx2c4.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ kuba@kernel.org, pabeni@redhat.com, edumazet@kernel.org,
+ wireguard@lists.zx2c4.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kernel-team@cloudflare.com
+Date: Sat, 21 Nov 2026 20:37:27 +0000
+Message-ID: <179529344756.3135.530687351541002943@kernel.org>
+In-Reply-To: <20261117-fix-wg-peer-removal-v3-1-36cf733c2d94@cloudflare.com>
+References: <20261117-fix-wg-peer-removal-v3-1-36cf733c2d94@cloudflare.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1916:b0:4f4:6421:5efe with SMTP id
- 5614622812f47-57a0ba53122mr7079187b6e.36.1795272528263; Sat, 21 Nov 2026
- 06:48:48 -0800 (PST)
-Date: Sat, 21 Nov 2026 06:48:48 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b01af50.44b41460.34b83f.000c.GAE@google.com>
-Subject: [syzbot] [wireguard?] KCSAN: data-race in wg_index_hashtable_lookup /
- wg_packet_decrypt_worker
-From: syzbot <syzbot+434045ea68296f3f0219@syzkaller.appspotmail.com>
-To: Jason@zx2c4.com, andrew+netdev@lunn.ch, davem@davemloft.net, 
- edumazet@kernel.org, jason@zx2c4.com, kuba@kernel.org, 
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org, pabeni@redhat.com, 
- syzkaller-bugs@googlegroups.com, wireguard@lists.zx2c4.com
-Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: wireguard@lists.zx2c4.com
 X-Mailman-Version: 2.1.30rc1
 Precedence: list
@@ -60,136 +55,197 @@ List-Help: <mailto:wireguard-request@lists.zx2c4.com?subject=help>
 List-Subscribe: <https://lists.zx2c4.com/mailman/listinfo/wireguard>,
  <mailto:wireguard-request@lists.zx2c4.com?subject=subscribe>
 Sender: "WireGuard" <wireguard-bounces@lists.zx2c4.com>
-X-Spam-Status: No, score=-3.7 required=3.0 tests=BAYES_00,FROM_LOCAL_HEX,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-syzbot found the following issue on:
+Critical: 0 · High: 1 · Medium: 0 · Low: 2
 
-HEAD commit:    c44104f3642d Merge tag 'drm-fixes-2026-11-21' of https://g..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=131d3203580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=886d2ddd2d6b664e
-dashboard link: https://syzkaller.appspot.com/bug?extid=434045ea68296f3f0219
-compiler:       Debian clang version 22.1.8 (1~deb13u4), Debian LLD 22.1.8
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Unfortunately, I don't have any reproducer for this issue yet.
+- [High] peer_remove_after_dead() (drivers/net/wireguard/peer.c:128) now
+  runs a plain, non-expedited synchronize_rcu() for every peer it…
+- [Low] The patch adds the same rcu_read_lock()/rcu_read_unlock() section
+  to both wg_queue_enqueue_per_peer_tx() and…
+- [Low] peer_remove_after_dead() (drivers/net/wireguard/peer.c:96-98) now
+  puts two whole struct sk_buff objects (`struct sk_buff tx = { }, rx =…
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/3fc1eaf78772/disk-c44104f3.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/d89308c4a5cc/vmlinux-c44104f3.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/5eea3049fa3b/bzImage-c44104f3.xz
+--
 
-The issue was bisected by AI to:
+wireguard: drain per-peer queues with sentinels
 
-commit e7096c131e5161fa3b8e52a650d7719d2857adfd
-Author: Jason A. Donenfeld <Jason@zx2c4.com>
-Date:   Sun Dec 8 23:27:34 2019 +0000
+This patch drops the device-wide flush_workqueue() calls in
+peer_remove_after_dead(). In their place it appends drain sentinels to the
+peer's TX and RX prev_queues and waits for them, then calls
+synchronize_rcu() and does per-peer flush_work() and napi_disable(). The
+crypto helpers that publish packet state and notify the consumers are now
+wrapped in RCU read-side sections, so the grace period covers them.
 
-    net: WireGuard secure network tunnel
+> diff --git a/drivers/net/wireguard/peer.c b/drivers/net/wireguard/peer.c
+> index 1cb502a932e07..25d87509df938 100644
+> --- a/drivers/net/wireguard/peer.c
+> +++ b/drivers/net/wireguard/peer.c
+> @@ -93,6 +93,10 @@ static void peer_make_dead(struct wg_peer *peer)
+>  
+>  static void peer_remove_after_dead(struct wg_peer *peer)
+>  {
+> +	struct sk_buff tx = { }, rx = { };
+> +	DECLARE_COMPLETION_ONSTACK(tx_done);
+> +	DECLARE_COMPLETION_ONSTACK(rx_done);
+> +
 
-AI reasoning:   https://syzkaller.appspot.com/ai_job?id=3b0df671-a26c-4b49-8c2e-0c6fac1004c7
+[Severity: Low]
+This isn't a bug, but does peer_remove_after_dead() need two full struct
+sk_buff objects on the stack?
 
-AI-generated root cause summary:
-In wg_index_hashtable_lookup() (drivers/net/wireguard/peerlookup.c:218), the
-function mistakenly assigns the return value of
-wg_peer_get_maybe_zero(entry->peer) to entry->peer instead of setting the
-caller's output parameter *peer. The entry->peer pointer is intended to remain
-immutable after keypair/handshake creation. This unintended write causes a data
-race against concurrent readers (such as PACKET_PEER(skb) in
-wg_queue_enqueue_per_peer_rx()) and concurrent lookups. If the peer's refcount
-has dropped to zero, it overwrites entry->peer with NULL, leading to potential
-NULL-pointer dereference crashes in subsequent teardown code.
+The prev_queue code and the new sentinel checks in wg_packet_tx_worker()
+and wg_packet_rx_poll() only touch NEXT(skb), which is skb->prev, and
+PACKET_CB(skb), which is skb->cb[].
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=434045ea68296f3f0219
+The two sk_buffs plus the two on-stack completions come to several hundred
+bytes. That grows with KCOV, conntrack, lockdep or KASAN stack redzones.
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+434045ea68296f3f0219@syzkaller.appspotmail.com
+The file already uses a smaller layout-compatible stand-in for the queue
+stub:
 
-The cause commit was identified by AI and may be wrong.
-If you agree with it, please also add:
-Fixes: e7096c131e51 ("net: WireGuard secure network tunnel")
+drivers/net/wireguard/device.h:
+struct prev_queue {
+	struct sk_buff *head, *tail, *peeked;
+	struct { struct sk_buff *next, *prev; } empty; // Match first 2 members of struct sk_buff.
+	atomic_t count;
+};
 
-==================================================================
-BUG: KCSAN: data-race in wg_index_hashtable_lookup / wg_packet_decrypt_worker
+Would a similar smaller object, covering only the fields the sentinel
+actually uses, be enough here?
 
-read to 0xffff88811b843800 of 8 bytes by task 3420 on cpu 1:
- wg_queue_enqueue_per_peer_rx drivers/net/wireguard/queueing.h:195 [inline]
- wg_packet_decrypt_worker+0x45c/0x670 drivers/net/wireguard/receive.c:503
- process_one_work kernel/workqueue.c:3495 [inline]
- process_scheduled_works+0x582/0xab0 kernel/workqueue.c:3578
- worker_thread+0x56c/0x770 kernel/workqueue.c:3659
- kthread+0x248/0x2a0 kernel/kthread.c:436
- ret_from_fork+0x146/0x330 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+> @@ -105,28 +109,32 @@ static void peer_remove_after_dead(struct wg_peer *peer)
+>  	 */
+>  	wg_timers_stop(peer);
+>  
 
-write to 0xffff88811b843800 of 8 bytes by interrupt on cpu 0:
- wg_index_hashtable_lookup+0xcf/0x120 drivers/net/wireguard/peerlookup.c:218
- wg_packet_consume_data drivers/net/wireguard/receive.c:517 [inline]
- wg_packet_receive+0xa90/0x1260 drivers/net/wireguard/receive.c:576
- wg_receive+0x4e/0x80 drivers/net/wireguard/socket.c:325
- udp_queue_rcv_one_skb+0x85f/0x8b0 net/ipv4/udp.c:2433
- udp_queue_rcv_skb+0x355/0x430 net/ipv4/udp.c:2473
- udp_unicast_rcv_skb+0x196/0x1c0 net/ipv4/udp.c:2621
- udp_rcv+0xa3c/0xf20 net/ipv4/udp.c:2698
- ip_protocol_deliver_rcu+0x43d/0x810 net/ipv4/ip_input.c:207
- ip_local_deliver_finish+0x1f0/0x2e0 net/ipv4/ip_input.c:247
- NF_HOOK include/linux/netfilter.h:325 [inline]
- ip_local_deliver+0xe8/0x1e0 net/ipv4/ip_input.c:268
- dst_input include/net/dst.h:482 [inline]
- ip_rcv_finish+0x188/0x1a0 net/ipv4/ip_input.c:498
- NF_HOOK include/linux/netfilter.h:325 [inline]
- ip_rcv+0x62/0x160 net/ipv4/ip_input.c:618
- __netif_receive_skb_one_core net/core/dev.c:6451 [inline]
- __netif_receive_skb net/core/dev.c:6564 [inline]
- process_backlog+0x349/0x690 net/core/dev.c:6915
- __napi_poll+0x73/0x350 net/core/dev.c:8001
- napi_poll net/core/dev.c:8064 [inline]
- net_rx_action+0x33f/0x850 net/core/dev.c:8221
- handle_softirqs+0x109/0x310 kernel/softirq.c:669
- do_softirq+0x46/0x60 kernel/softirq.c:569
- __local_bh_enable_ip+0x79/0x80 kernel/softirq.c:473
- __raw_read_unlock_bh include/linux/rwlock_api_smp.h:283 [inline]
- _raw_read_unlock_bh+0x2f/0x40 kernel/locking/spinlock.c:319
- wg_socket_send_skb_to_peer+0x10c/0x130 drivers/net/wireguard/socket.c:183
- wg_packet_create_data_done drivers/net/wireguard/send.c:251 [inline]
- wg_packet_tx_worker+0x173/0x340 drivers/net/wireguard/send.c:276
- process_one_work kernel/workqueue.c:3495 [inline]
- process_scheduled_works+0x582/0xab0 kernel/workqueue.c:3578
- worker_thread+0x56c/0x770 kernel/workqueue.c:3659
- kthread+0x248/0x2a0 kernel/kthread.c:436
- ret_from_fork+0x146/0x330 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+[ ... ]
 
-Reported by Kernel Concurrency Sanitizer on:
-CPU: 0 UID: 0 PID: 12 Comm: kworker/0:1 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-Workqueue: wg-crypt-wg2 wg_packet_tx_worker
-==================================================================
+> +	wg_prev_queue_enqueue_sentinel(&peer->tx_queue, &tx, &tx_done);
+> +	wg_prev_queue_enqueue_sentinel(&peer->rx_queue, &rx, &rx_done);
+> +	queue_work_on(wg_cpumask_choose_online(&peer->serial_work_cpu, peer->internal_id),
+> +		      peer->device->packet_crypt_wq, &peer->transmit_packet_work);
+> +	napi_schedule(&peer->napi);
+> +	wait_for_completion(&tx_done);
+> +	wait_for_completion(&rx_done);
+> +
+> +	/* Handle edge cases where a consumer can finish a packet before crypto
+> +	 * helper schedules the consumer again. Use RCU sync to ensure that all
+> +	 * notification helpers finish.
+>  	 */
+> +	synchronize_rcu();
 
+[Severity: High]
+Should this be synchronize_net() rather than a plain synchronize_rcu()?
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+On the netlink path the caller holds RTNL, because wg_set_device() takes
+rtnl_lock() before it updates peers. synchronize_net() switches to an
+expedited grace period in that case:
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about AI bisection see: https://goo.gl/tpsmEJ#ai-bisection
+net/core/dev.c:synchronize_net() {
+    ...
+	if (from_cleanup_net() || rtnl_is_locked())
+		synchronize_rcu_expedited();
+	else
+		synchronize_rcu();
+}
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+peer.c already uses synchronize_net() in wg_peer_remove() and
+wg_peer_remove_all().
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+With WGDEVICE_F_REPLACE_PEERS (as used by wg setconf), the path is:
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
+wg_set_device()
+  rtnl_lock()
+  wg_peer_remove_all()
+    synchronize_net()
+    list_for_each_entry_safe(peer, temp, &dead_peers, peer_list)
+      peer_remove_after_dead(peer)
+        synchronize_rcu()
 
-If you want to undo deduplication, reply with:
-#syz undup
+So RTNL is now held for one normal grace period per peer. That comes on
+top of the expedited grace period that netif_napi_del() already costs for
+each peer.
+
+With thousands of peers, could wg setconf now hold RTNL for seconds or
+longer?
+
+Before this patch, removing peers from an idle device cost little more
+than the expedited grace period in netif_napi_del(). Removing a single
+peer through wg_peer_remove() now also adds a normal grace period under
+RTNL.
+
+The commit message gives RTNL latency as the motivation:
+
+  "Unrelated peers can keep those workqueues busy, delaying removal and
+  other users of RTNL."
+
+For bulk replacement, though, RTNL hold time seems to grow linearly with
+the peer count. WG_CMD_SET_DEVICE uses GENL_UNS_ADMIN_PERM, so
+namespace-scoped CAP_NET_ADMIN is enough to trigger this.
+
+Would either of these avoid it?
+
+  - use synchronize_net() here
+  - batch wg_peer_remove_all(): enqueue all the sentinels, wait for all
+    the completions, then do one grace period before the per-peer flush
+    and NAPI teardown
+
+wg_destruct() also reaches wg_peer_remove_all(), but it drops RTNL first,
+so that path only gets slower.
+
+[ ... ]
+
+> diff --git a/drivers/net/wireguard/queueing.h b/drivers/net/wireguard/queueing.h
+> index 663b19b783953..e8d912f36ed86 100644
+> --- a/drivers/net/wireguard/queueing.h
+> +++ b/drivers/net/wireguard/queueing.h
+
+[ ... ]
+
+> @@ -194,9 +204,11 @@ static inline void wg_queue_enqueue_per_peer_rx(struct sk_buff *skb, enum packet
+>  	 */
+>  	struct wg_peer *peer = wg_peer_get(PACKET_PEER(skb));
+>  
+> +	rcu_read_lock();
+>  	atomic_set_release(&PACKET_CB(skb)->state, state);
+>  	napi_schedule(&peer->napi);
+>  	wg_peer_put(peer);
+> +	rcu_read_unlock();
+>  }
+
+[Severity: Low]
+This isn't a bug, but wg_queue_enqueue_per_peer_rx() still has the old
+comment above this section:
+
+	/* We take a reference, because as soon as we call atomic_set, the
+	 * peer can be freed from below us.
+	 */
+
+kref_release() frees the peer through call_rcu(), so the peer can't be
+freed inside the new RCU section.
+
+wg_queue_enqueue_per_peer_tx() got the same code change, and its comments
+were updated to "Keep the peer alive across state publication and TX
+scheduling." and "Teardown waits for this section after the drain sentinel
+completes."
+
+Could the RX comment be updated to match, and also explain the new RCU
+section?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261117-fix-wg-peer-removal-v3-1-36cf733c2d94%40cloudflare.com
