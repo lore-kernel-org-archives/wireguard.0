@@ -2,90 +2,132 @@ Received: from lists.zx2c4.com (lists.zx2c4.com [165.227.139.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2571D606A32F
-	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 09:49:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51C01606A32F
+	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 09:49:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=permerror header.d=gmail.com header.i=@gmail.com header.a=rsa-sha1 header.s=20260707 header.b=yh+mIiYC
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=DbPDc7Ff
 Received: 
-	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 48d2f3d4;
-	Sat, 19 Dec 2026 08:59:41 +0000 (UTC)
-Received: from mail-pj1-x102a.google.com (mail-pj1-x102a.google.com
- [2607:f8b0:4864:20::102a])
- by lists.zx2c4.com (OpenSMTPD) with ESMTPS id eac40a45
+	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 2b680921;
+	Sat, 19 Dec 2026 08:59:43 +0000 (UTC)
+Received: from PA4PR04CU001.outbound.protection.outlook.com
+ (mail-francecentralazolkn19013076.outbound.protection.outlook.com
+ [52.103.46.76])
+ by lists.zx2c4.com (OpenSMTPD) with ESMTPS id ea6c515c
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
  for <wireguard@lists.zx2c4.com>;
- Sat, 21 Nov 2026 01:17:24 +0000 (UTC)
-Received: by mail-pj1-x102a.google.com with SMTP id
- 98e67ed59e1d1-3b3d4d3bba3so858362a91.3
- for <wireguard@lists.zx2c4.com>; Fri, 20 Nov 2026 17:17:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795223842; cv=none;
- d=google.com; s=arc-20260327;
- b=OLSn5sGvy2S5FXtLh3F1/ZnYWDeKbCewDnXUcExN0DQstBYQBmXr5CWbKeexkMbEaP
- YgAyrt9WOea+BCZGgLw3bCFFBaIPNfc4cMJT99GbklHhuMSswjqnl4DLOLCy59Wgue0b
- 9YZyYIPUvIJJL9bPGOu8tJ8C/BIwBbRDNc0L7YJdNa0QgZqUu2DmPGePyvxzYdHEMdpm
- e5Sp9EbrgaZoca8C3E5dphX6iHE2gkvosOQ7A6O4TecTKVm+4ND+qhXP8v/4KP0v/NJF
- M0d/rTP+2EphhLR+xO95aalYcW7lUkkEpVOFGXrghOrgw78tIqcVZX2R4xRjPwzBZYsD
- Uebg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=++6Vbp3/r7FlsMaWuNOmb6Oz5dZpwHSr5u8YGDXBIuY=;
- fh=LNCaAhJg8AEPdIGWalQTI9vpfa+M7Zb8zJV2OiRwhbk=;
- b=oGrMYRLBqJxebJwPxpM6izwqx3IVdAFuurM1vWreYbzNMUPc+bX0Z/0cV4kRitc9jl
- o9sLka8pgqL27e1b4Q8zJKOIF1xYeOUAL3VQ6ETgy5YK3x+862xi1CSGk8C3dzDpnHce
- PiB0cgswNl1Mw8cAXnznDcmcxrXEhh4KDH4iAHqoDmiyIGZs3sfde2j4hVUEBMGeHv1O
- dBuJ85Um4RYinQchhv4VxTHmuEBMD9uQjFM1PjYhF4CXp092OirrxbbQHTU6Gl1cdQxH
- 3W9wi+A6CZSJ3edErfGI+eZs1C10+noxjtIgMd8HMzOvJXAET6b5czUVMijEYIE5EmE1
- R7iw==; darn=lists.zx2c4.com
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795223842; x=1795828642; darn=lists.zx2c4.com;
- h=content-type:cc:to:subject:message-id:date:from:mime-version:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=++6Vbp3/r7FlsMaWuNOmb6Oz5dZpwHSr5u8YGDXBIuY=;
- b=yh+mIiYCrvb6VBS3X9EthqNyJHOk4hEbfNeK+6SNZ4+PUEU/cFAcjzl0mgpXwEU6PB
- 6RUWIqvXIHVW8KixZ4384R7HNur6WxlMA4GjW7OaLzgaXrZaHVpo2zXCLSDcWUdjuGdl
- b+VsV+msnSYpz/KFmUwRITJNxDuuCMMctR2DMPuYCrZZHbfL6oCyAJd8D+JeMZNBEYiF
- mYoEc7p4kb9/qCEdlYNgNtCRpKnUlIiLyDWjLgqNYxJFq/R44VtM7qTpigEa2mouD5aX
- 3GI2uX6dqhri5aTAyohTjY7O2QgW78j3W2IZ1LAMlzy2HcdxoERIEt+OgVyh8gTezsH0
- q9+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795223842; x=1795828642;
- h=content-type:cc:to:subject:message-id:date:from:mime-version
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=++6Vbp3/r7FlsMaWuNOmb6Oz5dZpwHSr5u8YGDXBIuY=;
- b=VNCACXDq9acZYWbf3STPNMtLpQ3iBJXW+JeosvJht6lye2Rm4TbYbqblafFFkpyGtr
- MbegnDQBX2x0plHdFloJhhYsTT7cytCuHs13D6YJt+qVQIX7sEup3Uds0DmQxQv0Fo2C
- PBVdmpPSMqRPkpHMKuWo69EnORbaQEn0WV3fnZn7gwtd56Ky+nDpx2EFD3v7aszZ57c8
- 0V/M98gPuNzB1qORZjz/ZHoUFqUT7CBdRhTn1w4PBaH5gFJSj2UnvlKRz1DYfuD5bG0Z
- KbtNsr4WT7JrRazg2/p8NzcmZCv5lgLsaezg1Yc+bcUF0i+2mHmnSNCiTwy2dWgyHRQw
- xA+Q==
-X-Gm-Message-State: APuU4Z8F5HwDH0Y+E8VSLv4/8GZ+ezvvkzTnbRG6BG5RRmmWuuHufecn
- PqKqx8SzK3aJZpztjOdVYfO5y/DqRiQfSwyczFIBLs7dlwXKYQhIch8WrGozNHZrOgQEbYfhTdL
- CDPRLJPk9ibFN/zuWMuPSuOQSD4ysSvQZYFUa
-X-Gm-Gg: AZFdTZcva7PnpxiF6bIKC6cPeLKUt5WO27K0uhxDRh4ki5xnLFSkb0668yWURRuNLMq
- sOPGUez+vfR+TNrroYJOX77F15+hHziX8zStmhk3N0069wnIFbQShtDkqMtSXVjjAq16IAUvHxX
- lGwLQ91thnKCHgs3WL8RznvhevM0OoUZfnBkA4ryDncNYziBaOowBZDTD1QhwXG7ZJzu83YA6Cx
- wGqe3K56cFzkLXXz6WEhKXNnUvMzSrM1XVf5yMCnkBP/H3bEVqGNG5bmjC8STS8Ot2+61Hk0xbF
- ujEXZIUwvWOdE/KCaK3LH4AMwyi/GypxNdbTbnqXZH5dtg4W+lS/gQsyMVM1P72t55CRr6iw02E
- bOfGXyVsBlY4URF0StO1MQuz93FW9FZ12Dy4baDP1qljHdjtGwefFWTPRWVJ7jnPoDkU5Fh5/vh
- 5Y53FjBvii4QSXaHYnjAbM0f0Y1IGMCIKNiRKN2KU6QuxPEQku8fCEWgr2WWsKL1vYC6XgtPi1f
- YRc36f6BuDqDg==
-X-Received: by 2002:a17:90b:3d4d:b0:3b3:b636:763c with SMTP id
- 98e67ed59e1d1-3b41c8fe33bmr4659514a91.22.1795223842344; Fri, 20 Nov 2026
- 17:17:22 -0800 (PST)
+ Tue, 24 Nov 2026 11:59:46 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fQ5QTUYgC9PPKPUOct9PfFEKwOE77YKVUUb8gw5pVkH/2N/IaURUX0R93gZJ7p8HZydvgnf/WNnL0ON2U1ERs72JqZYzE+8DNke21cc0Wtcq0584uw35lhlzqBNeaoh6BRWJ4Z7bBmmv/y3h2lid2UdhrlbgH6SWoZcrBccMiSP7vn5dkAnkkPD8VItOl7YXR7cXj77YFZPGYxWakPDx5SagLCJcJ9yXe8l7YbbtHzXEt9ppdXL59unCCegql9izQqL1aHMSbu3rq1l01MnB3QysMu9u1wmwUzMY4OI/OXijs2Ja7knfEgHV0pBhQqFBhKyCVpSgfG1EeKrbyTtjNA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=nCreNXvFBTHlzYFplgdTIBhFre2A895Dk/XPsOCZG8M=;
+ b=j6B9Ph7+qRdaBI18UowUsI2fHjPwBkDV7LIMBAORAQKR1Pu/6jmhU+g+5zMU6rlGClOgNhvOESMoLBSGfvgVrDtiFt/7hCfrhoKSI6l5qXdeqUgQVFCAAxoEisWeSVaW/64bnNqYyLzv8LVwnG5dtKSFEThkrc4MQR1cWCfnngPnfYQBASPKOt3/Y+yMggmEyyoyrjB67co67PpS7bVkkUrhgREZR5hJyjX8RvSUUxcR/EYWDAOIoGee6n7edwuWG6F2LyoNOKXjbMmKNuOPV9WxnARo5u9zoaXeNO9Iip66PUrHpGcbBkWiw1zaqB4CVVHKJiSLcSPPteC9qG947Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=nCreNXvFBTHlzYFplgdTIBhFre2A895Dk/XPsOCZG8M=;
+ b=DbPDc7Ffm5V5UkoN2StJ9j7icZ+UFzT6SmmqHxVl8dv1rq6lualdzsHzy2yprjlFghGBwH6c7/rl/MI8NaE4+cJ8Lq9wPyM0av+FGZv2HBB430ugRM1UQt1ZolNlTutqXA3wYWLoHMSO7Vbt9wLe9h6jmRhRc0efVniGM5jV4b8FTDc0JjFJNXiGUPwJDhp8b/jdlWl7E2WzYGQKj/1YuTlM5oWd6zT5mkASlKoIdDJNdeh4qrXF/SPKvWs83jJr6yqZmlil0Xx0b089eAeriBUmUwILptDQ6eWP+jme8xSIXVwRF36Mvpr0S/AkK0O05KyXoRBh+ggxSQb6AVh5Bw==
+Received: from AMBP190MB2677.EURP190.PROD.OUTLOOK.COM (2603:10a6:20b:735::19)
+ by DB9P190MB1323.EURP190.PROD.OUTLOOK.COM (2603:10a6:10:22a::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.14; Tue, 24 Nov
+ 2026 11:59:45 +0000
+Received: from AMBP190MB2677.EURP190.PROD.OUTLOOK.COM
+ ([fe80::aa3e:c5a9:cecd:5e2b]) by AMBP190MB2677.EURP190.PROD.OUTLOOK.COM
+ ([fe80::aa3e:c5a9:cecd:5e2b%4]) with mapi id 15.21.0639.012; Tue, 24 Nov 2026
+ 11:59:45 +0000
+Message-ID: <AMBP190MB2677E0D5305710DDABA25C4AB2442@AMBP190MB2677.EURP190.PROD.OUTLOOK.COM>
+Date: Tue, 24 Nov 2026 13:59:42 +0200
+User-Agent: Mozilla Thunderbird
+To: wireguard@lists.zx2c4.com
+Content-Language: en-US
+From: Ercolino de Spiacico <bellocarico@hotmail.com>
+Subject: Target added despite connection failed - Windows
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: JN3P275CA0154.ZAFP275.PROD.OUTLOOK.COM (2603:1086:0:cd::8)
+ To AMBP190MB2677.EURP190.PROD.OUTLOOK.COM
+ (2603:10a6:20b:735::19)
+X-Microsoft-Original-Message-ID: <0b74a0da-fdfc-44b0-91ef-74f3e1b494e8@hotmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Angelo Florentino <angelodarosaflorentino@gmail.com>
-Date: Sat, 21 Nov 2026 01:17:10 +0000
-X-Gm-Features: AclHuK-xNf7PT3eXBscWechG3AfqFRyBjhw_zalcqxov9vQYKOZwqgSsnIWUb1E
-Message-ID: <CAN4PPQ2Z=EMXzXpVZok7=uz+q=aNUsN2vJK93F5thidkjgXJgw@mail.gmail.com>
-Subject: Responder dropping previous keypair: ~1 RTT packet loss in a rekey
- race
-To: wireguard@lists.zx2c4.com
-Cc: Jason@zx2c4.com
-Content-Type: text/plain; charset="UTF-8"
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AMBP190MB2677:EE_|DB9P190MB1323:EE_
+X-MS-Office365-Filtering-Correlation-Id: 35c53679-be6e-4fdf-d683-08df4a226e23
+X-Microsoft-Antispam: BCL:0;
+ ARA:14566002|24071999003|37011999003|25031999004|15080799012|20031999006|4140399003|25010399006|24021099003|8060799015|23021999003|19110799012|20110799003|6090799003|5072599009|39105399006|40105399003|440099028|3412199025;
+X-Microsoft-Antispam-Message-Info: =?utf-8?B?cHVYcW9OQmZMdEtlQ1Bpb3lvUmlWbUVrS2Rta1ZqM3g3ZTNVdVF6eUlnaHdm?=
+ =?utf-8?B?Z1h5UVBQNi9zYVIzYVZ6MXhFSmtRZXlYL0dMWGZYSDl1UzZvQlFLYjQ2M1VL?=
+ =?utf-8?B?cTV6ZEl5VWVtay9JdFpWdTRkMGtjeVZITlJZUDE0ZkZXMlhUdnFLSHNiL2lG?=
+ =?utf-8?B?RnM3MjRlcDBacUJseGRhQloybEY2ZTdPdlpKNW5tcTJucFlTM0hVbjhacjA3?=
+ =?utf-8?B?Q3M1YnA0VjcxS2ZWMVVacTJ3bWN3eHp2R2JRUHEyRWxCeDNLK1BKSE5Oc0dv?=
+ =?utf-8?B?QUxjbTlab0hqdTI2Y3lrMWFYaUJVUmFUaFJ5TlJiT2dhWXNNc2RLMVlpdW01?=
+ =?utf-8?B?bnpsWXNmbTRwbjc2NWRRejVEMmRmV2tjZmZqb2JmUDhYbFZMbjJscldZeXpm?=
+ =?utf-8?B?RW1RZkdXMHpiT0FLd0hNRW5jZklJN2JKV21FWFArRUZjZVlLa2g1dEcyWXFJ?=
+ =?utf-8?B?THNQdnpUVzVpcUZ1Vi9HTVNPRXZFTW1OMnd6QzEycDVXY3NtT2p4Z2E4Zng5?=
+ =?utf-8?B?LzBKdGIyS2JUaUx6cVExMnN2aHpZRXhjNTJEZ2M0dytKWHBOc2F6SkpDWWRW?=
+ =?utf-8?B?T254V3k0Y2N2Rmgwb0o2NG5wWGFUamMxQ1ZoenphVkFtNWYvTGw1NDd5ckcx?=
+ =?utf-8?B?WjhYNjNvL213cHhyNGF3WUNrZ2pZZFFnaXJqTmxmUFVSWTNYQ0hBQ0I5cU1x?=
+ =?utf-8?B?aGE3WEdrWDZuU0V3T2I1Uk5peG5VM3BNbFFZNmp1YVg3MWxuRU0zUUs4MjVk?=
+ =?utf-8?B?blFTZnIrQVAvNmduMWZ0d3pRRW5LUzYyUCtVVStWU3ZOZjJSQUZlK1dwTzFG?=
+ =?utf-8?B?NWQyUy9nS2tDK05VaFNKRDRoVzYyb0txcFdaUVhzd3BSNVNKMkZ6cloxbUFn?=
+ =?utf-8?B?ZnBHbmNVQlF0VlJRdGRnY1VBdzNNQitZcHdhU2FOUlVrY3N6V3MzM1I5R3l6?=
+ =?utf-8?B?QnpFRVJOLzY2MktpcGVUNkw0S2ZnbmpZNU1PMWFxWngrSVQrVHdrekdCRUhG?=
+ =?utf-8?B?NDkyUnRxejZ5R1pFZ3pLR1p3bzVvcnNGcHh5Z0lyZ0xjK3JFS2hYSkxKM3cv?=
+ =?utf-8?B?SkovS1Q3S0hVc25jMC94SFpKRE9RdzduNFFnK0VmY1JuRmdKK3Q2MU1veE5Y?=
+ =?utf-8?B?ZnpHRHhoQk5kK0dKK1dTTXJPTzVsTzIrUTRKYnJpd3JveWYxb2s0Sy9maFdI?=
+ =?utf-8?B?bGdOV3BhZS9lV0RJMVFFTU5Da3duOE9SRHBrWU1qTTNWVWpZdlRoS3FzVE5B?=
+ =?utf-8?B?Zk0vSWJrclBoV1Q3b1ZpOVRIRW9ncXk2eWh4SWhlSHY5UHhMQVBPZlp2dFZN?=
+ =?utf-8?B?M2lQR2NLaUx6WGY5NWpaQjJvL1B5YTdQaG4xLzVMb3RUUkd6ekRQTFpBRHc2?=
+ =?utf-8?B?MWk0dHlaVW1xV3NRQVVZMlZuajZodTF4cUR6S0UxMWwyTThheDZTS3ZkazhM?=
+ =?utf-8?B?LzcreCtOWEhBRlk0YlV3OVZhSWw2cmhCZVp3N1JkUXc4dmZEYnNIRGUyd1Zs?=
+ =?utf-8?Q?+hCqvMYsV+Vdc1clMaMKbSOt6bW?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?VXR3SG9wQVlwNUJObVVFVG5Fb1dWclVSZUpFbEptbFRkRHIyYmFmanA2dDA5?=
+ =?utf-8?B?VzlteDRwNklmaDVJbnhXYzNEM0VCUXN2S0lJSGhKSkg2VHRIY0g1ODhhYzdT?=
+ =?utf-8?B?MVFwL3RYejlMUmlaTG8yamNKZG91RXFYdHNXTXhUMDg3eHBFVkwwSXNqQTIy?=
+ =?utf-8?B?ZlYrTTFka09MQTVoN1pNOEJWZXJuQWp4WWdhem92YitmdlJsTGNwd2VLTU1k?=
+ =?utf-8?B?RXBiN3JQc1h4ZjIxaUt3OTE4V1hDUXNUdjZhMk1qS2lpVW1UaGd1cGY3QzVa?=
+ =?utf-8?B?Qm9xNy8wWFBoQW5OUmUxbUtTODExMlliLzRMNm9LMVcrRDJPUCtrNnBoaGNT?=
+ =?utf-8?B?aVRJNld6bnhTaFFOcWpvWUlJWExiNngxSzErckZoWmtaUThkQUptY1l2TTJI?=
+ =?utf-8?B?bHNFUEkzL25xdHJzdWpMTG1xSnNGRFhlQmhnNkpFUDY2R29BVmx1YW5aTWlr?=
+ =?utf-8?B?MU41dGVwUFhMRU1mTExRZFd5RGFFNlpSbFBRYmFIOTNGUkQ1VkQ2VEJQM0tD?=
+ =?utf-8?B?SSt3MmZXS3JWb1BVSG5PRmZqZW5yOFd5ZWdLNXJFbWRlajY0UGZWRHVhbnNR?=
+ =?utf-8?B?aUNhNnhMM0krQ2xPR2pSajVCSVhuUnRQZFV3QStrZnVMVXhiYzM4R0Jicmtu?=
+ =?utf-8?B?eFIvSnhySlNwWlNJSGI3bDNINUZGMFRKL3ZLU3lpMFViQThocUJweERtQjlm?=
+ =?utf-8?B?Q2F2UXM0SktjNllkZ0NvYXFMTi8wU2RhUFpGSGttazRtaVZ1bnBpcWNwNkk4?=
+ =?utf-8?B?MlJwYVc2d2tRUTRyaW9ISmFqWjQxOVR3UFRidmhOaVcrRVcycUlxS0VqZWhR?=
+ =?utf-8?B?KzZ4N3FFTHAvSlVsZzVtR3d5eWZUR29Za1ovMHZ5YnlBSHdwT3M2eHVURUVl?=
+ =?utf-8?B?S0k5Y0NXcVMzNHdTWkZOQUloNEdRTEltY3pwa2RGczRXbFN4YVMrbGxKM0dk?=
+ =?utf-8?B?YTNIWHhKK0pCTGJpNzJ4MjdsV2Q1Y1VRVm54bU1Hd1BqMTlOMElteVFVeWh2?=
+ =?utf-8?B?UWthMDZVYVNsVUpMRUcxcDIrMWdnMzNTZzRSWU4xU3JpQVN0eHpWU2JHbFJT?=
+ =?utf-8?B?VDVTTDFjM3J4VE9aYWFQRGhLVUxGeEpEeDNPa2VJa1VZOFlHa1NONldMcEJo?=
+ =?utf-8?B?UExWTklQYnVFS3B0MzhyaEJId3FBZlBsenFLdm82OVN1S20ydzNLcnQ3QndQ?=
+ =?utf-8?B?Ty9GU3Y4NkFUWHdqMkIyTC9lVjZ1elUrRS93WGIwbVVFemlGbkZ3akt5L3Vm?=
+ =?utf-8?B?b0pXem5NUEJwMko4bEUrZmJzbTJlSUUrZzcvaHBxRC9vb1ZRSmlveDVRa01W?=
+ =?utf-8?B?QmFCRDY2QnRldDRkdDNVazFuV3VueENnQ3k5MFFtT2k3bzd1Nlo2R2t2SWpx?=
+ =?utf-8?B?THplVlRJa0I1ZFBocnhvU0hKN0RpMHN5TWxPdTI5cDNwQ2E3NEUrWU1XOEQ1?=
+ =?utf-8?B?T0c5OE5tRWxrVTBxbndvZU1RL0dkVEVCSzVHa0N1RUh3YkhxR2svL1I5cUpQ?=
+ =?utf-8?B?U2JUYXQxRzl5Zld1Q21XTWIvTSs5M0VUaVNsdmU5U2RHRVZpcjB2WmVlOWpO?=
+ =?utf-8?B?bVZBakIzM0IvMzhHY3MzUnVLZStHaGVFaVgxVWpRNUJlS3pTVWs3dVlYMEY2?=
+ =?utf-8?B?NFRaQmZ1Y05wQkpFM2pKeXZDR2Q5cFlzZG5MZm1lQ1U4SS8vbG9EeGwvekZU?=
+ =?utf-8?B?RnZKMEZFclRrSk9MY2NVa0YrYThSeVMxNFFlaGJMeU9mYmVwSG5SRFR1YVpP?=
+ =?utf-8?B?b0gwZGY1bGVGWmcybGpycVZVOFRVWSsxR0xsbC8wd2VOeDRpczRFZnBDUU1o?=
+ =?utf-8?B?R2pkZFRSTUtUYzVqaDQraGRONWNVRFFiR285Y0c1WWY1RWRTbGRuYXl3NWZJ?=
+ =?utf-8?Q?I8UmHU/nBKad1?=
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b33f1.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 35c53679-be6e-4fdf-d683-08df4a226e23
+X-MS-Exchange-CrossTenant-AuthSource: AMBP190MB2677.EURP190.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Nov 2026 11:59:45.1685 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9P190MB1323
 X-Mailman-Approved-At: Sat, 19 Dec 2026 08:59:25 +0000
 X-BeenThere: wireguard@lists.zx2c4.com
 X-Mailman-Version: 2.1.30rc1
@@ -97,79 +139,25 @@ List-Help: <mailto:wireguard-request@lists.zx2c4.com?subject=help>
 List-Subscribe: <https://lists.zx2c4.com/mailman/listinfo/wireguard>,
  <mailto:wireguard-request@lists.zx2c4.com?subject=subscribe>
 Sender: "WireGuard" <wireguard-bounces@lists.zx2c4.com>
-X-Spam-Status: No, score=-0.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+X-Spam-Status: No, score=-4.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+While investigating a potential redundancy solution, I noticed that all 
+WireGuard AllowedIPs entries are installed in the Windows routing table 
+as soon as the tunnel is activated, regardless of whether the 
+corresponding peer is currently reachable or actively exchanging traffic.
 
-On Linux (Ubuntu 6.8.0-138) and in wireguard-go, I can reproduce a rekey
-sequence in which data packets encrypted with the sender's *current*
-keypair reach the receiver and are dropped there. The same logic is in
-current mainline. I would like to ask whether the responder branch of
-add_new_keypair() in drivers/net/wireguard/noise.c is meant to behave
-this way:
+As one of the four configured hosts is currently unreachable, I would 
+prefer that its routes not be installed unless the peer is reachable and 
+has successfully established a session. This would allow a broader, 
+less-specific netmask to act as a redundant path without unintentionally 
+routing traffic toward a peer that is offline.
 
-    /* If we're the responder, it means we can't use the new keypair
-     * until we receive confirmation via the first data packet, so
-     * we get rid of the existing previous one, the possibly
-     * existing next one, and slide in the new next one.
-     */
-
-Sequence (A and B have both been sending with session S0):
-
-1. B initiates S1 (here, from B's new_handshake timer). A, as
-   responder, puts S1 in next. B, as initiator, now has prev=S0,
-   cur=S1.
-2. Nothing B sends on S1 reaches A, so A never confirms S1. A keeps
-   sending with S0, and B still accepts it because S0 is B's previous.
-3. A initiates S2 (here, from A's new_handshake timer). B is the
-   responder, so it puts S2 in next and drops previous (S0) right away.
-4. Until A receives B's response and switches to S2, everything A
-   sends is still encrypted with S0, and B now drops it.
-
-The loss lasts about one round trip, from B consuming the initiation
-until A consumes the response.
-
-Reproduction: network namespaces, netem delay on a veth pair, and a
-small UDP relay between A and B. The relay first drops A's transport
-packets for ~15 s, so that B's new_handshake timer fires and B
-initiates S1. It then drops B's transport packets on S1, so that A
-never sees a confirmation and, hearing nothing from B, initiates S2
-from its own new_handshake timer ~15 s later. Handshake messages are
-never dropped or injected. After the first phase, every A->B packet is
-forwarded. A sends one numbered packet every 20 ms, and the table
-counts packets that were forwarded to B but never came out of B's
-tunnel:
-
-    B                       delay    lost
-    Linux 6.8 (4 runs)      150 ms   14-15   (~0.3 s)
-    Linux 6.8 (2 runs)      300 ms   29-30   (~0.6 s)
-    wireguard-go b3bc704    150 ms   15
-    GotaTun 0.10.3          150 ms   0
-    NepTUN 0.6.0 (52b550c)  150 ms   0
-    boringtun 0.7.1         150 ms   0
-
-(delay is one-way; A is always the Linux kernel. The boringtun-derived
-implementations keep several sessions instead of three slots, and lose
-nothing here.)
-
-So the window needs one-way loss of everything B sends on S1 for long
-enough that A initiates S2. That is probably rare, which is why I am
-asking rather than reporting a bug:
-
-- Is dropping previous on the responder intentional? As far as I can
-  tell, today every path leaves at most two live keypairs per peer,
-  and keeping previous until next is confirmed would allow three. Is
-  that the reason (key erasure, memory), and is ~1 RTT of loss in this
-  case an accepted trade-off?
-- If not, would keeping previous until next is confirmed be
-  acceptable?
-
-I can share the reproduction scripts.
-
-Thanks,
-Angelo
+In other words, it would be useful if route installation could be 
+conditional on peer reachability or successful handshake, rather than 
+being based solely on the statically configured AllowedIPs.
