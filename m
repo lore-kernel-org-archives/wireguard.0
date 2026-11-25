@@ -2,132 +2,78 @@ Received: from lists.zx2c4.com (lists.zx2c4.com [165.227.139.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51C01606A32F
-	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 09:49:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82AF3606A32F
+	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 09:49:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=DbPDc7Ff
+	dkim=permerror header.d=wolfssl-com.20260707.gappssmtp.com header.i=@wolfssl-com.20260707.gappssmtp.com header.a=rsa-sha1 header.s=20260707 header.b=PuTGCanz
 Received: 
-	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 2b680921;
-	Sat, 19 Dec 2026 08:59:43 +0000 (UTC)
-Received: from PA4PR04CU001.outbound.protection.outlook.com
- (mail-francecentralazolkn19013076.outbound.protection.outlook.com
- [52.103.46.76])
- by lists.zx2c4.com (OpenSMTPD) with ESMTPS id ea6c515c
+	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 159fdfc2;
+	Sat, 19 Dec 2026 08:59:44 +0000 (UTC)
+Received: from mail-pg1-x52f.google.com (mail-pg1-x52f.google.com
+ [2607:f8b0:4864:20::52f])
+ by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 9d799a29
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
  for <wireguard@lists.zx2c4.com>;
- Tue, 24 Nov 2026 11:59:46 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fQ5QTUYgC9PPKPUOct9PfFEKwOE77YKVUUb8gw5pVkH/2N/IaURUX0R93gZJ7p8HZydvgnf/WNnL0ON2U1ERs72JqZYzE+8DNke21cc0Wtcq0584uw35lhlzqBNeaoh6BRWJ4Z7bBmmv/y3h2lid2UdhrlbgH6SWoZcrBccMiSP7vn5dkAnkkPD8VItOl7YXR7cXj77YFZPGYxWakPDx5SagLCJcJ9yXe8l7YbbtHzXEt9ppdXL59unCCegql9izQqL1aHMSbu3rq1l01MnB3QysMu9u1wmwUzMY4OI/OXijs2Ja7knfEgHV0pBhQqFBhKyCVpSgfG1EeKrbyTtjNA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nCreNXvFBTHlzYFplgdTIBhFre2A895Dk/XPsOCZG8M=;
- b=j6B9Ph7+qRdaBI18UowUsI2fHjPwBkDV7LIMBAORAQKR1Pu/6jmhU+g+5zMU6rlGClOgNhvOESMoLBSGfvgVrDtiFt/7hCfrhoKSI6l5qXdeqUgQVFCAAxoEisWeSVaW/64bnNqYyLzv8LVwnG5dtKSFEThkrc4MQR1cWCfnngPnfYQBASPKOt3/Y+yMggmEyyoyrjB67co67PpS7bVkkUrhgREZR5hJyjX8RvSUUxcR/EYWDAOIoGee6n7edwuWG6F2LyoNOKXjbMmKNuOPV9WxnARo5u9zoaXeNO9Iip66PUrHpGcbBkWiw1zaqB4CVVHKJiSLcSPPteC9qG947Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=nCreNXvFBTHlzYFplgdTIBhFre2A895Dk/XPsOCZG8M=;
- b=DbPDc7Ffm5V5UkoN2StJ9j7icZ+UFzT6SmmqHxVl8dv1rq6lualdzsHzy2yprjlFghGBwH6c7/rl/MI8NaE4+cJ8Lq9wPyM0av+FGZv2HBB430ugRM1UQt1ZolNlTutqXA3wYWLoHMSO7Vbt9wLe9h6jmRhRc0efVniGM5jV4b8FTDc0JjFJNXiGUPwJDhp8b/jdlWl7E2WzYGQKj/1YuTlM5oWd6zT5mkASlKoIdDJNdeh4qrXF/SPKvWs83jJr6yqZmlil0Xx0b089eAeriBUmUwILptDQ6eWP+jme8xSIXVwRF36Mvpr0S/AkK0O05KyXoRBh+ggxSQb6AVh5Bw==
-Received: from AMBP190MB2677.EURP190.PROD.OUTLOOK.COM (2603:10a6:20b:735::19)
- by DB9P190MB1323.EURP190.PROD.OUTLOOK.COM (2603:10a6:10:22a::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.14; Tue, 24 Nov
- 2026 11:59:45 +0000
-Received: from AMBP190MB2677.EURP190.PROD.OUTLOOK.COM
- ([fe80::aa3e:c5a9:cecd:5e2b]) by AMBP190MB2677.EURP190.PROD.OUTLOOK.COM
- ([fe80::aa3e:c5a9:cecd:5e2b%4]) with mapi id 15.21.0639.012; Tue, 24 Nov 2026
- 11:59:45 +0000
-Message-ID: <AMBP190MB2677E0D5305710DDABA25C4AB2442@AMBP190MB2677.EURP190.PROD.OUTLOOK.COM>
-Date: Tue, 24 Nov 2026 13:59:42 +0200
-User-Agent: Mozilla Thunderbird
+ Wed, 25 Nov 2026 20:24:47 +0000 (UTC)
+Received: by mail-pg1-x52f.google.com with SMTP id
+ 41be03b00d2f7-cddc597d062so3751488a12.3
+ for <wireguard@lists.zx2c4.com>; Wed, 25 Nov 2026 12:24:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=wolfssl-com.20260707.gappssmtp.com; s=20260707; t=1795638285; x=1796243085;
+ darn=lists.zx2c4.com; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:to
+ :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=IvZnY1KYcNI9apqX5TxwC/tu3epB5Ao8tDOVZ4v1ilE=;
+ b=PuTGCanz/GnO77W54gSZLY+T+zsy7j/cSub1YHQI2tRJLPFRB5J37CFpKtFrtXaiPp
+ lXSupmWwkEHiOuSe/fkOsal7fcJTY+oCuHAhYmGqyFyuqYx8tf8ZNDSLz7mNhCq0k9Xb
+ V1CJ5wT6F4cjTb0gRUcFgKSt9ZydVRpaptOQ+CcJtdufFf+lwJbB6ksSudEuj/SVEmvE
+ 1gCTdTd/EL+8CQmikyuBalB2x6wnMPmRxzlJ1pcS0EiXYOvBzOPdZWDyNvoZPzctxEBV
+ yUQdsot/lHTwuYOLUreqqih8VrKJBZQJ37YX20uznSldOqJxMERoXKIoKXx0v2mMABjS
+ oH/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1795638285; x=1796243085;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:to
+ :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=IvZnY1KYcNI9apqX5TxwC/tu3epB5Ao8tDOVZ4v1ilE=;
+ b=TwXhSs1mat7DkrExstCQK0EqdvGx5FdLjfNecAwH8W6AnB4if9mmyvIZchIThA4EYk
+ aamQ/6T2FsiQav8hKJkeMWpdZ4ZPvcNwV6tx+Z1mQzQkO6KP2fCkZ9jgdXFyCGVR1T5r
+ w4Gdw8EAfebWCFyzSgFsPiv/RKmkOjsdXhzbbGPEhiXqoza25MeO5z547LvVEt69eqKj
+ 1euwgJyeAcZsz+optAXs3dv/4wxv51dnQcgZt3LpQ1EiPTMhutoteDnsKSWy9sPM2AR0
+ lFDN7JgIVESvTQ2sEClx+Nx6tjM0lonx/k/f2tn6ZMAgpxj3Y2EfXGbtd/QjPvt7pEZU
+ lg/Q==
+X-Gm-Message-State: APuU4Z8a40I6vvf+0oDbkKhW/mVz7WyWX1N8pYRExiegIQKudpXRWbLf
+ gtfkcg2guyMJL0S4l8u4zJUO8O1USn9Z8Dk5OdiEr1tHhpOk/fBIazEZg9eY9gkR05yDcgY2FlM
+ QDXxj
+X-Gm-Gg: AZFdTZfBLj1II6J8tQLv0v7msEH5ON+344jJeyPqm7tPDs4WJC9Ve7wnSN7RDtiMO+X
+ mzUL9DnFrtiF6lvDvC0ejkSM0lZllgxIxVrQpnu64WdtAn6BTTm7te/Q5UNoUlkgSGK8a0+jveR
+ Ayu5Ul0LXrbmtCuCHZdzYHozcR85vojpMNpezbwyPDnCVH/+2yFps/VySsJjQwxbZgaCnbjfUNh
+ jBkATKqvBsM/15wWpt3mY4JCAJCLfEbbWENhpMasfkz9BG0v1fZ7cjg2KimrKewIlRsijdZr0ad
+ aLtTX0bDjUBG80q5gHF06beiLwd3kIib/1r/oMNY2NGQiFF0FszFq/IPjJj1hspwgHkJuEwXxhl
+ /oZ9Gqqbhle/XsPZ39dbZRFFjijH72AbVnt4zCcVo7Juavzc91qpm+PVlM8LWtKMvU3gwx7f524
+ whmQSQcyyEF3YxT7dBlE0QtGUirqU5L4wFhSNbCyybHgiatuymcCq9w3s8EtKEel/FRdJbODcPt
+ phNpDtFLDeQS68cUt2vsvV+jr5pH/wCJoWNdP+AdfdnmD2ytMxoRAb9JaFLcNP3mcivHCiAwriN
+ qEunAu7uTwGuI7G2mS9UkJuQYF3iAPfEEOyf17BCPZP+e0mUXxnpvL6UC/0bSw8/eUSHp71cg8i
+ JU1AtUSTbCeFJQe+8d472kmcgad8ISSmO5wG+yeityLuJl08FtLS0u+sOIlf7krEkJVu5l9LzcL
+ CXZYJ+4B/nFYCFeb4ZitdmS5BvGg==
+X-Received: by 2002:a17:90b:3d4d:b0:3ac:95d7:2fa5 with SMTP id
+ 98e67ed59e1d1-3b41c959e14mr18226398a91.44.1795638285226; 
+ Wed, 25 Nov 2026 12:24:45 -0800 (PST)
+Received: from heft.home.arpa ([2601:600:cb00:ad4c:d83e:7dd0:80:da30])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b41adcafe0sm31349653a91.16.2026.11.25.12.24.44
+ for <wireguard@lists.zx2c4.com>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 25 Nov 2026 12:24:44 -0800 (PST)
+From: Mark Atwood <mark@wolfssl.com>
 To: wireguard@lists.zx2c4.com
-Content-Language: en-US
-From: Ercolino de Spiacico <bellocarico@hotmail.com>
-Subject: Target added despite connection failed - Windows
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: JN3P275CA0154.ZAFP275.PROD.OUTLOOK.COM (2603:1086:0:cd::8)
- To AMBP190MB2677.EURP190.PROD.OUTLOOK.COM
- (2603:10a6:20b:735::19)
-X-Microsoft-Original-Message-ID: <0b74a0da-fdfc-44b0-91ef-74f3e1b494e8@hotmail.com>
+Subject: [PATCH] device: noise: take static identity before handshake lock
+Date: Wed, 25 Nov 2026 12:24:43 -0800
+Message-ID: <20261125202443.298749-1-mark@wolfssl.com>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AMBP190MB2677:EE_|DB9P190MB1323:EE_
-X-MS-Office365-Filtering-Correlation-Id: 35c53679-be6e-4fdf-d683-08df4a226e23
-X-Microsoft-Antispam: BCL:0;
- ARA:14566002|24071999003|37011999003|25031999004|15080799012|20031999006|4140399003|25010399006|24021099003|8060799015|23021999003|19110799012|20110799003|6090799003|5072599009|39105399006|40105399003|440099028|3412199025;
-X-Microsoft-Antispam-Message-Info: =?utf-8?B?cHVYcW9OQmZMdEtlQ1Bpb3lvUmlWbUVrS2Rta1ZqM3g3ZTNVdVF6eUlnaHdm?=
- =?utf-8?B?Z1h5UVBQNi9zYVIzYVZ6MXhFSmtRZXlYL0dMWGZYSDl1UzZvQlFLYjQ2M1VL?=
- =?utf-8?B?cTV6ZEl5VWVtay9JdFpWdTRkMGtjeVZITlJZUDE0ZkZXMlhUdnFLSHNiL2lG?=
- =?utf-8?B?RnM3MjRlcDBacUJseGRhQloybEY2ZTdPdlpKNW5tcTJucFlTM0hVbjhacjA3?=
- =?utf-8?B?Q3M1YnA0VjcxS2ZWMVVacTJ3bWN3eHp2R2JRUHEyRWxCeDNLK1BKSE5Oc0dv?=
- =?utf-8?B?QUxjbTlab0hqdTI2Y3lrMWFYaUJVUmFUaFJ5TlJiT2dhWXNNc2RLMVlpdW01?=
- =?utf-8?B?bnpsWXNmbTRwbjc2NWRRejVEMmRmV2tjZmZqb2JmUDhYbFZMbjJscldZeXpm?=
- =?utf-8?B?RW1RZkdXMHpiT0FLd0hNRW5jZklJN2JKV21FWFArRUZjZVlLa2g1dEcyWXFJ?=
- =?utf-8?B?THNQdnpUVzVpcUZ1Vi9HTVNPRXZFTW1OMnd6QzEycDVXY3NtT2p4Z2E4Zng5?=
- =?utf-8?B?LzBKdGIyS2JUaUx6cVExMnN2aHpZRXhjNTJEZ2M0dytKWHBOc2F6SkpDWWRW?=
- =?utf-8?B?T254V3k0Y2N2Rmgwb0o2NG5wWGFUamMxQ1ZoenphVkFtNWYvTGw1NDd5ckcx?=
- =?utf-8?B?WjhYNjNvL213cHhyNGF3WUNrZ2pZZFFnaXJqTmxmUFVSWTNYQ0hBQ0I5cU1x?=
- =?utf-8?B?aGE3WEdrWDZuU0V3T2I1Uk5peG5VM3BNbFFZNmp1YVg3MWxuRU0zUUs4MjVk?=
- =?utf-8?B?blFTZnIrQVAvNmduMWZ0d3pRRW5LUzYyUCtVVStWU3ZOZjJSQUZlK1dwTzFG?=
- =?utf-8?B?NWQyUy9nS2tDK05VaFNKRDRoVzYyb0txcFdaUVhzd3BSNVNKMkZ6cloxbUFn?=
- =?utf-8?B?ZnBHbmNVQlF0VlJRdGRnY1VBdzNNQitZcHdhU2FOUlVrY3N6V3MzM1I5R3l6?=
- =?utf-8?B?QnpFRVJOLzY2MktpcGVUNkw0S2ZnbmpZNU1PMWFxWngrSVQrVHdrekdCRUhG?=
- =?utf-8?B?NDkyUnRxejZ5R1pFZ3pLR1p3bzVvcnNGcHh5Z0lyZ0xjK3JFS2hYSkxKM3cv?=
- =?utf-8?B?SkovS1Q3S0hVc25jMC94SFpKRE9RdzduNFFnK0VmY1JuRmdKK3Q2MU1veE5Y?=
- =?utf-8?B?ZnpHRHhoQk5kK0dKK1dTTXJPTzVsTzIrUTRKYnJpd3JveWYxb2s0Sy9maFdI?=
- =?utf-8?B?bGdOV3BhZS9lV0RJMVFFTU5Da3duOE9SRHBrWU1qTTNWVWpZdlRoS3FzVE5B?=
- =?utf-8?B?Zk0vSWJrclBoV1Q3b1ZpOVRIRW9ncXk2eWh4SWhlSHY5UHhMQVBPZlp2dFZN?=
- =?utf-8?B?M2lQR2NLaUx6WGY5NWpaQjJvL1B5YTdQaG4xLzVMb3RUUkd6ekRQTFpBRHc2?=
- =?utf-8?B?MWk0dHlaVW1xV3NRQVVZMlZuajZodTF4cUR6S0UxMWwyTThheDZTS3ZkazhM?=
- =?utf-8?B?LzcreCtOWEhBRlk0YlV3OVZhSWw2cmhCZVp3N1JkUXc4dmZEYnNIRGUyd1Zs?=
- =?utf-8?Q?+hCqvMYsV+Vdc1clMaMKbSOt6bW?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?VXR3SG9wQVlwNUJObVVFVG5Fb1dWclVSZUpFbEptbFRkRHIyYmFmanA2dDA5?=
- =?utf-8?B?VzlteDRwNklmaDVJbnhXYzNEM0VCUXN2S0lJSGhKSkg2VHRIY0g1ODhhYzdT?=
- =?utf-8?B?MVFwL3RYejlMUmlaTG8yamNKZG91RXFYdHNXTXhUMDg3eHBFVkwwSXNqQTIy?=
- =?utf-8?B?ZlYrTTFka09MQTVoN1pNOEJWZXJuQWp4WWdhem92YitmdlJsTGNwd2VLTU1k?=
- =?utf-8?B?RXBiN3JQc1h4ZjIxaUt3OTE4V1hDUXNUdjZhMk1qS2lpVW1UaGd1cGY3QzVa?=
- =?utf-8?B?Qm9xNy8wWFBoQW5OUmUxbUtTODExMlliLzRMNm9LMVcrRDJPUCtrNnBoaGNT?=
- =?utf-8?B?aVRJNld6bnhTaFFOcWpvWUlJWExiNngxSzErckZoWmtaUThkQUptY1l2TTJI?=
- =?utf-8?B?bHNFUEkzL25xdHJzdWpMTG1xSnNGRFhlQmhnNkpFUDY2R29BVmx1YW5aTWlr?=
- =?utf-8?B?MU41dGVwUFhMRU1mTExRZFd5RGFFNlpSbFBRYmFIOTNGUkQ1VkQ2VEJQM0tD?=
- =?utf-8?B?SSt3MmZXS3JWb1BVSG5PRmZqZW5yOFd5ZWdLNXJFbWRlajY0UGZWRHVhbnNR?=
- =?utf-8?B?aUNhNnhMM0krQ2xPR2pSajVCSVhuUnRQZFV3QStrZnVMVXhiYzM4R0Jicmtu?=
- =?utf-8?B?eFIvSnhySlNwWlNJSGI3bDNINUZGMFRKL3ZLU3lpMFViQThocUJweERtQjlm?=
- =?utf-8?B?Q2F2UXM0SktjNllkZ0NvYXFMTi8wU2RhUFpGSGttazRtaVZ1bnBpcWNwNkk4?=
- =?utf-8?B?MlJwYVc2d2tRUTRyaW9ISmFqWjQxOVR3UFRidmhOaVcrRVcycUlxS0VqZWhR?=
- =?utf-8?B?KzZ4N3FFTHAvSlVsZzVtR3d5eWZUR29Za1ovMHZ5YnlBSHdwT3M2eHVURUVl?=
- =?utf-8?B?S0k5Y0NXcVMzNHdTWkZOQUloNEdRTEltY3pwa2RGczRXbFN4YVMrbGxKM0dk?=
- =?utf-8?B?YTNIWHhKK0pCTGJpNzJ4MjdsV2Q1Y1VRVm54bU1Hd1BqMTlOMElteVFVeWh2?=
- =?utf-8?B?UWthMDZVYVNsVUpMRUcxcDIrMWdnMzNTZzRSWU4xU3JpQVN0eHpWU2JHbFJT?=
- =?utf-8?B?VDVTTDFjM3J4VE9aYWFQRGhLVUxGeEpEeDNPa2VJa1VZOFlHa1NONldMcEJo?=
- =?utf-8?B?UExWTklQYnVFS3B0MzhyaEJId3FBZlBsenFLdm82OVN1S20ydzNLcnQ3QndQ?=
- =?utf-8?B?Ty9GU3Y4NkFUWHdqMkIyTC9lVjZ1elUrRS93WGIwbVVFemlGbkZ3akt5L3Vm?=
- =?utf-8?B?b0pXem5NUEJwMko4bEUrZmJzbTJlSUUrZzcvaHBxRC9vb1ZRSmlveDVRa01W?=
- =?utf-8?B?QmFCRDY2QnRldDRkdDNVazFuV3VueENnQ3k5MFFtT2k3bzd1Nlo2R2t2SWpx?=
- =?utf-8?B?THplVlRJa0I1ZFBocnhvU0hKN0RpMHN5TWxPdTI5cDNwQ2E3NEUrWU1XOEQ1?=
- =?utf-8?B?T0c5OE5tRWxrVTBxbndvZU1RL0dkVEVCSzVHa0N1RUh3YkhxR2svL1I5cUpQ?=
- =?utf-8?B?U2JUYXQxRzl5Zld1Q21XTWIvTSs5M0VUaVNsdmU5U2RHRVZpcjB2WmVlOWpO?=
- =?utf-8?B?bVZBakIzM0IvMzhHY3MzUnVLZStHaGVFaVgxVWpRNUJlS3pTVWs3dVlYMEY2?=
- =?utf-8?B?NFRaQmZ1Y05wQkpFM2pKeXZDR2Q5cFlzZG5MZm1lQ1U4SS8vbG9EeGwvekZU?=
- =?utf-8?B?RnZKMEZFclRrSk9MY2NVa0YrYThSeVMxNFFlaGJMeU9mYmVwSG5SRFR1YVpP?=
- =?utf-8?B?b0gwZGY1bGVGWmcybGpycVZVOFRVWSsxR0xsbC8wd2VOeDRpczRFZnBDUU1o?=
- =?utf-8?B?R2pkZFRSTUtUYzVqaDQraGRONWNVRFFiR285Y0c1WWY1RWRTbGRuYXl3NWZJ?=
- =?utf-8?Q?I8UmHU/nBKad1?=
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b33f1.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 35c53679-be6e-4fdf-d683-08df4a226e23
-X-MS-Exchange-CrossTenant-AuthSource: AMBP190MB2677.EURP190.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Nov 2026 11:59:45.1685 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9P190MB1323
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Sat, 19 Dec 2026 08:59:25 +0000
 X-BeenThere: wireguard@lists.zx2c4.com
 X-Mailman-Version: 2.1.30rc1
@@ -139,25 +85,209 @@ List-Help: <mailto:wireguard-request@lists.zx2c4.com?subject=help>
 List-Subscribe: <https://lists.zx2c4.com/mailman/listinfo/wireguard>,
  <mailto:wireguard-request@lists.zx2c4.com?subject=subscribe>
 Sender: "WireGuard" <wireguard-bounces@lists.zx2c4.com>
-X-Spam-Status: No, score=-4.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-While investigating a potential redundancy solution, I noticed that all 
-WireGuard AllowedIPs entries are installed in the Windows routing table 
-as soon as the tunnel is activated, regardless of whether the 
-corresponding peer is currently reachable or actively exchanging traffic.
+SetPrivateKey acquires device.staticIdentity for writing and holds it
+through a deferred unlock, then calls peer.ExpireCurrentKeypairs, which
+acquires peer.handshake.mutex for writing (device.go:232, 233, 278).
+ConsumeMessageResponse acquired the two in the opposite order: it held
+peer.handshake.mutex for reading and then asked for
+device.staticIdentity (noise-protocol.go:534, 543).
 
-As one of the four configured hosts is currently unreachable, I would 
-prefer that its routes not be installed unless the peer is reachable and 
-has successfully established a session. This would allow a broader, 
-less-specific netmask to act as a redundant path without unintentionally 
-routing traffic toward a peer that is offline.
+A rekey concurrent with an inbound handshake response is therefore a
+circular wait, and the device hangs. Two goroutines are enough; no
+unusual interleaving is needed. SetPrivateKey blocks in
+ExpireCurrentKeypairs waiting for the handshake lock that
+ConsumeMessageResponse holds, while ConsumeMessageResponse waits for the
+static identity that SetPrivateKey holds.
 
-In other words, it would be useful if route installation could be 
-conditional on peer reachability or successful handshake, rather than 
-being based solely on the statically configured AllowedIPs.
+Taking the identity first makes the order uniform with the rest of the
+package: CreateMessageInitiation and ConsumeMessageInitiation already
+take staticIdentity before any handshake lock. It costs nothing here,
+because the only thing that used to precede it is a comparison of
+handshake.state.
+
+Signed-off-by: Mark Atwood <mark@wolfssl.com>
+---
+
+Notes, not part of the commit.
+
+On master, with the reproducer below dropped into device/:
+
+    $ go test ./device/ -run TestRekeyDeadlock -count=1 -timeout 60s
+    panic: test timed out after 1m0s
+
+The two goroutines at the centre of that dump, abridged:
+
+    goroutine [sync.Mutex.Lock]:
+    sync.(*RWMutex).Lock(...)
+    device.(*Peer).ExpireCurrentKeypairs(...)
+            device/peer.go:242
+    device.(*Device).SetPrivateKey(...)
+            device/device.go:278
+
+    goroutine [sync.RWMutex.RLock]:
+    sync.(*RWMutex).RLock(...)
+    device.(*Device).ConsumeMessageResponse.func1(...)
+            device/noise-protocol.go:543
+    device.(*Device).ConsumeMessageResponse(...)
+            device/noise-protocol.go:591
+
+The first holds staticIdentity and wants the handshake; the second holds
+the handshake and wants staticIdentity.
+
+With this patch applied, that test passes in 2s, three -race repeats are
+clean, and go test ./... is green. Tested on go1.27.1, linux/amd64.
+
+Also opened on the GitHub mirror as pull/156, if a PR is easier to read
+than a mail; the mirror has its issue tracker disabled, so there was no
+issue to file there.
+
+Two things that look like the fix and are not:
+
+ - Widening SetPrivateKey's per-peer handshake.mutex.RLock calls to Lock
+   makes the hang easier to reach rather than harder, because it leaves a
+   waiting writer on every peer's handshake while the identity is held.
+   The read locks there are not the defect.
+
+ - SetPrivateKey writes handshake.precomputedStaticStatic while holding
+   only a read lock on the handshake (device.go:270). That reads like a
+   data race and is not one: the field is guarded by staticIdentity, which
+   SetPrivateKey holds for writing and which every reader and every other
+   writer holds at least for reading. -race reports nothing on it across
+   the reproducer.
+
+Unrelated, noticed in passing: go vet ./device/ on master reports
+device/pools_test.go:67:69: call of t.Errorf copies lock value:
+sync/atomic.Uint32 contains sync/atomic.noCopy.
+
+The reproducer:
+
+// device/rekey_deadlock_test.go
+package device
+
+import (
+	"sync"
+	"testing"
+	"time"
+)
+
+// TestRekeyDeadlock hangs on master. SetPrivateKey holds staticIdentity and
+// then takes a handshake for writing via ExpireCurrentKeypairs;
+// ConsumeMessageResponse holds a handshake and then takes staticIdentity.
+//
+// CreateMessageInitiation is here only to keep the handshake in
+// handshakeInitiationCreated, which is what lets ConsumeMessageResponse reach
+// the staticIdentity.RLock, and ExpireCurrentKeypairs only widens the window.
+func TestRekeyDeadlock(t *testing.T) {
+	dev := randDevice(t)
+
+	peerKey, err := newPrivateKey()
+	if err != nil {
+		t.Fatal(err)
+	}
+	peer, err := dev.NewPeer(peerKey.publicKey())
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Two identities to alternate between: SetPrivateKey returns early when
+	// handed the key it already holds.
+	var rekeys [2]NoisePrivateKey
+	for i := range rekeys {
+		k, err := newPrivateKey()
+		if err != nil {
+			t.Fatal(err)
+		}
+		rekeys[i] = k
+	}
+
+	// Gets past the handshake.state check, which is all that precedes the
+	// identity lock, then fails at the Diffie-Hellman. A failed consume
+	// leaves the handshake state alone.
+	response := &MessageResponse{Type: MessageResponseType, Sender: 1}
+
+	receiver := func() uint32 {
+		peer.handshake.mutex.RLock()
+		defer peer.handshake.mutex.RUnlock()
+		return peer.handshake.localIndex
+	}
+
+	deadline := time.Now().Add(2 * time.Second)
+	var wg sync.WaitGroup
+	run := func(f func()) {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for time.Now().Before(deadline) {
+				f()
+			}
+		}()
+	}
+
+	run(func() {
+		for i := range rekeys {
+			if err := dev.SetPrivateKey(rekeys[i]); err != nil {
+				t.Errorf("SetPrivateKey: %v", err)
+				return
+			}
+		}
+	})
+	run(func() { dev.CreateMessageInitiation(peer) })
+	run(func() {
+		r := receiver()
+		if r == 0 {
+			return
+		}
+		response.Receiver = r
+		dev.ConsumeMessageResponse(response)
+	})
+	run(func() { peer.ExpireCurrentKeypairs() })
+
+	wg.Wait()
+}
+ device/noise-protocol.go | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+
+diff --git a/device/noise-protocol.go b/device/noise-protocol.go
+index a0aca36..56747bd 100644
+--- a/device/noise-protocol.go
++++ b/device/noise-protocol.go
+@@ -529,6 +529,17 @@ func (device *Device) ConsumeMessageResponse(msg *MessageResponse) (peer *Peer)
+ 	)
+ 
+ 	ok := func() bool {
++		// lock private key for reading
++		//
++		// This has to be taken before the handshake lock, not after.
++		// SetPrivateKey holds staticIdentity for writing and then takes a
++		// peer's handshake for writing, by way of ExpireCurrentKeypairs, so
++		// acquiring the two in the opposite order here lets a rekey that
++		// races an inbound handshake response deadlock the device.
++
++		device.staticIdentity.RLock()
++		defer device.staticIdentity.RUnlock()
++
+ 		// lock handshake state
+ 
+ 		handshake.mutex.RLock()
+@@ -538,11 +549,6 @@ func (device *Device) ConsumeMessageResponse(msg *MessageResponse) (peer *Peer)
+ 			return false
+ 		}
+ 
+-		// lock private key for reading
+-
+-		device.staticIdentity.RLock()
+-		defer device.staticIdentity.RUnlock()
+-
+ 		// finish 3-way DH
+ 
+ 		mixHash(&hash, &handshake.hash, msg.Ephemeral[:])
+-- 
+2.55.0
+
