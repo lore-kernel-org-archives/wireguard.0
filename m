@@ -2,65 +2,65 @@ Received: from lists.zx2c4.com (lists.zx2c4.com [165.227.139.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB9BA606A68B
-	for <zx2c4-wireguard@archiver.kernel.org>; Thu, 26 Nov 2026 09:47:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26122606A32D
+	for <zx2c4-wireguard@archiver.kernel.org>; Thu, 26 Nov 2026 09:47:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OGkNOTNl
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VqYKeiMy
 Received: 
-	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 3396cfc9;
-	Thu, 26 Nov 2026 09:47:35 +0000 (UTC)
-Received: from mail-ej1-x62b.google.com (mail-ej1-x62b.google.com
- [2a00:1450:4864:20::62b])
- by lists.zx2c4.com (OpenSMTPD) with ESMTPS id ba0e8e78
+	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 27cc194d;
+	Thu, 26 Nov 2026 09:47:37 +0000 (UTC)
+Received: from mail-ej1-x62f.google.com (mail-ej1-x62f.google.com
+ [2a00:1450:4864:20::62f])
+ by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 8fc0254c
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
  for <wireguard@lists.zx2c4.com>;
- Thu, 26 Nov 2026 09:47:31 +0000 (UTC)
-Received: by mail-ej1-x62b.google.com with SMTP id
- a640c23a62f3a-c513a854320so233280266b.0
- for <wireguard@lists.zx2c4.com>; Thu, 26 Nov 2026 01:47:31 -0800 (PST)
+ Thu, 26 Nov 2026 09:47:30 +0000 (UTC)
+Received: by mail-ej1-x62f.google.com with SMTP id
+ a640c23a62f3a-c4d581da0aaso943326166b.2
+ for <wireguard@lists.zx2c4.com>; Thu, 26 Nov 2026 01:47:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795686451; x=1796291251; darn=lists.zx2c4.com;
+ d=gmail.com; s=20260707; t=1795686450; x=1796291250; darn=lists.zx2c4.com;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=UH2IMeYVxT8rS/5LnU9w8cMAnO78HMIPaSbsms7ayDw=;
- b=OGkNOTNlZnrp4RDthhFbZI1qV+l5Z416LgiQLPKKSTLj50eOVrtYueJTOpphoaSg5J
- vUQmpS5VXlQBJ4LIioaZxFWWDHwHKGSEcUmC9ocS5NalfCU5+zQrf5eUOH/TslGPOxv4
- /YB4fGw8NBLg73snXkYCcyxLYA1kqSpvQMNAUtaIsqBOqU9w4fBzyZcF9GuCIuQJrxo3
- svRcdnfxYcAUO2e1V8jpfUfUPLZwhMDaj86tmXULxSz4AOVLb76r+6d7h8Y9ws+PeivQ
- kYXTVZbrCPMAG86zJ07o7wuhYc+aRGhTWmexG/dHsGcTbHDOlsLsyeBUspK9wb9yIlal
- LAHw==
+ bh=Ebxm1DL45nJQcO9+sb8DXg3JXXQ3y5h9iFkKaPDLveg=;
+ b=VqYKeiMyDtzC7OX3drODt8fPeJRWpxQqJDGa+TegqEwmtz088OSA1y15JMYpZsYc0s
+ q40gYUWfzqr3JevhU4w9ZXVpMNwPQ1Lgkl94UkeKful278sd/G6VPWYSOWC+B933JzqX
+ ngS6ZjU3ELoXqq3jPCikt8AWg7hQTUOyepr+D27DPG3b/5aozGMnGTasFBNDOmEJl1nZ
+ dLL+MueQmy3beUcu0WQ2rle6vRqohhRv7ZZKC+mR0QoOWbTkl0cLShiw3v5m6MbmgdXa
+ fQ2k1K1YlO6qrBvvGWXm+Z3uBeysvG79YoxroKBzqnHCNhS567SRKUM5zQQqwqhWZQJx
+ robw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795686451; x=1796291251;
+ d=1e100.net; s=20260707; t=1795686450; x=1796291250;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=UH2IMeYVxT8rS/5LnU9w8cMAnO78HMIPaSbsms7ayDw=;
- b=etqv6fpTRsGjykG7xtpeg5Kkzn2+6h/EolT7mEJy9TGJrLiE0BftdKzM7CkKlELktW
- 9lPRvdIN/dahCZXIe1zBJqY8EYxkYaxVFFXeQaxZWjJOO8IlW/nlAggsENMMKP4PjN3h
- usOHVxgmAl9TdsZkF1F+wUNTK0YxH2sPH8cjCqi30G6EqcbkRG2fXm1SuRX9KRAs70i2
- ryb1u8Yggs7uJojir9cgKAuVMWP4y8UzV/1pnjFJzpFIoGBWU2HjfDb8qV9xz+9HHgsD
- uQ2vRuHoxxqVSCdhIQe2JyeFd5J3QmZ/dlFmw+N5OQDIJtyw07Rf8dvjoA5edepDoiZf
- Sz0A==
-X-Gm-Message-State: APuU4Z9c/12rgorzDqt6d6bHSgDUHgkDsVVfVpnwQD+yCbH4CVg692I3
- MXaRXeZomqSuk0HX5QOcIPK53DYcNKjQmuMaP0NXUVYMUxRpBd0Rbte7
-X-Gm-Gg: AZFdTZea2B1upgUI3ECxGBNnX2rshokVNQavLmMBSxfLRO12gCrMiHykagp5qMOFnbP
- XZV/qdT5MoK/Hu9kasjeX7kU/75TYhyF5UBBZCNg+PXLkkrHwxh/IohYiVNPuOzXp+i5Sd9Npno
- FwnhfG21vG2yY0tmTyvbvtqiO49mFl0ecS3jG3lWHNlDOSJwQJ1AH5AIWwX8KjGVZ6yHl24QEKw
- 7T4cA+qI1mSY1RGw1+BcSmuJVrb8n1ihYGkYTRl/wHY12yEQxcJljcSx6myone4mCZ+3OyH92na
- Adj2ORdvvMSC6dAiMM+lzy2NVGLL57xw6ajB2X963/bpAC1OpCJ1R4WzlMx2iAU1VUNwHcOB+7K
- jA9OrTNaE+6WCxFQ93WwKgCUtvzJ7EpcPxpoEzs82XMDK/LjcsyZsntNuNy+k/z4l82444RixWf
- Z7OuIeWBHGxIZLHespGlbT4r9W9MvXCLnQhs8DuPTxlA5G36zhepERCnAN6velF7k5wjkKNNpq6
- 42eYzXEzeFM4et78BM216qpWfnO0FIXPAGnPaVU8A30ei5rqe2R4xYJ9JgrmpgDY+d5L8ztrquo
- TKJl1GgBuiC37aQlAPDUeMzXhqPQMguZbhNK99JmoYJ78rFC
-X-Received: by 2002:a17:907:bb48:b0:c2d:c98f:4824 with SMTP id
- a640c23a62f3a-c513a9af930mr1554663266b.30.1795686450911; 
+ bh=Ebxm1DL45nJQcO9+sb8DXg3JXXQ3y5h9iFkKaPDLveg=;
+ b=aTaEDxbqZ1ZUBqN/QvAN8KjqTw/KKZjEcjT4s/NU5vtHpPPQ61auQJ+TMij+HPhpfd
+ 4AkbUi0wX1MrPJsBUbFFndsSRxlIP0I4afv04m7i88ugiRy+521wwK5NRN10FLKelgr/
+ fncZ9MlvKbfBgYnsSTGkX0O1LoINpN1r0g4dNhB1/SjDAQn0e0EuR8mMjmQNWpL1dnFx
+ 9jxxDgpRf4une6HIe4q5UgtF2lCMsb4wwl/Dy284g7rfUPQht0J+U9hcjY5P/bfeZNW6
+ K7CMrp2B1NzfdNWFmPPFBwQ5PFJyDDCQJP6YjG0uvSuiOQ1unnZWWJfb2CIAZWACbVtZ
+ un/w==
+X-Gm-Message-State: APuU4Z/fXN0VLv50SfN7G5tf+7ufjfZKRBkRAtFOHTE1QaQ74tqzXLoz
+ 3KUjkzspRyRttcmQFNlQCyfQCOR+SzV6VEldn/lrHa5iWZ5YTQmGwFuy
+X-Gm-Gg: AZFdTZd5/QSaEFjGDxW4zLPq/awdarf7PW+axWr4UmIeF8mlqrcHRpIOBhH2QeR3gh/
+ 3U46gDtf6eZ76Q9NSot3pEcDeUsnMMlaf+cBkFO391x1selylqo7OpZRF7MOPxkeE7bfjTCCDq7
+ hKu0LAtWEtMMSUn4cuJh/Emnmyh1dlzhB3AQLOigePYkgS1NGe2v4DuqKgRxvGEUqSqnEFk7usx
+ /oT2ZxD26pQgQzL64xXpHK34gl4g2u62ozqjru4H/CXRNMkRvqVuEArYWlSb3pIM4tzSOnWCX4q
+ Ul5PUyeCozbP4mgHHtNXr3UJJkHzWtgr/KeTMbEG0+JkCccgL4fMb9Cyggt6yGbnFQ4f6U1H7EZ
+ xUtuVTgpA+Vhi1NL8yX6ZCE6XHlwJT9bb9MomYFnLSqs4jO24xj7zHU4wm+QtGdIdh3zerJPq20
+ XqFkpC+j7860QX8GkhJP4d9nxGqGjomQSc9IdfEUb2B5b6Xyvo0F1/Sz8puCG3S4yBflfD3pHka
+ vZOEG3QT4UrbaWJ4XElmuygawZGYJg9IhZ6g/XAV38PQf/R5W6ImTHYGTC5AVSw8V8c5gAEFrJz
+ PYbTQyCiijE5oOW93HY5bb6QtkDlcahp+KNvIy5Y7HT1+Fhg
+X-Received: by 2002:a17:906:c10e:b0:c41:5e31:5184 with SMTP id
+ a640c23a62f3a-c513a99abe6mr1685897766b.13.1795686450072; 
  Thu, 26 Nov 2026 01:47:30 -0800 (PST)
 Received: from Air-pasichndev ([188.163.8.107])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c513b002b9fsm727100666b.78.2026.11.26.01.47.30
+ a640c23a62f3a-c513b002b9fsm727100666b.78.2026.11.26.01.47.29
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Thu, 26 Nov 2026 01:47:30 -0800 (PST)
+ Thu, 26 Nov 2026 01:47:29 -0800 (PST)
 From: Andrii Pasichnyk <apasichnik9@gmail.com>
 To: "Jason A . Donenfeld" <Jason@zx2c4.com>
 Cc: wireguard@lists.zx2c4.com, netdev@vger.kernel.org,
@@ -69,9 +69,10 @@ Cc: wireguard@lists.zx2c4.com, netdev@vger.kernel.org,
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
  Paolo Abeni <pabeni@redhat.com>, Shuah Khan <shuah@kernel.org>,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH net v2 2/2] wireguard: selftests: remove a peer under load
-Date: Thu, 26 Nov 2026 11:47:22 +0200
-Message-ID: <20261126094722.73025-3-apasichnik9@gmail.com>
+Subject: [PATCH net v2 1/2] wireguard: peer: free packets left on the per-peer
+ queues on removal
+Date: Thu, 26 Nov 2026 11:47:21 +0200
+Message-ID: <20261126094722.73025-2-apasichnik9@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261126094722.73025-1-apasichnik9@gmail.com>
 References: <20261126094722.73025-1-apasichnik9@gmail.com>
@@ -96,69 +97,74 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Remove a peer while a UDP flood keeps its receive queue busy, re-add it,
-and repeat ten times. Packets left on the per-peer queues keep the peer
-and its keypair alive, which the created/destroyed object check at the
-end of netns.sh reports as "merely created".
+peer_remove_after_dead() flushes the crypt workqueue and then disables
+the peer's NAPI. Once a disable is pending, __napi_poll() completes the
+instance after the poll returns even if it used its whole budget, so a
+peer removed while more than one budget of decrypted packets waits on
+rx_queue keeps the rest there. Each entry holds a keypair and a peer
+reference, so the peer is never released; the WARN_ON in rcu_release()
+that checks for leftovers is never reached either.
 
-The ping after the re-add makes the new peer handshake at once. Without
-it the other side keeps using the old keypair until its own timers start
-a handshake, nothing flows in the meantime, and only the first removal
-happens under load.
+Free whatever is left on both per-peer queues once nothing can feed them
+any more: receive entries are single packets, transmit entries lists.
 
-netns.sh sets message_cost to 0, so every removal under load logs up to
-about 1000 "Packet has unallowed src IP" lines. Ten of them overflow the
-256 KB kernel log buffer; the object check then reads an incomplete log,
-reports peers as "merely destroyed" and can miss real leaks. Raise
-CONFIG_LOG_BUF_SHIFT to 20.
+Reproduced with the WireGuard selftest VM (x86 KVM): remove a peer while
+a UDP flood keeps its receive queue busy, re-add it, bring the session
+back up, repeat, then run the selftest's created/destroyed object check.
+With 1 vCPU the unpatched kernel leaks a peer and its keypair in 25-40%
+of such removals ("wg0: Peer 11: merely created"); with this patch, 0 in
+212 removals. The next patch adds the loop to netns.sh.
 
-The loop adds about 13 seconds to a run. Without the previous patch it
-fails in every run with 1 vCPU.
-
+Fixes: e7096c131e51 ("net: WireGuard secure network tunnel")
 Signed-off-by: Andrii Pasichnyk <apasichnik9@gmail.com>
 ---
- tools/testing/selftests/wireguard/netns.sh         | 14 ++++++++++++++
- .../testing/selftests/wireguard/qemu/kernel.config |  2 +-
- 2 files changed, 15 insertions(+), 1 deletion(-)
+ drivers/net/wireguard/peer.c | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-diff --git a/tools/testing/selftests/wireguard/netns.sh b/tools/testing/selftests/wireguard/netns.sh
-index a8f550aec..8303802c0 100755
---- a/tools/testing/selftests/wireguard/netns.sh
-+++ b/tools/testing/selftests/wireguard/netns.sh
-@@ -207,6 +207,20 @@ n0 iptables -F INPUT
- ip1 link set wg0 mtu $orig_mtu
- ip2 link set wg0 mtu $orig_mtu
+diff --git a/drivers/net/wireguard/peer.c b/drivers/net/wireguard/peer.c
+index 1cb502a93..3e08898ce 100644
+--- a/drivers/net/wireguard/peer.c
++++ b/drivers/net/wireguard/peer.c
+@@ -91,6 +91,25 @@ static void peer_make_dead(struct wg_peer *peer)
+ 	/* The caller must now synchronize_net() for this to take effect. */
+ }
  
-+# Remove a peer while a UDP flood keeps its receive queue busy, then re-add it;
-+# packets left on the per-peer queues would keep it from being destroyed,
-+# which the created/destroyed check at the end catches.
-+for ((i = 0; i < 10; ++i)); do
-+	n1 iperf3 -s -1 -B 192.168.241.1 &
-+	pids=( $! ); waitiperf $netns1 $!
-+	n2 iperf3 -Z -t 2 -b 0 -u -l 64 -P 4 -c 192.168.241.1 >/dev/null 2>&1 &
-+	pids+=( $! ); sleep 1
-+	n1 wg set wg0 peer "$pub2" remove
-+	kill "${pids[@]}" 2>/dev/null || true; wait "${pids[@]}" || true
-+	n1 wg set wg0 peer "$pub2" preshared-key <(echo "$psk") allowed-ips 192.168.241.2/32,fd00::2/128 endpoint 127.0.0.1:2
-+	n1 ping -c 1 -W 1 192.168.241.2
-+done
++/* Each queue entry holds a keypair and a peer reference. Transmit entries
++ * are lists of packets, receive entries single packets.
++ */
++static void peer_purge_queue(struct wg_peer *peer, struct prev_queue *queue,
++			     bool lists)
++{
++	struct sk_buff *first;
 +
- # Test using IPv4 that roaming works
- ip0 -4 addr del 127.0.0.1/8 dev lo
- ip0 -4 addr add 127.212.121.99/8 dev lo
-diff --git a/tools/testing/selftests/wireguard/qemu/kernel.config b/tools/testing/selftests/wireguard/qemu/kernel.config
-index 368fd9d60..c69a408a5 100644
---- a/tools/testing/selftests/wireguard/qemu/kernel.config
-+++ b/tools/testing/selftests/wireguard/qemu/kernel.config
-@@ -67,7 +67,7 @@ CONFIG_SYSCTL=y
- CONFIG_SYSFS=y
- CONFIG_TMPFS=y
- CONFIG_CONSOLE_LOGLEVEL_DEFAULT=15
--CONFIG_LOG_BUF_SHIFT=18
-+CONFIG_LOG_BUF_SHIFT=20
- CONFIG_PRINTK_TIME=y
- CONFIG_BLK_DEV_INITRD=y
- CONFIG_LEGACY_VSYSCALL_NONE=y
++	while ((first = wg_prev_queue_peek(queue)) != NULL) {
++		wg_prev_queue_drop_peeked(queue);
++		wg_noise_keypair_put(PACKET_CB(first)->keypair, false);
++		wg_peer_put(peer);
++		if (lists)
++			kfree_skb_list(first);
++		else
++			dev_kfree_skb(first);
++	}
++}
++
+ static void peer_remove_after_dead(struct wg_peer *peer)
+ {
+ 	WARN_ON(!peer->is_dead);
+@@ -122,6 +141,11 @@ static void peer_remove_after_dead(struct wg_peer *peer)
+ 	 * here from process context.
+ 	 */
+ 	netif_napi_del(&peer->napi);
++	/* A NAPI being disabled completes after at most one more poll, which
++	 * may leave packets on rx_queue that still hold references.
++	 */
++	peer_purge_queue(peer, &peer->rx_queue, false);
++	peer_purge_queue(peer, &peer->tx_queue, true);
+ 
+ 	/* Ensure any workstructs we own (like transmit_handshake_work or
+ 	 * clear_peer_work) no longer are in use.
+
+base-commit: e509726660dd06ce107437aecf7c106c9d3fc1e7
 -- 
 2.43.0
 
