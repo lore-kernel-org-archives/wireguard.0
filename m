@@ -2,65 +2,65 @@ Received: from lists.zx2c4.com (lists.zx2c4.com [165.227.139.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F306C606A68D
-	for <zx2c4-wireguard@archiver.kernel.org>; Fri, 27 Nov 2026 10:01:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C817606A69C
+	for <zx2c4-wireguard@archiver.kernel.org>; Fri, 27 Nov 2026 10:01:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N8qGQGXv
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rtw73yLI
 Received: 
-	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 87519338;
-	Fri, 27 Nov 2026 09:59:50 +0000 (UTC)
-Received: from mail-ej1-x62a.google.com (mail-ej1-x62a.google.com
- [2a00:1450:4864:20::62a])
- by lists.zx2c4.com (OpenSMTPD) with ESMTPS id d0626881
+	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 92973e82;
+	Fri, 27 Nov 2026 09:59:52 +0000 (UTC)
+Received: from mail-ed1-x533.google.com (mail-ed1-x533.google.com
+ [2a00:1450:4864:20::533])
+ by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 195f431c
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
  for <wireguard@lists.zx2c4.com>;
- Fri, 27 Nov 2026 09:59:47 +0000 (UTC)
-Received: by mail-ej1-x62a.google.com with SMTP id
- a640c23a62f3a-c513a854320so387925766b.0
- for <wireguard@lists.zx2c4.com>; Fri, 27 Nov 2026 01:59:47 -0800 (PST)
+ Fri, 27 Nov 2026 09:59:48 +0000 (UTC)
+Received: by mail-ed1-x533.google.com with SMTP id
+ 4fb4d7f45d1cf-6bab10844b5so9204652a12.1
+ for <wireguard@lists.zx2c4.com>; Fri, 27 Nov 2026 01:59:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795773587; x=1796378387; darn=lists.zx2c4.com;
+ d=gmail.com; s=20260707; t=1795773588; x=1796378388; darn=lists.zx2c4.com;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=0nK6oALc+naSloQwr+O6Q/o/NLhG5dNIKnSetmOiKA0=;
- b=N8qGQGXvpcFNr6Wx6kzoZSQ2qFUKlcS8oGZjsM2UaUHP8qVT1V+2PrC4fEAdZDwbRS
- 6oc6k3EB6iKp8vW2UzTdrxP5yGSizWqzG46ha54WGoorbbgZIBFPxoia+d4Pt+/DB9UB
- pCpqWKe6UKd7dnQX+frzUKsMBlXcj9A+h9K/QjHzftOy1Xo2vg4De50W9XEQDLm7F0Ca
- rkyFoZ3YGtwSl4Oq3d41ie/c8x7MwIw9tg07q0YpGafrgAtU5IeLOANuJIQSe1R+nhoB
- 7ptzaGjeYgNQrwdPX2gS4/n15ijjeoi4h22VX7luNaQKgqcnPsGi1bn8jWuWorXnBpDD
- zJAQ==
+ bh=HXRFd2cOQNGMDoVqNtgavt7+ro/SHVcuYq+oVmWUa/o=;
+ b=Rtw73yLIr3ILPd19y8AR+/QtUahMgrVnyZB+zfiJ390xi4nY2T7BveUVU4xp8qUiyP
+ 04YBb41NrkYx0n7/OcqfOc6OnriLbcVB0WSewhxah0e5p9dbKcM5Kal4CUmsfBLKaD+K
+ A7hvzpz1bMBf7Dd6WtHRoWw9FLpuvu2UGFoxmVuj7iP/X7uGrcRZi3qBpI4i+dGDs4Sp
+ y8BC0T7Wu0eqZ354oo9Pvk9bcRQj478OESnBQ2w1wKEDf9gNFNmo6vvvadk3CtZHPc6g
+ osq8xE9QP2wWVNKzaZMKROx58m833GASaRkr4/lMkOVlFDjgGjkMU/P412uftSvo4bG+
+ 3u3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795773587; x=1796378387;
+ d=1e100.net; s=20260707; t=1795773588; x=1796378388;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=0nK6oALc+naSloQwr+O6Q/o/NLhG5dNIKnSetmOiKA0=;
- b=cd1QbDgAnfnjST7CPpjtyPrBAPHJtPGaxKH+B+82KPh8weRy7SWxd4SXGqy1E4XnNe
- h2CPTmXJ0nF9TrX33wJGs7rRx1o3V7og33STOKpZKQIvDhdHLunqnYC7vTguLkrextJT
- FfbfjQEH9L4StgY/YnVcxDn+7SH24TdRAjY5Eqp10XrBULdg5YbTeY64m73ZogrbywlQ
- BUXS+hXLuAPpcRXFWb7Eul0WM+zda7MjRDOc7JeqwvM/JyXAquahMQy3WfSqr4aB7kqe
- 0KyQCtrgZFL/a1SbjriiiA1pOhSuuEqqxIQo6K0wySuFmexfhvOioIMSLNNEo8jbZ+DZ
- 4E7Q==
-X-Gm-Message-State: APuU4Z9BSw2vKgNf001NUHcfa7nLiYoAE4NVcS+hKpkfkjentyiBS9ff
- FGn96t+YKrdNY8TLcYucjQBvVF2//pPyKZb7v/8DKHTAatWm22m1iF/a
-X-Gm-Gg: AZFdTZdqkmUBHZsx2raOi4WbJvhGfYlVLSeYJdPo7p+2kVyq1DFPCY6WhH3iQtQsVBg
- TX0Nf1iPnLxwnWiJt7L1/1OEhp1L8nHpk7nrD87k0+oAl+9tIk2ZScPGSpIx4O/7CdNs7J2KgBf
- ldnuxGebgVlMt8H1i6pjBTU9lo2kQhEhh5Mvg1JcfSoWdNvXOmt7T9e0YKXU0111VZM4ZmFHBPy
- PJW4aTiaHOzeQmm0a2aJlD1utHOmAhI2g8dIv9ymmk70FqDsMcENkAmqVcrnteLqk5wA5gyt4tS
- FVjhMrrPq/+Rqq0DRZfDYhKDs/2ac20KB+3WoBnReYDVhkBtcvG+fz5o0j4BqlH9xFN5y1DXQoc
- rO/WBvGpsT/gPiRfQcNCBPAp9pOxsoBTz5RC/+HzzAX5t7fl48r+1AdmCRKMYzNNwbuJUmwnNSQ
- KTwVu9UuVo51/7wez9vaCu0GPq25G5vgmcp/s/JElgIKE/GfqQtIeu1Dmh3HmBzzqsa9skMTxEj
- b8Fscyq14tS315useh3zDc+dRfRkHgOgdz7QOmAroEf3x2ChNNPw7RFF/Pj4w2hntHKA4sDGfRY
- 65Evvtu34e7agVOSIpPZ0odRkIfb7N7EQxzEXpTpF0O7Rr4N
-X-Received: by 2002:a17:906:7944:b0:c41:8e21:4d58 with SMTP id
- a640c23a62f3a-c513a41edc0mr2010416766b.5.1795773587030; 
+ bh=HXRFd2cOQNGMDoVqNtgavt7+ro/SHVcuYq+oVmWUa/o=;
+ b=lpd6dX3vpLy8QUlOyYoIaKEzg37SMGy+kuEyy7qgvrH2Cv48+qzceerENmwbB/j1aE
+ RpMlqoClpv8ixdUKNonpmRDSEhe3p3RbBG/REDdFqUdQ5iW3DTHa8rK4ERKS+u1k93qF
+ J8lUwOhp0QjZ1QgE7FoCBoCsuQRUXmi4XKReNrnP79j3LMhBjhabchmBZRgEUBfNmRgx
+ IEiblKgpVB42jzyy88+I3VZvCqrjubtzsrqWKn3H0FKAQjB+IYWLuVjfhj1Ky0mRgbMO
+ pz5hwyr4dMkETlcp+j5CVfimZCnU7ZhNiCi+zqH1xQ7WD6vdkgDXr/iLI32UaG8zu71S
+ 7CDA==
+X-Gm-Message-State: APuU4Z/1YXQFasHbt0LmMV2NXZ6BLieBHix+ZOtlzIFiLcNqDjWg7m2X
+ hIE4tuMExT5YZ2YplCr3WJQpmXi7mmmHnMV/R4hxXlQMHpx1UiktaCyw
+X-Gm-Gg: AZFdTZcOVfBNqvSSUFeuJMOx/QLE2QGGyXLeACCZkJMgAXlpXDPS/B7eDT8DYL17gQj
+ gnmhV02DLER2d7RryfTcmJjUVN2kK6uN7mbP6UiPqUbN+NpObP3IBIpZ6BwX+7tPNzcM3MwNAiA
+ AQTOgJbdjjvuUSAsaugtTDrC0HpdvPDESXKeVVLIFfM1w7R7/fkss/8MCuRGS9CBUXEY43W4AH2
+ l+WbSK63uToTweFmJT3nDDW0LuN+15wRmiAnjkTq0j6oY6DmUXVdAeeSKZ+Sh+iXHX4lOm99VyB
+ 8cg+mQMHpVLNz9+wcx7aOSqhmNwkD6dyQun6VKbu3s0iUGVuJQhnn2oeHEjOxw6f84/KIU795G7
+ hMEp7DO3b+kQzP5RIxxAmMkISqyG7RMvzrF9/9PDWUF59KYVExS1TzMISZmtatIxhP8etuwoPdn
+ 10P43FSGdYgn5pU4wHoYzDWH8JYUdWHAIiDQnzsCPfJVhgkiIDfkGM61SsJWZRUPMhsSDUv72py
+ Eoks89CtRpKcHFO3xBjDfgFw8Qvn5fP9dDhi/sH5zdVLOCPLoxdZcCBaNQjXxV2QJNylM7/Itev
+ VnVG/sHbo/2EHFFS+Vn2Wjr2clWb0WLWoKSKyuiYMK5oUg0Q3OInoTScZ6cfTUEfujG0Vg==
+X-Received: by 2002:a17:907:968a:b0:c42:bc58:f21 with SMTP id
+ a640c23a62f3a-c51d5adb93emr163106666b.15.1795773587905; 
  Fri, 27 Nov 2026 01:59:47 -0800 (PST)
 Received: from Air-pasichndev ([188.163.8.107])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c513ae8ce16sm841249266b.37.2026.11.27.01.59.46
+ a640c23a62f3a-c513ae8ce16sm841249266b.37.2026.11.27.01.59.47
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Fri, 27 Nov 2026 01:59:46 -0800 (PST)
+ Fri, 27 Nov 2026 01:59:47 -0800 (PST)
 From: Andrii Pasichnyk <apasichnik9@gmail.com>
 To: "Jason A . Donenfeld" <Jason@zx2c4.com>
 Cc: wireguard@lists.zx2c4.com, netdev@vger.kernel.org,
@@ -69,14 +69,13 @@ Cc: wireguard@lists.zx2c4.com, netdev@vger.kernel.org,
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
  Paolo Abeni <pabeni@redhat.com>, Shuah Khan <shuah@kernel.org>,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2 1/2] wireguard: peer: free packets left on the
- per-peer queues on removal
-Date: Fri, 27 Nov 2026 11:59:43 +0200
-Message-ID: <20261127095944.17844-1-apasichnik9@gmail.com>
+Subject: Re: [PATCH net v2 2/2] wireguard: selftests: remove a peer under load
+Date: Fri, 27 Nov 2026 11:59:44 +0200
+Message-ID: <20261127095944.17844-2-apasichnik9@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179577288773.3135.10772290029017294104@kernel.org>
-References: <20261126094722.73025-2-apasichnik9@gmail.com>
- <179577288773.3135.10772290029017294104@kernel.org>
+In-Reply-To: <179577288974.3135.10854019193613008297@kernel.org>
+References: <20261126094722.73025-3-apasichnik9@gmail.com>
+ <179577288974.3135.10854019193613008297@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -98,35 +97,37 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Sashiko AI review wrote:
-> [Severity: High]
-> Can this purge of peer->tx_queue run while peer->transmit_packet_work is
-> still pending or running on packet_crypt_wq?
+> [Severity: Medium]
+> Does 1 MiB leave enough headroom for what the new loop can log?
 
-Yes, it can. An encrypt worker that the second flush waits for can queue
-transmit_packet_work after that flush has started, and then nothing
-waits for it. Before this patch that was harmless, because the entries
-on tx_queue keep the peer alive until the worker has consumed them. The
-purge breaks that.
+In the runs I made it stayed well below that: about 217 lines per
+removal on average over 200 removals, and 340-400 KB for the busiest ten
+in a row. But the worst case is what you computed, so v3 raises
+CONFIG_LOG_BUF_SHIFT to 21.
 
-> Would a flush_work() or cancel_work_sync() on &peer->transmit_packet_work
-> before purging tx_queue close this window?
+> Would setting a non-zero message_cost while the loop runs avoid relying
+> on such a thin margin?
 
-It would, but the tx_queue purge is not needed at all. The leak I
-reproduced is on rx_queue only: the transmit worker has no budget and
-drains everything that is ready. So v3 will drop the tx_queue purge and
-free only what the disabled NAPI left on rx_queue.
-
-As far as I can see rx_queue does not have the same window: a decrypt
-worker queues no further work when it is done, it only schedules the
-NAPI, and napi_disable() waits for the poll.
+No: the "Keypair N created/destroyed" lines are rate limited by the same
+setting, and the object check at the end needs all of them.
 
 > [Severity: Low]
-> That makes the new comment the accurate one. Should the old comment be
-> updated to match?
+> Could the commit message give the detection rate with the default
+> NR_CPUS? Or it could say that NR_CPUS=1 is needed to reproduce the
+> regression reliably.
 
-Yes. v3 updates it and says why tx_queue is left alone.
+I only have single unpatched runs there: one with 2 CPUs failed, one
+with 4 CPUs passed. v3 says that NR_CPUS=1 is the configuration that
+checks for this.
+
+> [Severity: Low]
+> Does anything confirm that the peer is actually under load when it is
+> removed?
+
+Not in the script. In the runs above every iteration had an accepted
+iperf3 connection before the removal (10 of 10 and 200 of 200), on KVM;
+I have not run it under TCG. I kept the loop minimal as Jason asked, and
+can add a transfer check if that is preferred.
 
 Thanks,
 Andrii
-
-pw-bot: cr
