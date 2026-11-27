@@ -2,50 +2,48 @@ Received: from lists.zx2c4.com (lists.zx2c4.com [165.227.139.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4EE2606A323
-	for <zx2c4-wireguard@archiver.kernel.org>; Thu, 26 Nov 2026 10:03:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40421606A326
+	for <zx2c4-wireguard@archiver.kernel.org>; Fri, 27 Nov 2026 09:48:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ys+wYQWG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZXJfFa1p
 Received: 
-	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 792b5c3b;
-	Thu, 26 Nov 2026 09:52:47 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 374af947
+	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 136853b2;
+	Fri, 27 Nov 2026 09:48:13 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 71c911e5
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
  for <wireguard@lists.zx2c4.com>;
- Thu, 26 Nov 2026 09:52:43 +0000 (UTC)
+ Fri, 27 Nov 2026 09:48:10 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 2DB2440AA4;
- Thu, 26 Nov 2026 09:52:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18EB21F000D0;
- Thu, 26 Nov 2026 09:52:41 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 3F26C625C9;
+ Fri, 27 Nov 2026 09:48:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C0641F00929;
+ Fri, 27 Nov 2026 09:48:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795686761;
- bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=Ys+wYQWGGcbJeTfBrLmhTP+DCqwejh61nwS9XuJ42hdUAgCf0XKaLCVc8BQaHMwFj
- ZeLkzJ44YkASJ/eRsfBqP8zkFXxx6V+PHVsFbBETAeMujSBYOHtNSanP4T8WsH8+US
- pgxB3j+vCeI0+fDYpCUNNU2k0aN29dpmOgOSngDfvrgGCaVIGrrztZmGM9WfVBlFMR
- DCr8nPvyn0VEiTISX6WQj4HofxJF92QTDldWhgBgzQ5pAYBKQ2sb5gZNIQokxq703l
- 1B39hRBNB3Fw7QDh8crj0NCwLVqXwcVEP1JU3Xw/K8LPiliOU1uiVTBbbEcBm67Cz5
- jpreiR6BS7Zxw==
-From: netdev-bot+sinfo@kernel.org
-To: Andrii Pasichnyk <apasichnik9@gmail.com>
-Cc: "Jason A . Donenfeld" <Jason@zx2c4.com>, wireguard@lists.zx2c4.com,
- netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2 0/2] wireguard: free queued packets on peer
- removal, and test it
-Date: Thu, 26 Nov 2026 09:52:40 +0000
-Message-ID: <179568676064.3294.9567118397760540141@kernel.org>
-In-Reply-To: <20261126094722.73025-1-apasichnik9@gmail.com>
-References: <20261126094722.73025-1-apasichnik9@gmail.com>
-Auto-Submitted: auto-generated
+ s=k20260515; t=1795772888;
+ bh=CtR9zbja128/tqNXZ1sd4nsIOtsn8t0YXyFSEJVxCY0=;
+ h=Subject:From:To:Cc:Date:In-Reply-To:References;
+ b=ZXJfFa1prBGQN8yTSZak06j+vAF1uYCaoDm8x/hMec/a9ItrLOeiJ/aIlnJU51KKr
+ qMxnfn2CZI3UupRkeSE1Ierf5OpCsxLBb7kLHg1y77/2ilOLCBUiXKtYgIMwrZmUqH
+ J1trcNU6L6OVkOiQtjL3snnF9f0c5pgHtCbUp9tZNiiMVYlaRkekIM0GTPhT7ix8P3
+ mzZ4o0YCURYpJ5NeAMy9E2BlhSxJMJsg3nX2Cx3vN6XN5snL5kU+iU8fQnQYf9AlNP
+ bWXKpPjOHFjGW3ldyyVoRSAGEo3zo7CTT8XefDuCXbq1l84FY83sANSOnjzY1VufXh
+ TLTU/EQhFYUXQ==
+Subject: Re: [PATCH net v2 1/2] wireguard: peer: free packets left on the
+ per-peer queues on removal
+From: netdev-bot+sashiko@kernel.org
+To: apasichnik9@gmail.com
+Cc: Jason@zx2c4.com, wireguard@lists.zx2c4.com, netdev@vger.kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Fri, 27 Nov 2026 09:48:07 +0000
+Message-ID: <179577288773.3135.10772290029017294104@kernel.org>
+In-Reply-To: <20261126094722.73025-2-apasichnik9@gmail.com>
+References: <20261126094722.73025-2-apasichnik9@gmail.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-BeenThere: wireguard@lists.zx2c4.com
@@ -58,28 +56,169 @@ List-Help: <mailto:wireguard-request@lists.zx2c4.com?subject=help>
 List-Subscribe: <https://lists.zx2c4.com/mailman/listinfo/wireguard>,
  <mailto:wireguard-request@lists.zx2c4.com?subject=subscribe>
 Sender: "WireGuard" <wireguard-bounces@lists.zx2c4.com>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi!
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+- [High] The new tx_queue purge in peer_remove_after_dead()
+  (drivers/net/wireguard/peer.c:148) can run while…
+- [Low] In peer_remove_after_dead() (drivers/net/wireguard/peer.c), the
+  patch adds a purge of the per-peer queues and a comment saying entries…
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+--
+
+wireguard: peer: free packets left on the per-peer queues on removal
+
+This patch adds peer_purge_queue(). peer_remove_after_dead() calls it
+after netif_napi_del() to free anything still left on peer->rx_queue and
+peer->tx_queue. The aim is to fix a peer/keypair leak: once a disable is
+pending, NAPI completes even when more than one budget of decrypted
+packets is still sitting on rx_queue.
+
+> diff --git a/drivers/net/wireguard/peer.c b/drivers/net/wireguard/peer.c
+> index 1cb502a932e07..3e08898cec5ec 100644
+> --- a/drivers/net/wireguard/peer.c
+> +++ b/drivers/net/wireguard/peer.c
+> @@ -91,6 +91,25 @@ static void peer_make_dead(struct wg_peer *peer)
+>  	/* The caller must now synchronize_net() for this to take effect. */
+>  }
+>  
+> +/* Each queue entry holds a keypair and a peer reference. Transmit entries
+> + * are lists of packets, receive entries single packets.
+> + */
+> +static void peer_purge_queue(struct wg_peer *peer, struct prev_queue *queue,
+> +			     bool lists)
+> +{
+> +	struct sk_buff *first;
+> +
+> +	while ((first = wg_prev_queue_peek(queue)) != NULL) {
+> +		wg_prev_queue_drop_peeked(queue);
+> +		wg_noise_keypair_put(PACKET_CB(first)->keypair, false);
+> +		wg_peer_put(peer);
+> +		if (lists)
+> +			kfree_skb_list(first);
+> +		else
+> +			dev_kfree_skb(first);
+> +	}
+> +}
+> +
+
+[ ... ]
+
+> @@ -122,6 +141,11 @@ static void peer_remove_after_dead(struct wg_peer *peer)
+>  	 * here from process context.
+>  	 */
+>  	netif_napi_del(&peer->napi);
+> +	/* A NAPI being disabled completes after at most one more poll, which
+> +	 * may leave packets on rx_queue that still hold references.
+> +	 */
+> +	peer_purge_queue(peer, &peer->rx_queue, false);
+> +	peer_purge_queue(peer, &peer->tx_queue, true);
+
+[Severity: High]
+Can this purge of peer->tx_queue run while peer->transmit_packet_work is
+still pending or running on packet_crypt_wq?
+
+All peers on a device share wg->encrypt_queue, and the per-CPU
+wg_packet_encrypt_worker() drains it. Each flush_workqueue() call only
+waits for work that was queued before that flush started. Here is one
+possible interleaving:
+
+flush_workqueue() #1 (step a) is running
+  another peer's xmit queues encrypt worker W on packet_crypt_wq
+    (flush #1 does not wait for W)
+  W pops one of this peer's entries from the shared ring
+flush #1 returns
+
+flush_workqueue() #2 (step b.1) waits for W
+  W: wg_packet_encrypt_worker()->wg_queue_enqueue_per_peer_tx()
+       queue_work_on(..., peer->device->packet_crypt_wq,
+                     &peer->transmit_packet_work);
+    (queued after flush #2 started, so nothing waits for it)
+flush #2 returns
+
+napi_disable();
+netif_napi_del();    /* only a synchronize_net() */
+peer_purge_queue(peer, &peer->tx_queue, true);
+
+If wg_packet_tx_worker() runs at the same time, it and peer_purge_queue()
+both consume tx_queue. prev_queue is single-consumer, so
+wg_prev_queue_peek() and wg_prev_queue_dequeue() update queue->peeked and
+queue->tail without a lock.
+
+Could both sides get the same skb list? That would mean a double
+kfree_skb_list() plus a double wg_noise_keypair_put() and wg_peer_put().
+
+If transmit_packet_work is still pending instead, the purge drops the
+peer references held by the tx_queue entries. The final wg_peer_put() in
+peer_remove_after_dead() can then go through
+kref_release()->call_rcu(rcu_release) and free the peer while
+transmit_packet_work is still linked on the workqueue.
+
+Would wg_packet_tx_worker() then run container_of() on freed memory?
+
+Before this patch, a late tx worker was the only consumer, and the queued
+entries kept the peer alive.
+
+This also seems to contradict the commit message:
+
+  Free whatever is left on both per-peer queues once nothing can feed
+  them any more
+
+The follow-up patch in the series only touches the selftests and does
+not change this code.
+
+Would a flush_work() or cancel_work_sync() on &peer->transmit_packet_work
+before purging tx_queue close this window?
+
+[Severity: Low]
+This isn't a bug, but the earlier comment in peer_remove_after_dead() is
+left as it was, and it now contradicts the new one:
+
+	/* The transition between packet encryption/decryption queues isn't
+	 * guarded by is_dead, but each reference's life is strictly bounded by
+	 * two generations: once for parallel crypto and once for serial
+	 * ingestion, so we can simply flush twice, and be sure that we no
+	 * longer have references inside these queues.
+	 */
+
+The a), b.1) and b.2.1) step comments also still describe the two
+flushes plus napi_disable() as a complete drain.
+
+__napi_poll() in net/core/dev.c does this:
+
+	if (unlikely(napi_disable_pending(n))) {
+		napi_complete(n);
+		return work;
+	}
+
+That makes the new comment the accurate one. Should the old comment be
+updated to match?
+
+Also, the new comment only covers rx_queue, but the next line purges
+tx_queue too. Could the comment say why the tx_queue purge is needed, or
+that it is only defensive?
+
+The follow-up selftest patch in the series doesn't update this comment
+either.
+
+>  
+>  	/* Ensure any workstructs we own (like transmit_handshake_work or
+>  	 * clear_peer_work) no longer are in use.
+
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261126094722.73025-1-apasichnik9%40gmail.com
