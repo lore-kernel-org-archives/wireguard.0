@@ -2,49 +2,84 @@ Received: from lists.zx2c4.com (lists.zx2c4.com [165.227.139.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C834606A68C
-	for <zx2c4-wireguard@archiver.kernel.org>; Fri, 27 Nov 2026 09:48:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F306C606A68D
+	for <zx2c4-wireguard@archiver.kernel.org>; Fri, 27 Nov 2026 10:01:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K2ST3CQa
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N8qGQGXv
 Received: 
-	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 121e655e;
-	Fri, 27 Nov 2026 09:48:16 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 4e048ba3
+	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 87519338;
+	Fri, 27 Nov 2026 09:59:50 +0000 (UTC)
+Received: from mail-ej1-x62a.google.com (mail-ej1-x62a.google.com
+ [2a00:1450:4864:20::62a])
+ by lists.zx2c4.com (OpenSMTPD) with ESMTPS id d0626881
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
  for <wireguard@lists.zx2c4.com>;
- Fri, 27 Nov 2026 09:48:12 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 3CEBB62550;
- Fri, 27 Nov 2026 09:48:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 296401F00898;
- Fri, 27 Nov 2026 09:48:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795772890;
- bh=0g7WYB6uoahgDBa/G7HAgtzGq2iMqoL02xTsrofOnbE=;
- h=Subject:From:To:Cc:Date:In-Reply-To:References;
- b=K2ST3CQax1RGy7nJk8oNQk+zQ/mAb4WUwQlvbave292QHfi4nG0yFLFw2Lv00jzbM
- xMoKqRpkmYh63bMHdfV+DgiRPTc4TX9rkdrXwpDrw7OqSFJcUeAmL+OneNFwfM8kVe
- Sh8QBNdULnf4dp1mmdCrsOFx00sZfFskDO6a7piRVuYXBc3kcKqaUksB9q9fTgoZyB
- 5B3/yeN1gU1r1iLGOpicK4Mv1hkwvfwOmdJQ9BGCHU9XQwHS/0MdToPSLyQM7t9pY6
- aXG7H5tTp5Lb6YKwSwcHsQftKP70kNY9CCzMpZF3rfeVs0aRCVenuRTgwfeYfn8ial
- XLmOleYyz++Ew==
-Subject: Re: [PATCH net v2 2/2] wireguard: selftests: remove a peer under load
-From: netdev-bot+sashiko@kernel.org
-To: apasichnik9@gmail.com
-Cc: Jason@zx2c4.com, wireguard@lists.zx2c4.com, netdev@vger.kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
+ Fri, 27 Nov 2026 09:59:47 +0000 (UTC)
+Received: by mail-ej1-x62a.google.com with SMTP id
+ a640c23a62f3a-c513a854320so387925766b.0
+ for <wireguard@lists.zx2c4.com>; Fri, 27 Nov 2026 01:59:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1795773587; x=1796378387; darn=lists.zx2c4.com;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=0nK6oALc+naSloQwr+O6Q/o/NLhG5dNIKnSetmOiKA0=;
+ b=N8qGQGXvpcFNr6Wx6kzoZSQ2qFUKlcS8oGZjsM2UaUHP8qVT1V+2PrC4fEAdZDwbRS
+ 6oc6k3EB6iKp8vW2UzTdrxP5yGSizWqzG46ha54WGoorbbgZIBFPxoia+d4Pt+/DB9UB
+ pCpqWKe6UKd7dnQX+frzUKsMBlXcj9A+h9K/QjHzftOy1Xo2vg4De50W9XEQDLm7F0Ca
+ rkyFoZ3YGtwSl4Oq3d41ie/c8x7MwIw9tg07q0YpGafrgAtU5IeLOANuJIQSe1R+nhoB
+ 7ptzaGjeYgNQrwdPX2gS4/n15ijjeoi4h22VX7luNaQKgqcnPsGi1bn8jWuWorXnBpDD
+ zJAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1795773587; x=1796378387;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=0nK6oALc+naSloQwr+O6Q/o/NLhG5dNIKnSetmOiKA0=;
+ b=cd1QbDgAnfnjST7CPpjtyPrBAPHJtPGaxKH+B+82KPh8weRy7SWxd4SXGqy1E4XnNe
+ h2CPTmXJ0nF9TrX33wJGs7rRx1o3V7og33STOKpZKQIvDhdHLunqnYC7vTguLkrextJT
+ FfbfjQEH9L4StgY/YnVcxDn+7SH24TdRAjY5Eqp10XrBULdg5YbTeY64m73ZogrbywlQ
+ BUXS+hXLuAPpcRXFWb7Eul0WM+zda7MjRDOc7JeqwvM/JyXAquahMQy3WfSqr4aB7kqe
+ 0KyQCtrgZFL/a1SbjriiiA1pOhSuuEqqxIQo6K0wySuFmexfhvOioIMSLNNEo8jbZ+DZ
+ 4E7Q==
+X-Gm-Message-State: APuU4Z9BSw2vKgNf001NUHcfa7nLiYoAE4NVcS+hKpkfkjentyiBS9ff
+ FGn96t+YKrdNY8TLcYucjQBvVF2//pPyKZb7v/8DKHTAatWm22m1iF/a
+X-Gm-Gg: AZFdTZdqkmUBHZsx2raOi4WbJvhGfYlVLSeYJdPo7p+2kVyq1DFPCY6WhH3iQtQsVBg
+ TX0Nf1iPnLxwnWiJt7L1/1OEhp1L8nHpk7nrD87k0+oAl+9tIk2ZScPGSpIx4O/7CdNs7J2KgBf
+ ldnuxGebgVlMt8H1i6pjBTU9lo2kQhEhh5Mvg1JcfSoWdNvXOmt7T9e0YKXU0111VZM4ZmFHBPy
+ PJW4aTiaHOzeQmm0a2aJlD1utHOmAhI2g8dIv9ymmk70FqDsMcENkAmqVcrnteLqk5wA5gyt4tS
+ FVjhMrrPq/+Rqq0DRZfDYhKDs/2ac20KB+3WoBnReYDVhkBtcvG+fz5o0j4BqlH9xFN5y1DXQoc
+ rO/WBvGpsT/gPiRfQcNCBPAp9pOxsoBTz5RC/+HzzAX5t7fl48r+1AdmCRKMYzNNwbuJUmwnNSQ
+ KTwVu9UuVo51/7wez9vaCu0GPq25G5vgmcp/s/JElgIKE/GfqQtIeu1Dmh3HmBzzqsa9skMTxEj
+ b8Fscyq14tS315useh3zDc+dRfRkHgOgdz7QOmAroEf3x2ChNNPw7RFF/Pj4w2hntHKA4sDGfRY
+ 65Evvtu34e7agVOSIpPZ0odRkIfb7N7EQxzEXpTpF0O7Rr4N
+X-Received: by 2002:a17:906:7944:b0:c41:8e21:4d58 with SMTP id
+ a640c23a62f3a-c513a41edc0mr2010416766b.5.1795773587030; 
+ Fri, 27 Nov 2026 01:59:47 -0800 (PST)
+Received: from Air-pasichndev ([188.163.8.107])
+ by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c513ae8ce16sm841249266b.37.2026.11.27.01.59.46
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Fri, 27 Nov 2026 01:59:46 -0800 (PST)
+From: Andrii Pasichnyk <apasichnik9@gmail.com>
+To: "Jason A . Donenfeld" <Jason@zx2c4.com>
+Cc: wireguard@lists.zx2c4.com, netdev@vger.kernel.org,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Shuah Khan <shuah@kernel.org>,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Fri, 27 Nov 2026 09:48:09 +0000
-Message-ID: <179577288974.3135.10854019193613008297@kernel.org>
-In-Reply-To: <20261126094722.73025-3-apasichnik9@gmail.com>
-References: <20261126094722.73025-3-apasichnik9@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2 1/2] wireguard: peer: free packets left on the
+ per-peer queues on removal
+Date: Fri, 27 Nov 2026 11:59:43 +0200
+Message-ID: <20261127095944.17844-1-apasichnik9@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179577288773.3135.10772290029017294104@kernel.org>
+References: <20261126094722.73025-2-apasichnik9@gmail.com>
+ <179577288773.3135.10772290029017294104@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: wireguard@lists.zx2c4.com
 X-Mailman-Version: 2.1.30rc1
 Precedence: list
@@ -55,166 +90,43 @@ List-Help: <mailto:wireguard-request@lists.zx2c4.com?subject=help>
 List-Subscribe: <https://lists.zx2c4.com/mailman/listinfo/wireguard>,
  <mailto:wireguard-request@lists.zx2c4.com?subject=subscribe>
 Sender: "WireGuard" <wireguard-bounces@lists.zx2c4.com>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Sashiko AI review wrote:
+> [Severity: High]
+> Can this purge of peer->tx_queue run while peer->transmit_packet_work is
+> still pending or running on packet_crypt_wq?
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+Yes, it can. An encrypt worker that the second flush waits for can queue
+transmit_packet_work after that flush has started, and then nothing
+waits for it. Before this patch that was harmless, because the entries
+on tx_queue keep the peer alive until the worker has consumed them. The
+purge breaks that.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> Would a flush_work() or cancel_work_sync() on &peer->transmit_packet_work
+> before purging tx_queue close this window?
 
-- [Medium] Raising CONFIG_LOG_BUF_SHIFT from 18 to 20 leaves almost no
-  headroom for the log volume the new loop in…
-- [Low] The commit message gives the test's ability to detect the
-  regression only for 1 vCPU ('Without the previous patch it fails in…
-- [Low] The new loop in netns.sh (lines 213-222) relies on fixed waits at
-  two points and checks neither result.
+It would, but the tx_queue purge is not needed at all. The leak I
+reproduced is on rx_queue only: the transmit worker has no budget and
+drains everything that is ready. So v3 will drop the tx_queue purge and
+free only what the disabled NAPI left on rx_queue.
 
---
+As far as I can see rx_queue does not have the same window: a decrypt
+worker queues no further work when it is done, it only schedules the
+NAPI, and napi_disable() waits for the poll.
 
-wireguard: selftests: remove a peer under load
+> [Severity: Low]
+> That makes the new comment the accurate one. Should the old comment be
+> updated to match?
 
-This adds a loop to netns.sh that removes and re-adds a peer ten times
-while a UDP iperf3 flood keeps its receive queue busy. The final
-created/destroyed object check should then catch peers or keypairs that
-queued packets keep alive. It also raises CONFIG_LOG_BUF_SHIFT from 18 to
-20 in the qemu kernel.config so the log can hold the extra output.
+Yes. v3 updates it and says why tx_queue is left alone.
 
-> The loop adds about 13 seconds to a run. Without the previous patch it
-> fails in every run with 1 vCPU.
+Thanks,
+Andrii
 
-[Severity: Low]
-The detection rate is given only for 1 vCPU, but the qemu harness uses
-4 vCPUs by default:
-
-tools/testing/selftests/wireguard/qemu/Makefile:
-NR_CPUS ?= 4
-...
-		-smp $(NR_CPUS) \
-
-With 4 vCPUs, NAPI and the decrypt workers get more CPU time to drain
-rx_queue before napi_disable(). The loop may therefore catch the
-regression less often in a default run.
-
-Could the commit message give the detection rate with the default
-NR_CPUS? Or it could say that NR_CPUS=1 is needed to reproduce the
-regression reliably.
-
-> diff --git a/tools/testing/selftests/wireguard/netns.sh b/tools/testing/selftests/wireguard/netns.sh
-> index a8f550aecb35d..8303802c02f27 100755
-> --- a/tools/testing/selftests/wireguard/netns.sh
-> +++ b/tools/testing/selftests/wireguard/netns.sh
-> @@ -207,6 +207,20 @@ n0 iptables -F INPUT
-
-[ ... ]
-
-> +for ((i = 0; i < 10; ++i)); do
-> +	n1 iperf3 -s -1 -B 192.168.241.1 &
-> +	pids=( $! ); waitiperf $netns1 $!
-> +	n2 iperf3 -Z -t 2 -b 0 -u -l 64 -P 4 -c 192.168.241.1 >/dev/null 2>&1 &
-> +	pids+=( $! ); sleep 1
-> +	n1 wg set wg0 peer "$pub2" remove
-> +	kill "${pids[@]}" 2>/dev/null || true; wait "${pids[@]}" || true
-> +	n1 wg set wg0 peer "$pub2" preshared-key <(echo "$psk") allowed-ips 192.168.241.2/32,fd00::2/128 endpoint 127.0.0.1:2
-> +	n1 ping -c 1 -W 1 192.168.241.2
-> +done
-
-[Severity: Low]
-Does anything confirm that the peer is actually under load when it is
-removed?
-
-The fixed sleep 1 is the only ordering between starting the flood and
-the removal. The client's output goes to /dev/null, and wait ... || true
-throws away its exit status.
-
-The iperf3 UDP streams might not start within that second, which is
-possible on slow TCG targets. The iteration would then remove an idle
-peer and the final object check would still pass. The leak this loop
-targets would go unnoticed.
-
-Checking wg show wg0 transfer, or rx_bytes on n1, before the removal
-would catch that.
-
-Separately, can the single ping abort the whole run? It needs a full new
-handshake plus a round trip within 1 second. It also runs under set -e
-with no retry.
-
-If a handshake packet is lost or late, the next attempt only comes after
-REKEY_TIMEOUT (5 seconds). The ping then fails and netns.sh exits.
-
-Right after the removal, up to 1024 queued packets may still be draining.
-About 1000 KERN_DEBUG lines are also going to the console, because
-init.c writes 9 to /proc/sys/kernel/printk.
-
-Other places in netns.sh already use a single 1-second ping after a
-handshake without trouble. This is a timing concern rather than an
-observed failure.
-
-> diff --git a/tools/testing/selftests/wireguard/qemu/kernel.config b/tools/testing/selftests/wireguard/qemu/kernel.config
-> index 368fd9d600c83..c69a408a5a94c 100644
-> --- a/tools/testing/selftests/wireguard/qemu/kernel.config
-> +++ b/tools/testing/selftests/wireguard/qemu/kernel.config
-> @@ -67,7 +67,7 @@ CONFIG_SYSCTL=y
-
-[ ... ]
-
-> -CONFIG_LOG_BUF_SHIFT=18
-> +CONFIG_LOG_BUF_SHIFT=20
-
-[Severity: Medium]
-Does 1 MiB leave enough headroom for what the new loop can log?
-
-netns.sh sets message_cost to 0, and WIREGUARD_DEBUG=y defines DEBUG.
-In wg_peer_remove(), peer_make_dead() takes the peer out of allowedips
-first. NAPI then keeps draining peer->rx_queue until napi_disable().
-
-Each packet handled in that window fails the source check and logs a
-line:
-
-drivers/net/wireguard/receive.c:wg_packet_consume_data_done() {
-    ...
-	net_dbg_skb_ratelimited("%s: Packet has unallowed src IP (%pISc) from peer %llu (%pISpfsc)\n",
-    ...
-}
-
-The only limit on the per-peer queue is in wg_prev_queue_enqueue():
-
-	if (!atomic_add_unless(&queue->count, 1, MAX_QUEUED_PACKETS))
-
-MAX_QUEUED_PACKETS is 1024, so one removal can log about 1024 of these
-lines. Each record takes about 96 bytes in the printk data ring: about
-86 bytes of text plus the 8-byte block id, rounded up.
-
-Ten removals can then use 10 * 1024 * 96 = 983,040 bytes. That is about
-94% of the 1,048,576-byte ring. Even with the commit message's estimate
-of about 1000 lines per removal, it is still about 91%.
-
-That leaves roughly 65-88 KiB for everything else netns.sh logs, from
-the run's start to its end. This covers the "created" lines from
-configure_peers at the start, the handshake and keepalive debug lines,
-and about 80 netlink-test peers. n2's original "Peer N created" record
-has to survive the whole run.
-
-If the ring wraps, the object check at the end of netns.sh would see a
-"destroyed" record without its "created" record. It would then report
-"merely destroyed", which is the failure this change is meant to
-prevent.
-
-The rest of the log has not been measured, so this rests on the
-arithmetic above.
-
-Would setting a non-zero message_cost while the loop runs avoid relying
-on such a thin margin? A larger shift such as 21 would also work.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261126094722.73025-1-apasichnik9%40gmail.com
+pw-bot: cr
