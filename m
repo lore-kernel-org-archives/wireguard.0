@@ -2,46 +2,45 @@ Received: from lists.zx2c4.com (lists.zx2c4.com [165.227.139.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40449606A323
-	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 28 Nov 2026 10:25:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 990B7606A31F
+	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 28 Nov 2026 10:25:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B8yx/Y+G
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h8rHK1yG
 Received: 
-	by lists.zx2c4.com (OpenSMTPD) with ESMTP id c573c128;
-	Sat, 28 Nov 2026 10:25:22 +0000 (UTC)
+	by lists.zx2c4.com (OpenSMTPD) with ESMTP id d910ef85;
+	Sat, 28 Nov 2026 10:25:25 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by lists.zx2c4.com (OpenSMTPD) with ESMTPS id ab02af64
+ by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 4c0bce1e
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
  for <wireguard@lists.zx2c4.com>;
- Sat, 28 Nov 2026 10:25:19 +0000 (UTC)
+ Sat, 28 Nov 2026 10:25:20 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 13F594223D;
+ by sea.source.kernel.org (Postfix) with ESMTP id 59B1242AE7;
+ Sat, 28 Nov 2026 10:25:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CA5A1F00898;
  Sat, 28 Nov 2026 10:25:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C2F51F00897;
- Sat, 28 Nov 2026 10:25:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795861518;
- bh=HG/kFYl5oDMkfPL6aHfHn98/45lFfto87m3QqcW7mkE=;
+ s=k20260515; t=1795861519;
+ bh=VY2l0xjOLwNl/vWxE6ifCQZY2eHn010i2nRNQ5w5xpI=;
  h=Subject:From:To:Cc:Date:In-Reply-To:References;
- b=B8yx/Y+Gi/rauFSFQuimTHfVzTrLgLz27hZvBYirftc95e+3u2rJLVexBJHc0h7VF
- 1gdKCJ7MbQVwUoEVvdDsX3kYJB00q+oEZFRxWqqIs6g0qRls+iYK0N74j/+2FAI5YG
- qv9jq6GPbtOiA4fvy34WHoDqq4yzH83ePE0td8nd9WLrNKTnrGMZc/limShX2usjQ3
- BrfTyVSxlsurj8x2OJF5MOmCO0iOwvMAZV2fvXL0d1AZY+JptAPFXi4mDLGX8uXpwk
- /SWw78yw6wwpy95zv49gkkEoUfiYjfdteVUnE6VMkGKrTV9GWRzBAXt6KKTlzwyBoc
- otVtf9cicOOBQ==
-Subject: Re: [PATCH net v3 1/2] wireguard: peer: free packets left on the
- receive queue on removal
+ b=h8rHK1yG0nyHTDjDvM8yINTzVnZLAFuuFgcm7S75VrO4x9fnsPc/NLbOka+bBAoyj
+ jV/YegVw/b95b8UL8e4wZkP4gu3cUYK6aE3cJD2l3T7Z+IlPENDgRGpHoI3Kb+bizv
+ Z6b7b01iK706e60+j1eJeYyLtXwSPOHyTaQBK+QRX4NIh+YPbpJLoPCeYcibF13Eis
+ lvR4IHUaiCqWm57c+Fvi0L9GycM3w/ZxsyVbny9p/6zmrEydU53GZsGNdbQRSG0lUi
+ StttZ74+OePphODfCPS/tCXH4tz+utLXn9Xj45Ceh5gdQBKc9sQo2H+FuMohsi2FfJ
+ hWxwmO4igCAAw==
+Subject: Re: [PATCH net v3 2/2] wireguard: selftests: remove a peer under load
 From: netdev-bot+sashiko@kernel.org
 To: apasichnik9@gmail.com
 Cc: Jason@zx2c4.com, wireguard@lists.zx2c4.com, netdev@vger.kernel.org,
  andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sat, 28 Nov 2026 10:25:16 +0000
-Message-ID: <179586151692.3135.13303430947283381708@kernel.org>
-In-Reply-To: <20261127102243.49405-2-apasichnik9@gmail.com>
-References: <20261127102243.49405-2-apasichnik9@gmail.com>
-X-sashiko-severity: High
+Date: Sat, 28 Nov 2026 10:25:18 +0000
+Message-ID: <179586151812.3135.2067343848576373135@kernel.org>
+In-Reply-To: <20261127102243.49405-3-apasichnik9@gmail.com>
+References: <20261127102243.49405-3-apasichnik9@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -63,163 +62,81 @@ X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 2
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The patch skips purging tx_queue.
-- [Low] The new comment in peer_remove_after_dead() says a
-  transmit_packet_work queued during the second flush of packet_crypt_wq…
-- [Low] The commit message describes the bug only as a refcount/memory
-  leak ('leaks a peer and its keypair').
+- [Low] With the in-tree default VM configuration, the new loop in
+  tools/testing/selftests/wireguard/netns.sh (lines 210-222) will…
 
 --
 
-wireguard: peer: free packets left on the receive queue on removal
+wireguard: selftests: remove a peer under load
 
-This commit adds peer_purge_rx_queue() and calls it from
-peer_remove_after_dead() after netif_napi_del(). It frees packets left on
-rx_queue when a NAPI that is being disabled completes without draining
-the queue, and drops each entry's keypair and peer references. tx_queue
-is intentionally left alone.
+This adds a loop to netns.sh that removes a peer ten times while a UDP
+flood is running, and re-adds it after each removal. The goal is to catch
+packets left on the per-peer receive queue that keep the peer alive. It
+also raises CONFIG_LOG_BUF_SHIFT to 21 in the qemu kernel.config so the
+created/destroyed object check sees the whole log.
 
-> rx_queue keeps the rest there. Each entry holds a keypair and a peer
-> reference, so the peer is never released; the WARN_ON in rcu_release()
-> that checks for leftovers is never reached either.
+> diff --git a/tools/testing/selftests/wireguard/netns.sh b/tools/testing/selftests/wireguard/netns.sh
+> index a8f550aecb35d..8303802c02f27 100755
+> --- a/tools/testing/selftests/wireguard/netns.sh
+> +++ b/tools/testing/selftests/wireguard/netns.sh
+> @@ -207,6 +207,20 @@ n0 iptables -F INPUT
+>  ip1 link set wg0 mtu $orig_mtu
+>  ip2 link set wg0 mtu $orig_mtu
+>  
+> +# Remove a peer while a UDP flood keeps its receive queue busy, then re-add it;
+> +# packets left on the per-peer queues would keep it from being destroyed,
+> +# which the created/destroyed check at the end catches.
+> +for ((i = 0; i < 10; ++i)); do
 
 [Severity: Low]
+Will this loop catch a regression of the rx_queue purge in the default
+selftest configuration?
 
-This isn't a bug in the code, but could the message also mention the
-other effects of the leak? A stranded rx_queue entry pins the peer, so
-kref_release() never runs.
+The qemu Makefile defaults to a 4-CPU guest:
 
-As a result, rcu_release() never calls memzero_explicit(peer,
-sizeof(*peer)). That call clears the remaining handshake key material,
-such as the preshared key and the precomputed static-static DH value.
+tools/testing/selftests/wireguard/qemu/Makefile:
+    NR_CPUS ?= 4
+    ...
+        -smp $(NR_CPUS) \
+    ...
+    printf 'CONFIG_NR_CPUS=$(NR_CPUS)\n...
 
-The pinned keypairs also never reach kfree_sensitive() in
-keypair_free_rcu(), so the session keys stay in slab memory as well.
+The commit message says that with four CPUs "the leak is hit much less
+often, so NR_CPUS=1 is the configuration that checks for it". The leak
+needs rx_queue to still hold more than one NAPI budget of packets at
+napi_disable(). With several CPUs, the decrypt workers and NAPI usually
+drain the queue first.
 
-peer->handshake.entry is only removed from index_hashtable in
-kref_release(), and peer_remove_after_dead() doesn't call
-wg_noise_handshake_clear(). The removed peer therefore stays reachable
-through wg_index_hashtable_lookup(). That contradicts this comment in
-peer_remove_after_dead():
+Nothing in the tree records this. No Makefile target runs netns.sh with
+NR_CPUS=1. The comment above also says the leak is something "which the
+created/destroyed check at the end catches", with no mention of the
+single-CPU requirement.
 
-    and in wg_cookie_message_consume, the lookup eventually gets a peer
-    with a refcount of zero, so no new reference is taken.
+As a result, a plain "make -C tools/testing/selftests/wireguard/qemu" run,
+including in CI, would usually pass on a kernel where
+peer_remove_after_dead() no longer calls peer_purge_rx_queue().
 
-As written, the message describes only a memory leak. The Fixes: tag
-should be enough for stable selection.
+Could the comment or the qemu Makefile mention NR_CPUS=1? Alternatively,
+could a single-CPU run be added so the check is exercised by default?
 
-> diff --git a/drivers/net/wireguard/peer.c b/drivers/net/wireguard/peer.c
-> index 1cb502a932e07..6bafe572469ca 100644
-> --- a/drivers/net/wireguard/peer.c
-> +++ b/drivers/net/wireguard/peer.c
+> +	n1 iperf3 -s -1 -B 192.168.241.1 &
+> +	pids=( $! ); waitiperf $netns1 $!
+> +	n2 iperf3 -Z -t 2 -b 0 -u -l 64 -P 4 -c 192.168.241.1 >/dev/null 2>&1 &
+> +	pids+=( $! ); sleep 1
+> +	n1 wg set wg0 peer "$pub2" remove
+> +	kill "${pids[@]}" 2>/dev/null || true; wait "${pids[@]}" || true
+> +	n1 wg set wg0 peer "$pub2" preshared-key <(echo "$psk") allowed-ips 192.168.241.2/32,fd00::2/128 endpoint 127.0.0.1:2
+> +	n1 ping -c 1 -W 1 192.168.241.2
+> +done
+> +
 
 [ ... ]
-
-> @@ -122,6 +136,13 @@ static void peer_remove_after_dead(struct wg_peer *peer)
->  	 * here from process context.
->  	 */
->  	netif_napi_del(&peer->napi);
-> +	/* A NAPI that is being disabled completes after the poll in progress,
-> +	 * even if that poll used its whole budget, so rx_queue may still hold
-> +	 * packets, and nothing reads it any more. tx_queue is left alone: a
-> +	 * transmit_packet_work queued during the second flush may still be
-> +	 * draining it, and its entries keep the peer alive until it has.
-> +	 */
-
-[Severity: High]
-
-Do tx_queue entries really keep the peer alive until draining is done?
-The commit message makes the same claim:
-
-  tx_queue needs no such step: transmit_packet_work drains it without a
-  budget, and its entries keep the peer alive until then.
-
-If transmit_packet_work is still running after peer_remove_after_dead()
-drops the base reference, the put for the last entry in
-wg_packet_tx_worker() can be the final one:
-
-drivers/net/wireguard/send.c:wg_packet_tx_worker() {
-	while ((first = wg_prev_queue_peek(&peer->tx_queue)) != NULL &&
-	       ...
-		wg_noise_keypair_put(keypair, false);
-		wg_peer_put(peer);
-		if (need_resched())
-			cond_resched();
-	}
-}
-
-That final put goes through kref_release()->call_rcu(&peer->rcu,
-rcu_release). The worker runs in process context outside any RCU
-read-side section, so a grace period can complete during cond_resched(),
-or while the worker is preempted under PREEMPT_RCU.
-
-rcu_release() then runs memzero_explicit() and kmem_cache_free() on the
-peer. After that, the worker evaluates wg_prev_queue_peek(&peer->tx_queue)
-again on freed memory.
-
-Couldn't this lead to a NULL dereference on the zeroed object, or to
-writes into a reused slab object via wg_prev_queue_dequeue()?
-
-The new comment itself says the work can outlive the flushes. The
-packet_crypt_wq encrypt workers share one ring across peers. An encrypt
-worker queued after the first flush_workqueue() began, for example by
-another peer's traffic, can take this peer's packet. It can then reach
-this point after the second flush has advanced the flush colour:
-
-drivers/net/wireguard/queueing.h:wg_queue_enqueue_per_peer_tx() {
-	...
-	queue_work_on(wg_cpumask_choose_online(&peer->serial_work_cpu, peer->internal_id),
-		      peer->device->packet_crypt_wq, &peer->transmit_packet_work);
-}
-
-The second flush does not wait for that work.
-
-rcu_release() also peeks tx_queue in its WARN_ON() while the worker may
-still be in its loop. That makes it a second consumer of a
-single-consumer queue.
-
-wg_packet_tx_worker() predates this patch, but the new comment relies on
-this lifetime guarantee to skip tx_queue. Does something need to wait for
-transmit_packet_work before the final wg_peer_put() in
-peer_remove_after_dead()?
-
-> +	peer_purge_rx_queue(peer);
->  
->  	/* Ensure any workstructs we own (like transmit_handshake_work or
->  	 * clear_peer_work) no longer are in use.
-
-[Severity: Low]
-
-This isn't a bug, but the new comment contradicts two comments that this
-patch leaves unchanged in peer_remove_after_dead(). The marker before the
-second flush says it covers the send side:
-
-	/* b.1) For send (but not receive, since that's napi). */
-	flush_workqueue(peer->device->packet_crypt_wq);
-
-The block before the final wg_peer_put() lists which contexts may still
-use the peer after the flushes:
-
-	/* After the above flushes, a peer might still be active in a few
-	 * different contexts: 1) from xmit(), before hitting is_dead and
-	 * returning, 2) from wg_packet_consume_data(), before hitting is_dead
-	 * and returning, 3) from wg_receive_handshake_packet() after a point
-	 ...
-
-That list does not include a wg_packet_tx_worker() that is still
-running, even though the new comment says one can be. Should these two
-comments be updated to match?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127102243.49405-1-apasichnik9%40gmail.com
