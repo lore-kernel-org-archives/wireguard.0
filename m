@@ -2,49 +2,90 @@ Received: from lists.zx2c4.com (lists.zx2c4.com [165.227.139.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 990B7606A31F
-	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 28 Nov 2026 10:25:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB87E606A31A
+	for <zx2c4-wireguard@archiver.kernel.org>; Tue,  1 Dec 2026 17:25:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h8rHK1yG
+	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=j1yq935Z
 Received: 
-	by lists.zx2c4.com (OpenSMTPD) with ESMTP id d910ef85;
-	Sat, 28 Nov 2026 10:25:25 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 4c0bce1e
+	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 09b35469;
+	Tue, 1 Dec 2026 17:25:53 +0000 (UTC)
+Received: from mail-ot1-x32b.google.com (mail-ot1-x32b.google.com
+ [2607:f8b0:4864:20::32b])
+ by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 4c772ea5
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
- for <wireguard@lists.zx2c4.com>;
- Sat, 28 Nov 2026 10:25:20 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 59B1242AE7;
- Sat, 28 Nov 2026 10:25:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CA5A1F00898;
- Sat, 28 Nov 2026 10:25:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795861519;
- bh=VY2l0xjOLwNl/vWxE6ifCQZY2eHn010i2nRNQ5w5xpI=;
- h=Subject:From:To:Cc:Date:In-Reply-To:References;
- b=h8rHK1yG0nyHTDjDvM8yINTzVnZLAFuuFgcm7S75VrO4x9fnsPc/NLbOka+bBAoyj
- jV/YegVw/b95b8UL8e4wZkP4gu3cUYK6aE3cJD2l3T7Z+IlPENDgRGpHoI3Kb+bizv
- Z6b7b01iK706e60+j1eJeYyLtXwSPOHyTaQBK+QRX4NIh+YPbpJLoPCeYcibF13Eis
- lvR4IHUaiCqWm57c+Fvi0L9GycM3w/ZxsyVbny9p/6zmrEydU53GZsGNdbQRSG0lUi
- StttZ74+OePphODfCPS/tCXH4tz+utLXn9Xj45Ceh5gdQBKc9sQo2H+FuMohsi2FfJ
- hWxwmO4igCAAw==
-Subject: Re: [PATCH net v3 2/2] wireguard: selftests: remove a peer under load
-From: netdev-bot+sashiko@kernel.org
-To: apasichnik9@gmail.com
-Cc: Jason@zx2c4.com, wireguard@lists.zx2c4.com, netdev@vger.kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sat, 28 Nov 2026 10:25:18 +0000
-Message-ID: <179586151812.3135.2067343848576373135@kernel.org>
-In-Reply-To: <20261127102243.49405-3-apasichnik9@gmail.com>
-References: <20261127102243.49405-3-apasichnik9@gmail.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+ for <wireguard@lists.zx2c4.com>; Tue, 1 Dec 2026 17:25:50 +0000 (UTC)
+Received: by mail-ot1-x32b.google.com with SMTP id
+ 46e09a7af769-85a5455bd3cso6566584a34.3
+ for <wireguard@lists.zx2c4.com>; Tue, 01 Dec 2026 09:25:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796145949; cv=none;
+ d=google.com; s=arc-20260327;
+ b=aYqv44sulBescUEwtfCkCFYosjfQEqKgqkp7PNLzYbGuuwpkOuI/l4Xs0l41/DKZsd
+ Cn9nc1/44+9gd1MTWvZev9wdw7Myxr4oHJbXnPHFRqM+Iazqehv4BflM9GweH9FvwFHu
+ a1t4rPoKsMdHFVVm3+25CMjb5f0NB+HgUA1LbK8v0a5N9W7PvAvDtL2M+VzsJdOvXSGr
+ nBZMJUCJLvMDA85Mzi0T8S30UrttMU2yp6yEc1UcadanKdBVRCiqrfxdwDXaVZnDMqux
+ T7jyrqrypueuLgeJmXeePV6lp6y6l4BYRi3sIyeKuTsql6dUw+5lXnkK8zrWsVSfF1JW
+ 21Vg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:to:subject:message-id:date:from
+ :mime-version:dkim-signature;
+ bh=t61HximEZaHEpLIUI9+Fj0oA9DL4zQti6rVWs/n1hDI=;
+ fh=1CsOgAxkj0tSFTO0bRovl0wQS24+EZdEApJbdc/Xo54=;
+ b=RSpFs1YDPnk6BDVnTP+7b64y5lhqJEfGnsc0idhtxfkhweiooAlen0yIdZtcuJxT7y
+ LMrIvCWgxKNDnqZx0tcXflGMbJEnuWY9DgPrWbMXPJS87UZ3seFKa1GIUxbWIscFYJhI
+ P6f4gqDQYxjfviAkD+XFPEI/Re9Se+YVvtqI0r7YcpmpZXfWOy1p4Fp3RXjiceFQtCJy
+ 6pbRv8vQhBpdMEe+212qmrRpFnoBBNgK7iaOt8ApW+hJZj6GSflEBaQuTdZa/kMCNGKn
+ rdF1p/B5hHDHcVXvn/M1Tdcei49Yf+MPwXQPOyAMSU+akyaCF/sc3GznbXO0i3d+34JZ
+ TAFQ==; darn=lists.zx2c4.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=googlemail.com; s=20260707; t=1796145949; x=1796750749; darn=lists.zx2c4.com;
+ h=content-transfer-encoding:content-type:to:subject:message-id:date
+ :from:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=t61HximEZaHEpLIUI9+Fj0oA9DL4zQti6rVWs/n1hDI=;
+ b=j1yq935ZmHE36BZWG7c4G8f0kSglV6KFRa66+NZzA//zszAfz2H/a5RXWoLoem9Bh+
+ 1BSvy39dP/EYfoPQ+tDyAxb8nmwR5s+Bg0GuwZX8zLkKM7RdJEOHDPURxCCVfxlNeOdJ
+ W+5IIJIiwQEwmGdUCpNPemTV1ylv9QS+ppAij8krAtxoU50xRZjjoNuGu8J/0xs57S3h
+ 9D/z5QNuLIGjdxXnnLlH3ySdSKtGQ635bdq9B8wVGVz2uKqAYTQlvFQFkdFd4ICa9+bM
+ xEFU3OuhMrDRGjygU3eNOw1YXkZbFs3mrmbUJAjheDvTIA9/Vvo2QuL9c6GHzABLlqjb
+ Pyjg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796145949; x=1796750749;
+ h=content-transfer-encoding:content-type:to:subject:message-id:date
+ :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=t61HximEZaHEpLIUI9+Fj0oA9DL4zQti6rVWs/n1hDI=;
+ b=D5pL4pmFjkSLZ55ERkXteXI585k6hzERxgTv1Dacj24+fz3EnQHtahXAVdNW/hWHRS
+ qxeuhAGKaK+9c+h4w37vBSrM0uxa3mzmOjP+p8D4eyCoAGHoMaISzwJIf7BYdvPTq3sm
+ DP79LYuZORbrWd5tFlZyWfHeRzzusDWLcNAEHgIohYLTSAa87QB6dpYD0pSEYvJCOs+q
+ N+oESehxqSfVWqTgkPi6K/jzRQIPwb3fZRSb68/W1m4/U/7xQ9FI3wYdcJYAMvjS7Qi0
+ NaILswUMeyrbXpfY3TdOzVPjEZLPeX8sQ7b84vRzSyVmRA0prbZ4HPmqvNyW1vz0Eo3/
+ F15A==
+X-Gm-Message-State: APuU4Z+pou+lSBG2al907OmMls+mpP6T8nz9NJk0Usiqnw+QUja/gffc
+ jU0NbsYgqOO/N+DinN/4HLs+L21lY62x8y6I757lzmSubFKzuNCElL55QJe1aBg95AMsB7SRsp4
+ qe/D++B6wsP7a4MFV+Gz6U/MJ7XGuMerphhQ4iKo=
+X-Gm-Gg: AZFdTZdjt8G3e4cbZn7VMpXFvDoOjU6zWGQ96+4F5/UvafwKsZPekr8G+6jSkVMd2H8
+ VJuFXfnjUCx1v6Vnw6BC2IZjBmc2RlrriC5cYTLstnt5ul2Bjd2BXvy845Jh3cbI/CxnKwbwEQo
+ wFCDvHj03fZ4bcVIclhUgDIzmoFb+O0nIWFaLw1o46qhG82hFQthJsiizuVVfk4ratBqqd/vj4d
+ o/oesrXUad6+1I6sHb6vymWhetxrzSYybnIPc1DffU80/cCqb859kjyW/wBWrZma06rTIb3eyPd
+ WVWHMVQfKE9s24iFuyRRz/3qemNr7Qxp2iAt7/hm/ooOUCl0y6nwyT608oOgB39ceg2vXmb26H/
+ RD7762QO5L7GGY4SVZZxWlw5/8OMicv8/q0JNmIS4gpjHo5+ahpPb8WhdT/SVoV8tupG/wS3WRA
+ UAkWQmiP01Oz08S1skMahl9dyE
+X-Received: by 2002:a05:6820:350b:10b0:708:d449:478d with SMTP id
+ 006d021491bc7-71b3957d98amr22343318eaf.74.1796145949139; Tue, 01 Dec 2026
+ 09:25:49 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+From: Anton Litvinov <jnashicq@googlemail.com>
+Date: Tue, 1 Dec 2026 21:25:11 +0400
+X-Gm-Features: Aa3M54qROhJT_a9_EEdn1PWia5rP_GfL7XoVJ1VUpb1ENQh8QqadhEYlCbHo7OQ
+Message-ID: <CAG_zMNJah7xPjCvkorm8cVyrTqEkJFdsKZGPC2rDcDJNvbYjmw@mail.gmail.com>
+Subject: Bug: wg-quick's DNS-reapply-on-route-event logic causes massive
+ configd/storagekitd log spam and unnecessary disk I/O on macOS when DNS= is
+ set
+To: wireguard@lists.zx2c4.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: wireguard@lists.zx2c4.com
 X-Mailman-Version: 2.1.30rc1
 Precedence: list
@@ -55,88 +96,91 @@ List-Help: <mailto:wireguard-request@lists.zx2c4.com?subject=help>
 List-Subscribe: <https://lists.zx2c4.com/mailman/listinfo/wireguard>,
  <mailto:wireguard-request@lists.zx2c4.com?subject=subscribe>
 Sender: "WireGuard" <wireguard-bounces@lists.zx2c4.com>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+## Bug
+`wg-quick`'s DNS-reapply-on-route-event logic causes massive
+`configd`/`storagekitd` log spam and unnecessary disk I/O on macOS
+when `DNS=3D` is set
 
-Low priority / nit picks for your consideration:
+## Environment
+- wireguard-tools 1.0.20260223, wireguard-go 0.0.20250522 (Homebrew on macO=
+S)
+- macOS 27.2.1 (Build 26B131), Apple Silicon (M4)
 
-- [Low] With the in-tree default VM configuration, the new loop in
-  tools/testing/selftests/wireguard/netns.sh (lines 210-222) will…
+## Steps to reproduce
+1. Configure a WireGuard tunnel with a `DNS =3D <ip>` directive in the
+config (e.g. `DNS =3D 1.1.1.1`).
+2. Bring the tunnel up: `wg-quick up <tunnel>`.
+3. Observe background processes: `wg-quick` spawns a long-lived `route
+-n monitor` process that watches the kernel routing-table socket.
+4. Leave the tunnel up for a few minutes under normal network activity
+(no actual interface changes needed).
 
---
+## Actual behavior
+`route -n monitor` reacts to **any** routing-table event =E2=80=94 not only
+genuine interface/DNS-relevant changes =E2=80=94 by re-running the
+DNS-reapplication path (`collect_new_service_dns` =E2=86=92 `networksetup
+-getdnsservers`/`-setdnsservers` for every network service on the
+system). On macOS this has a costly side effect: each `networksetup`
+call touches System Configuration preferences, which triggers
+`configd`'s `PreferencesMonitor` subsystem
+(`syncNetworkConfigurationToPrebootVolume`) to re-sync network config
+into the Preboot APFS volume via `storagekitd`
+(`EnsureBooter`/`UpdatePreboot`).
 
-wireguard: selftests: remove a peer under load
+In our case this produced a sustained, uninterrupted loop of
+`configd:PreferencesMonitor` "sync started/complete" cycles (~20-24
+per minute, essentially continuous), and `storagekitd` logged
+**millions of `UpdatePreboot` lines per day** (confirmed via `log show
+--predicate 'process =3D=3D "storagekitd" AND eventMessage CONTAINS
+"UpdatePreboot"'` =E2=80=94 4.5-5.6M/day during the affected period). This:
+- fills the unified log with noise, making real log analysis/auditing
+much harder (this surfaced during an unrelated security-incident
+investigation, initially mistaken for a stuck OS update or malware),
+- generates continuous, unnecessary disk I/O purely from log writes
+(~1 GB/day of logging alone from this behavior),
+- can degrade general system responsiveness (observed symptoms: UI
+input lag, mouse responsiveness issues, Finder/Chrome input
+queuing/batched-action artifacts under load).
 
-This adds a loop to netns.sh that removes a peer ten times while a UDP
-flood is running, and re-adds it after each removal. The goal is to catch
-packets left on the per-peer receive queue that keep the peer alive. It
-also raises CONFIG_LOG_BUF_SHIFT to 21 in the qemu kernel.config so the
-created/destroyed object check sees the whole log.
+## Expected behavior
+DNS should only be reapplied when there's an actual, meaningful
+network change relevant to DNS resolution (e.g., primary
+interface/default route actually changed, or a DNS-affecting
+reconfiguration occurred) =E2=80=94 not on every routing-table event the
+kernel reports.
 
-> diff --git a/tools/testing/selftests/wireguard/netns.sh b/tools/testing/selftests/wireguard/netns.sh
-> index a8f550aecb35d..8303802c02f27 100755
-> --- a/tools/testing/selftests/wireguard/netns.sh
-> +++ b/tools/testing/selftests/wireguard/netns.sh
-> @@ -207,6 +207,20 @@ n0 iptables -F INPUT
->  ip1 link set wg0 mtu $orig_mtu
->  ip2 link set wg0 mtu $orig_mtu
->  
-> +# Remove a peer while a UDP flood keeps its receive queue busy, then re-add it;
-> +# packets left on the per-peer queues would keep it from being destroyed,
-> +# which the created/destroyed check at the end catches.
-> +for ((i = 0; i < 10; ++i)); do
+## Root cause (as far as we could determine)
+`route -n monitor`'s event handler in `wg-quick` (macOS branch)
+doesn't filter/debounce routing events before calling `set_dns()`.
+Combined with how often the routing table legitimately emits events
+during normal network activity, this causes `set_dns()` (and therefore
+`networksetup`) to run far more often than DNS actually needs
+reapplying.
 
-[Severity: Low]
-Will this loop catch a regression of the rx_queue purge in the default
-selftest configuration?
+## Workaround found
+Removing the `DNS =3D ...` line from the tunnel config and reloading the
+tunnel immediately stopped the loop (verified before/after:
+`syncNetworkConfigurationToPrebootVolume` and `UpdatePreboot` dropped
+from ~20-24/min and millions/day respectively to ~1/min baseline). The
+`route -n monitor` process itself keeps running regardless (it's
+needed for route re-establishment), but without a `DNS` directive
+there's nothing costly for it to reapply.
 
-The qemu Makefile defaults to a 4-CPU guest:
+## Suggested fix
+Debounce/filter the DNS-reapplication trigger in the macOS `route -n
+monitor` handler =E2=80=94 e.g., only re-run `set_dns()` when the default
+route or primary interface actually changed, or add a minimum interval
+between reapplications, rather than firing on every routing-socket
+message.
 
-tools/testing/selftests/wireguard/qemu/Makefile:
-    NR_CPUS ?= 4
-    ...
-        -smp $(NR_CPUS) \
-    ...
-    printf 'CONFIG_NR_CPUS=$(NR_CPUS)\n...
 
-The commit message says that with four CPUs "the leak is hit much less
-often, so NR_CPUS=1 is the configuration that checks for it". The leak
-needs rx_queue to still hold more than one NAPI budget of packets at
-napi_disable(). With several CPUs, the decrypt workers and NAPI usually
-drain the queue first.
-
-Nothing in the tree records this. No Makefile target runs netns.sh with
-NR_CPUS=1. The comment above also says the leak is something "which the
-created/destroyed check at the end catches", with no mention of the
-single-CPU requirement.
-
-As a result, a plain "make -C tools/testing/selftests/wireguard/qemu" run,
-including in CI, would usually pass on a kernel where
-peer_remove_after_dead() no longer calls peer_purge_rx_queue().
-
-Could the comment or the qemu Makefile mention NR_CPUS=1? Alternatively,
-could a single-CPU run be added so the check is exercised by default?
-
-> +	n1 iperf3 -s -1 -B 192.168.241.1 &
-> +	pids=( $! ); waitiperf $netns1 $!
-> +	n2 iperf3 -Z -t 2 -b 0 -u -l 64 -P 4 -c 192.168.241.1 >/dev/null 2>&1 &
-> +	pids+=( $! ); sleep 1
-> +	n1 wg set wg0 peer "$pub2" remove
-> +	kill "${pids[@]}" 2>/dev/null || true; wait "${pids[@]}" || true
-> +	n1 wg set wg0 peer "$pub2" preshared-key <(echo "$psk") allowed-ips 192.168.241.2/32,fd00::2/128 endpoint 127.0.0.1:2
-> +	n1 ping -c 1 -W 1 192.168.241.2
-> +done
-> +
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127102243.49405-1-apasichnik9%40gmail.com
+--=20
+best regards,
+  Anton Litvinov
