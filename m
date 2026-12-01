@@ -2,50 +2,84 @@ Received: from lists.zx2c4.com (lists.zx2c4.com [165.227.139.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 936E5606A32F
-	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 08:52:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D5E606A32F
+	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 08:58:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=badcode.im header.i=@badcode.im header.a=rsa-sha256 header.s=dkim header.b=RJ/XGpAd
+	dkim=permerror header.d=gmail.com header.i=@gmail.com header.a=rsa-sha1 header.s=20260707 header.b=QNZ7NebU
 Received: 
-	by lists.zx2c4.com (OpenSMTPD) with ESMTP id b8b4d858;
-	Sat, 19 Dec 2026 08:50:36 +0000 (UTC)
-Received: from badcode.im (badcode.im [185.185.58.180])
- by lists.zx2c4.com (OpenSMTPD) with ESMTPS id f7126dbe
+	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 0897640b;
+	Sat, 19 Dec 2026 08:55:21 +0000 (UTC)
+Received: from mail-pl1-x633.google.com (mail-pl1-x633.google.com
+ [2607:f8b0:4864:20::633])
+ by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 34863a48
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
- for <wireguard@lists.zx2c4.com>; Thu, 5 Nov 2026 14:10:20 +0000 (UTC)
-From: Alexander Ildiyarov <alex@badcode.im>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=badcode.im; s=dkim;
- t=1793887818;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=2w/pv8W8p2703IU4YSematscewyjnxpED9mVVxiIFo4=;
- b=RJ/XGpAd89QuYTXpsvBXCp4YT4Zv3Rpp5EAi8+phAcuzARz58byHBX/dkXUGrMezEwxi1d
- ZXHmgZGLp5oVw+vLiLYzPLOB4yAtEUBqFrEHajSAEjIK0bQBe3WI/7YRiVMR+A71fDu1OD
- zuk+eRu6uYuk8exG6s2Cbfeuwn5VwdPffjUNFKLFk/7B9cprr92edeGzMs4FmeVbrQX4qC
- vaf1LbZgqiTmUBJnjC2mSRdIm2taIRatXLGDfwRFVsGDwySwAKGSM0aWEU5+fFxGw/Tbsp
- iiEii+JIBQOzaZ3S8UXRe2y460XkStCPHQSOq8izmrrjwUyow6yANzRQHlDTCg==
-Authentication-Results: badcode.im;
-	auth=pass smtp.mailfrom=alex@badcode.im
-To: "Jason A . Donenfeld" <Jason@zx2c4.com>, wireguard@lists.zx2c4.com,
- netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, linux-kernel@vger.kernel.org,
- Alexander Ildiyarov <alex@badcode.im>, stable@vger.kernel.org
-Subject: [PATCH net 2/2] wireguard: noise: recheck replay and flood under
- write lock on initiation
-Date: Thu,  5 Nov 2026 17:10:06 +0300
-Message-ID: <20261105141006.95083-3-alex@badcode.im>
-In-Reply-To: <20261105141006.95083-1-alex@badcode.im>
-References: <20261105141006.95083-1-alex@badcode.im>
+ for <wireguard@lists.zx2c4.com>; Tue, 1 Dec 2026 11:27:47 +0000 (UTC)
+Received: by mail-pl1-x633.google.com with SMTP id
+ d9443c01a7336-2f11330e550so23283505ad.0
+ for <wireguard@lists.zx2c4.com>; Tue, 01 Dec 2026 03:27:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796124466; x=1796729266; darn=lists.zx2c4.com;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=e9inus4CRKx1qiSksmJgjEGmDydFux2Zeo05B04O3Gs=;
+ b=QNZ7NebUIZQJqdvMr+iAIOMb8fNEiZkdCqKg41wwCBc0ciYEqMsC4sYV7sZIM4wbPV
+ D48leQVF10//a9Yw+MKerPjtYGSZwMu16/asP1UzQE1Ef+zH/5RAgqk0McWdpWfR47fS
+ FnnVTJdDFRn7bfQpjKHa/7kohSUS3Lio03+4ZFWBxm7F76X6CGKg3/SnC9cr1qyTHLSC
+ DXGtL10VzwGfMxDpMZD8LvP/zHIN2nLgiEduKqH5gB/2ZX9bpE+6kPHcyv9nRoyNhFyF
+ b93rJBTK1TLjB9S2OAQdn3I1Iy9WBmeCEJE1Cin4CLux0wmYoBZIQIxXq4RJ/8b2yaZW
+ yuIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796124466; x=1796729266;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=e9inus4CRKx1qiSksmJgjEGmDydFux2Zeo05B04O3Gs=;
+ b=cbKCdy39Pb7A8JK0L3clOl1nym0iYl31NoTiJgs+C1o4dtqTixdAI9A2/vURjkw6Nx
+ U7aHpO/4R4JwFo3Yhr32cOTIlAChdReUxZh3Rpowmbk8dgw+oJ+o7lXfy/xgSTaGYRQx
+ L+XbZXISaTvuTi9WJdnE32S1vbndk6dmI6qIU9zZ1sXmYyaX553UjBu9a57yGgxTd+ue
+ +Pf+ClITiCtCNkF1O679sWdHHjzvgAFZSNATKu/ltDkv/61W1SCw9dQrHQ6BRFLigrlh
+ 517SGHlE53BGntN6oVpTEtbYfkSfcOc7PLjTULZzIPDXaZOKoK86XHznb0cJsnP/UUSA
+ MY2A==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEqrTBn/WLmOyjye7Wa3lUmTU5Mnfs5cJYT9gAP5iaAJ9Q8nQd+SZiUfUjhVYIMfMIXrE2jb9OQw8s=@lists.zx2c4.com
+X-Gm-Message-State: APuU4Z/AO4d+sjhC16hBc1AKFJIaC3PvF6MWflCbeI7vuetbrQSUe/1C
+ Fdez4sLSeRYwb3bVcmfhsnHWz6dtVRuMxrRHiBHtl/vslc9s4Y1clnAN
+X-Gm-Gg: AZFdTZc19Gy6Ah+dYsUP/jjD4sD/QoTkED4DP7fBAZRyZpfQVDXoA+srtChqEfdTT4p
+ vUxg193zu+wIga/MtRaDxBfqZo2C0h48D3qoI7GffF8aaV7O2CjuB2AUKjW7zxlqHVt9WHA4nO3
+ 3lprSLb/S0n/AZsNvYIlOHCxVmleIsBYWqKt1ohCsvYLc95gbcF3KT9HzbZABuOeF6he9gLpPZY
+ v7QEcBfdIdPnPbTUondn5cB4CpbEkONw9bjq8XHy0k+S3S4rT0S+D4GjuHHV3vtpHQ/MKW95+sT
+ qZgEz/YvndERzwDOAPFo/KlK2L7TT+Nb4vIXKnSwp6Pi/s6svrAGgotGYXx2yA8Ak8jthHbxWQq
+ 02QYDRoXHApGLPj+6dGONGA0ifPU6JfxqAH9IidXgNAZBBnpLFa/dKa4koXs3mRritz0U6pCQkQ
+ Hl9dA2e2HUFvjiBeLwCp5XpBqdYEQ/4Mba4c21rcXmB6MYvjOB3DVpD5jSANlRrNTiQlvaE+Ai/
+ jKZv4uDU6iKakKpL64w8kjP1XIeUv6IGO+vGj5nDZFpqv1FUOSXjo8PtyfoNKjrMg4swZIQEcSm
+ NrOybg/tdFqJiKYf+RHibv4R45TOCKvuHFXzYGmUxkdSm7tvn+5iiwNLc/jcoacgjAxFxUmg9jM
+ 1ttb1gCqKbmQe
+X-Received: by 2002:a17:903:3250:b0:2ef:e59b:f562 with SMTP id
+ d9443c01a7336-2f03f203247mr432232485ad.58.1796124465403; 
+ Tue, 01 Dec 2026 03:27:45 -0800 (PST)
+Received: from JUNVYYANG-MC1.tencent.com ([43.132.141.24])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f03f1215d7sm178134825ad.65.2026.12.01.03.27.42
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Tue, 01 Dec 2026 03:27:44 -0800 (PST)
+From: Jun Yang <juny24602@gmail.com>
+To: jason@zx2c4.com
+Cc: andrew+netdev@lunn.ch, corvus@tencent.com, davem@davemloft.net,
+ edumazet@kernel.org, junvyyang@tencent.com, juny24602@gmail.com,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ stable@kernel.org, wireguard@lists.zx2c4.com
+Subject: Re: [PATCH net] wireguard: flush endpoint dst cache when a peer is
+ removed
+Date: Tue,  1 Dec 2026 19:27:39 +0800
+Message-ID: <20261201112740.86971-1-juny24602@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <avNM0VAw0fpqzpgv@zx2c4.com>
+References: <avNM0VAw0fpqzpgv@zx2c4.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spamd-Bar: -
-X-Mailman-Approved-At: Sat, 19 Dec 2026 08:50:34 +0000
+Content-Transfer-Encoding: quoted-printable
+X-Mailman-Approved-At: Sat, 19 Dec 2026 08:55:20 +0000
 X-BeenThere: wireguard@lists.zx2c4.com
 X-Mailman-Version: 2.1.30rc1
 Precedence: list
@@ -56,120 +90,56 @@ List-Help: <mailto:wireguard-request@lists.zx2c4.com?subject=help>
 List-Subscribe: <https://lists.zx2c4.com/mailman/listinfo/wireguard>,
  <mailto:wireguard-request@lists.zx2c4.com?subject=subscribe>
 Sender: "WireGuard" <wireguard-bounces@lists.zx2c4.com>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-wg_noise_handshake_consume_initiation() checks the initiation's
-timestamp against latest_timestamp, and last_initiation_consumption
-against the current time, while holding handshake->lock for reading.
-It then drops the lock and takes it again for writing to store the new
-state, without repeating the checks.
-
-Incoming handshake packets are spread round-robin over all online CPUs,
-so two copies of the same initiation, received back to back, are
-processed in parallel. Both copies can pass the checks before either of
-them updates latest_timestamp and last_initiation_consumption, so the
-replay and flood protection is bypassed. The responder then creates two
-responses, each with a new ephemeral key, and installs the keypair of
-the last one, while the initiator accepts whichever response arrives
-first. When those differ, the session is unusable until the initiator
-gives up on it and starts a new handshake, and an attacker who can see
-and duplicate initiations can repeat this for every handshake.
-
-The window is narrow, since the expensive DH computations happen before
-the check, so it is between up_read() and down_write() only. With netem
-duplicating every initiation between two namespaces, no double response
-was observed in 200 handshakes on a 4-CPU VM. With a usleep_range(1000,
-2000) inserted before down_write() to widen the window, 30 of 50
-duplicated initiations produced two responses, and in 12 of 50 cases
-the session was unusable after the handshake. With this patch applied,
-and the same delay, every duplicate was rejected and all 50 sessions
-worked.
-
-Fix this by doing the checks again once the write lock is held, keeping
-the read-locked check as a fast path for rejecting replays.
-
-This is the initiation-side counterpart of the response-side race fixed
-by:
-commit 2a73c9b2c0ca ("wireguard: noise: reject response consumption after intermediate initiation")
-
-Fixes: e7096c131e51 ("net: WireGuard secure network tunnel")
-Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Alexander Ildiyarov <alex@badcode.im>
----
- drivers/net/wireguard/noise.c | 29 ++++++++++++++++++++++-------
- 1 file changed, 22 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/net/wireguard/noise.c b/drivers/net/wireguard/noise.c
-index 428d3afe3ce4..209127654e65 100644
---- a/drivers/net/wireguard/noise.c
-+++ b/drivers/net/wireguard/noise.c
-@@ -580,13 +580,23 @@ wg_noise_handshake_create_initiation(struct message_handshake_initiation *dst,
- 	return ret;
- }
- 
-+/* Must hold handshake->lock, for reading or writing */
-+static bool initiation_is_replay_or_flood(const struct noise_handshake *handshake,
-+					  const u8 timestamp[NOISE_TIMESTAMP_LEN])
-+{
-+	return memcmp(timestamp, handshake->latest_timestamp,
-+		      NOISE_TIMESTAMP_LEN) <= 0 ||
-+	       (s64)handshake->last_initiation_consumption +
-+			       NSEC_PER_SEC / INITIATIONS_PER_SECOND >
-+		       (s64)ktime_get_coarse_boottime_ns();
-+}
-+
- struct wg_peer *
- wg_noise_handshake_consume_initiation(struct message_handshake_initiation *src,
- 				      struct wg_device *wg)
- {
- 	struct wg_peer *peer = NULL, *ret_peer = NULL;
- 	struct noise_handshake *handshake;
--	bool replay_attack, flood_attack;
- 	u8 key[NOISE_SYMMETRIC_KEY_LEN];
- 	u8 chaining_key[NOISE_HASH_LEN];
- 	u8 hash[NOISE_HASH_LEN];
-@@ -594,6 +604,7 @@ wg_noise_handshake_consume_initiation(struct message_handshake_initiation *src,
- 	u8 e[NOISE_PUBLIC_KEY_LEN];
- 	u8 t[NOISE_TIMESTAMP_LEN];
- 	u64 initiation_consumption;
-+	bool reject;
- 
- 	down_read(&wg->static_identity.lock);
- 	if (unlikely(!wg->static_identity.has_identity))
-@@ -630,17 +641,21 @@ wg_noise_handshake_consume_initiation(struct message_handshake_initiation *src,
- 		goto out;
- 
- 	down_read(&handshake->lock);
--	replay_attack = memcmp(t, handshake->latest_timestamp,
--			       NOISE_TIMESTAMP_LEN) <= 0;
--	flood_attack = (s64)handshake->last_initiation_consumption +
--			       NSEC_PER_SEC / INITIATIONS_PER_SECOND >
--		       (s64)ktime_get_coarse_boottime_ns();
-+	reject = initiation_is_replay_or_flood(handshake, t);
- 	up_read(&handshake->lock);
--	if (replay_attack || flood_attack)
-+	if (reject)
- 		goto out;
- 
- 	/* Success! Copy everything to peer */
- 	down_write(&handshake->lock);
-+	/* Check again, now that we have an exclusive lock, so that two threads
-+	 * processing the same initiation in parallel can't both pass the check
-+	 * above before either of them updates the timestamp.
-+	 */
-+	if (initiation_is_replay_or_flood(handshake, t)) {
-+		up_write(&handshake->lock);
-+		goto out;
-+	}
- 	memcpy(handshake->remote_ephemeral, e, NOISE_PUBLIC_KEY_LEN);
- 	if (memcmp(t, handshake->latest_timestamp, NOISE_TIMESTAMP_LEN) > 0)
- 		memcpy(handshake->latest_timestamp, t, NOISE_TIMESTAMP_LEN);
--- 
-2.43.0
-
+Here is my proposed text for the commit message:=0D
+=0D
+When a WireGuard device is moved to another network namespace, the =0D
+endpoint_cache of a peer may still hold routes belonging to that =0D
+original namespace.=0D
+=0D
+peer_make_dead() removes a peer from wg->peer_list=0D
+but fails to clear peer->endpoint_cache. If a netlink query still holds a=0D
+reference to the peer, the peer remains alive, and its endpoint_cache may=0D
+continue to hold an IPv6 route (marked with the RTF_CACHE flag) from the=0D
+original namespace. When the original namespace exits, wg_netns_exit_rtnl()=
+=0D
+only cleans up the endpoint_cache for peers still present in wg->peer_list.=
+=0D
+Since the peer in question has already been removed from the list,=0D
+wg_netns_exit_rtnl() does not release its endpoint_cache reference to the=0D
+route. Subsequently, ip6_route_net_exit() destroys the IPv6 route counter=0D
+for the original namespace.=0D
+=0D
+When the peer is eventually reclaimed, rcu_release() calls=0D
+dst_cache_destroy(&peer->endpoint_cache). dst_cache_destroy() invokes=0D
+dst_release(dst) for the cached route. If this is the final reference to=0D
+the dst object, dst_release() calls dst_count_dec()=E2=80=94attempting to d=
+ecrement=0D
+the IPv6 route counter of the original namespace=E2=80=94which triggers a=0D
+Use-After-Free.=0D
+=0D
+By acquiring the endpoint_lock (write lock) within peer_make_dead(), we can=
+=0D
+mark the peer as is_dead and immediately clear its endpoint_cache. Any=0D
+ongoing send operations that already hold the read lock will complete, and=
+=0D
+their newly cached routes will also be cleared. Subsequent send operations=
+=0D
+that acquire the read lock will observe the is_dead flag and bypass the=0D
+cache. Thus, even if a netlink query retains a reference to the peer, the=0D
+peer=E2=80=99s endpoint_cache will have already released its references to =
+the=0D
+routes.=0D
+=0D
+If this text looks good to you, I will proceed to submit a v2 patch;=0D
+otherwise, I am happy to make further adjustments.=0D
+=0D
+I previously sent you the PoC code privately=E2=80=94I am not sure if you r=
+eceived=0D
+it, but I can resend it if necessary.=0D
