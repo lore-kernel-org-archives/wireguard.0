@@ -2,90 +2,94 @@ Received: from lists.zx2c4.com (lists.zx2c4.com [165.227.139.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB87E606A31A
-	for <zx2c4-wireguard@archiver.kernel.org>; Tue,  1 Dec 2026 17:25:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF2AA606A33A
+	for <zx2c4-wireguard@archiver.kernel.org>; Wed,  2 Dec 2026 12:17:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=j1yq935Z
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iKsaDEs9
 Received: 
-	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 09b35469;
-	Tue, 1 Dec 2026 17:25:53 +0000 (UTC)
-Received: from mail-ot1-x32b.google.com (mail-ot1-x32b.google.com
- [2607:f8b0:4864:20::32b])
- by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 4c772ea5
+	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 14b993ed;
+	Wed, 2 Dec 2026 12:17:42 +0000 (UTC)
+Received: from us-smtp-delivery-124.mimecast.com
+ (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+ by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 8fe60a0f
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
- for <wireguard@lists.zx2c4.com>; Tue, 1 Dec 2026 17:25:50 +0000 (UTC)
-Received: by mail-ot1-x32b.google.com with SMTP id
- 46e09a7af769-85a5455bd3cso6566584a34.3
- for <wireguard@lists.zx2c4.com>; Tue, 01 Dec 2026 09:25:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796145949; cv=none;
- d=google.com; s=arc-20260327;
- b=aYqv44sulBescUEwtfCkCFYosjfQEqKgqkp7PNLzYbGuuwpkOuI/l4Xs0l41/DKZsd
- Cn9nc1/44+9gd1MTWvZev9wdw7Myxr4oHJbXnPHFRqM+Iazqehv4BflM9GweH9FvwFHu
- a1t4rPoKsMdHFVVm3+25CMjb5f0NB+HgUA1LbK8v0a5N9W7PvAvDtL2M+VzsJdOvXSGr
- nBZMJUCJLvMDA85Mzi0T8S30UrttMU2yp6yEc1UcadanKdBVRCiqrfxdwDXaVZnDMqux
- T7jyrqrypueuLgeJmXeePV6lp6y6l4BYRi3sIyeKuTsql6dUw+5lXnkK8zrWsVSfF1JW
- 21Vg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:to:subject:message-id:date:from
- :mime-version:dkim-signature;
- bh=t61HximEZaHEpLIUI9+Fj0oA9DL4zQti6rVWs/n1hDI=;
- fh=1CsOgAxkj0tSFTO0bRovl0wQS24+EZdEApJbdc/Xo54=;
- b=RSpFs1YDPnk6BDVnTP+7b64y5lhqJEfGnsc0idhtxfkhweiooAlen0yIdZtcuJxT7y
- LMrIvCWgxKNDnqZx0tcXflGMbJEnuWY9DgPrWbMXPJS87UZ3seFKa1GIUxbWIscFYJhI
- P6f4gqDQYxjfviAkD+XFPEI/Re9Se+YVvtqI0r7YcpmpZXfWOy1p4Fp3RXjiceFQtCJy
- 6pbRv8vQhBpdMEe+212qmrRpFnoBBNgK7iaOt8ApW+hJZj6GSflEBaQuTdZa/kMCNGKn
- rdF1p/B5hHDHcVXvn/M1Tdcei49Yf+MPwXQPOyAMSU+akyaCF/sc3GznbXO0i3d+34JZ
- TAFQ==; darn=lists.zx2c4.com
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=googlemail.com; s=20260707; t=1796145949; x=1796750749; darn=lists.zx2c4.com;
- h=content-transfer-encoding:content-type:to:subject:message-id:date
- :from:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=t61HximEZaHEpLIUI9+Fj0oA9DL4zQti6rVWs/n1hDI=;
- b=j1yq935ZmHE36BZWG7c4G8f0kSglV6KFRa66+NZzA//zszAfz2H/a5RXWoLoem9Bh+
- 1BSvy39dP/EYfoPQ+tDyAxb8nmwR5s+Bg0GuwZX8zLkKM7RdJEOHDPURxCCVfxlNeOdJ
- W+5IIJIiwQEwmGdUCpNPemTV1ylv9QS+ppAij8krAtxoU50xRZjjoNuGu8J/0xs57S3h
- 9D/z5QNuLIGjdxXnnLlH3ySdSKtGQ635bdq9B8wVGVz2uKqAYTQlvFQFkdFd4ICa9+bM
- xEFU3OuhMrDRGjygU3eNOw1YXkZbFs3mrmbUJAjheDvTIA9/Vvo2QuL9c6GHzABLlqjb
- Pyjg==
+ for <wireguard@lists.zx2c4.com>; Wed, 2 Dec 2026 12:17:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796213856;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=VvgNkw7ZUzgYA/5ZkK3QMz7OYQ0I1vr2vdPXFPcFIXg=;
+ b=iKsaDEs9xZUThpSXTZ4pAsPAsCuJ+QXNzyeeSBmVLP3J3ku9b9lIHmX9D/dwMMZZZgN6rQ
+ BZVtWPWniHx5rDg1CSqzFuBUSLZi5iQxmgaS/qZnLQrHkDuZqReiWfm8wJTttvnBBybe7Y
+ W7qR2O4U2+e1qqyPMvi976vPmlhojvo=
+X-MC-Rep: binary re single
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-567-RenZyytzM2-bND28SB_Spw-1; Wed, 2 Dec 2026 12:17:34 +0000
+X-MC-Unique: RenZyytzM2-bND28SB_Spw-1
+X-Mimecast-MFC-AGG-ID: RenZyytzM2-bND28SB_Spw_1796213854
+Received: by mail-wr1-f72.google.com with SMTP id
+ ffacd0b85a97d-4a7c864000eso7571443f8f.0
+ for <wireguard@lists.zx2c4.com>; Wed, 02 Dec 2026 04:17:34 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796145949; x=1796750749;
- h=content-transfer-encoding:content-type:to:subject:message-id:date
- :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=t61HximEZaHEpLIUI9+Fj0oA9DL4zQti6rVWs/n1hDI=;
- b=D5pL4pmFjkSLZ55ERkXteXI585k6hzERxgTv1Dacj24+fz3EnQHtahXAVdNW/hWHRS
- qxeuhAGKaK+9c+h4w37vBSrM0uxa3mzmOjP+p8D4eyCoAGHoMaISzwJIf7BYdvPTq3sm
- DP79LYuZORbrWd5tFlZyWfHeRzzusDWLcNAEHgIohYLTSAa87QB6dpYD0pSEYvJCOs+q
- N+oESehxqSfVWqTgkPi6K/jzRQIPwb3fZRSb68/W1m4/U/7xQ9FI3wYdcJYAMvjS7Qi0
- NaILswUMeyrbXpfY3TdOzVPjEZLPeX8sQ7b84vRzSyVmRA0prbZ4HPmqvNyW1vz0Eo3/
- F15A==
-X-Gm-Message-State: APuU4Z+pou+lSBG2al907OmMls+mpP6T8nz9NJk0Usiqnw+QUja/gffc
- jU0NbsYgqOO/N+DinN/4HLs+L21lY62x8y6I757lzmSubFKzuNCElL55QJe1aBg95AMsB7SRsp4
- qe/D++B6wsP7a4MFV+Gz6U/MJ7XGuMerphhQ4iKo=
-X-Gm-Gg: AZFdTZdjt8G3e4cbZn7VMpXFvDoOjU6zWGQ96+4F5/UvafwKsZPekr8G+6jSkVMd2H8
- VJuFXfnjUCx1v6Vnw6BC2IZjBmc2RlrriC5cYTLstnt5ul2Bjd2BXvy845Jh3cbI/CxnKwbwEQo
- wFCDvHj03fZ4bcVIclhUgDIzmoFb+O0nIWFaLw1o46qhG82hFQthJsiizuVVfk4ratBqqd/vj4d
- o/oesrXUad6+1I6sHb6vymWhetxrzSYybnIPc1DffU80/cCqb859kjyW/wBWrZma06rTIb3eyPd
- WVWHMVQfKE9s24iFuyRRz/3qemNr7Qxp2iAt7/hm/ooOUCl0y6nwyT608oOgB39ceg2vXmb26H/
- RD7762QO5L7GGY4SVZZxWlw5/8OMicv8/q0JNmIS4gpjHo5+ahpPb8WhdT/SVoV8tupG/wS3WRA
- UAkWQmiP01Oz08S1skMahl9dyE
-X-Received: by 2002:a05:6820:350b:10b0:708:d449:478d with SMTP id
- 006d021491bc7-71b3957d98amr22343318eaf.74.1796145949139; Tue, 01 Dec 2026
- 09:25:49 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796213853; x=1796818653;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=VvgNkw7ZUzgYA/5ZkK3QMz7OYQ0I1vr2vdPXFPcFIXg=;
+ b=jE4AEDgu0xzdWi1EFF8ZsVAHPLDx8VBZMHa8GWWrxpkREB0PpvnfcumOZhZ+Xz5hQB
+ sqghVjwJa8jM/681sn29CSL9pGIpjhJgXkizsK+djf0qOlU8FrOT9xjDaT/zcbn0Gdsd
+ DnsOFqDmi2vTOsv/ePSEtJrTl0Ug+JvjgKSLQVctPDbSg10nZXrqeL1ZQdGpJlH11CZR
+ lzuaim1BcdWm7FMGt+cInWNQ1EZTTadgm2nENs4jTFaLQoYcLhvIp5nSVlEFbu/orPWY
+ 9YVpR/0xFIl8gWitTcJ4m8fAu507kgbZaQesOvhQ/l5P++8Cm3s//+XaZKjp2ujCP+zO
+ z6rQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGUzUqGkQPOp1r11C7qzyUe3wMF2pg9nKDyFSlZGUkiEg2r49Yu9cJg+dJPhognqaKV6X761R1zliY=@lists.zx2c4.com
+X-Gm-Message-State: APuU4Z/STz3+mgRelGqy7kGlKzhFFgsXc5HMYmtntgl9zvsu7Wsg4EHY
+ qRazUKULdzC5e+8RmoDM6iVn7nDLLsQfWqyELFY2T1DOOSlqv+2s29Pi3vuwrhvcEJ6t+GPmVmQ
+ cruovhJ/ru0WIO2v7nXzTmJdL4rInyxASr1yteoLqjcEyIcF6jddDcl5QNDiOIw==
+X-Gm-Gg: AZFdTZdyTh7KmYDkF8BOvqhXGkD7DU2n9Cz5JebAeJ/Ui9rH/JHDOBYFyvKnaPZx0Wz
+ XksAyMbc3l7G2aAJ8zlG54XFq89jRGcSbrKwYpfX1hAG6Hvl5MglF5gh8cLfc3jMnb3O67KYBWn
+ O2ZB3PVkYTj3Q6xFI4M+NMibp/irUS+2HsHG4BVwoyHTdFyV0UuvpNLlcXXZXxgHTv4L9FCRbLe
+ wVf1gQtVl8s+enl+Yusk+DVYhy2kiJNUitwwUA0lBohlBNsa4mji5TdiXeZiH3UvwM4Z49/+O2f
+ hKa+cVPa9x+kUs10bBAUnbsbzJPsspMC1SwysUKQiVEKl9Ji0LbNtXF08gNCloOx+pSUjgV2RuD
+ Pa9V6Jk/vY03o11vylqJ8tSAvTU6qC7ltOmNVKa3Q1Dqshu5oZ+lxBmODP8tGRW04tk/QmHpMgg
+ 1K7xgq5V09VSC+m3CAezd8JJmRp/SJKAIuMjrjIw1fmEU=
+X-Received: by 2002:adf:e183:0:b0:4a7:790c:4a56 with SMTP id
+ ffacd0b85a97d-4abb5cc17dcmr69392969f8f.33.1796213853717; 
+ Wed, 02 Dec 2026 04:17:33 -0800 (PST)
+X-Received: by 2002:adf:e183:0:b0:4a7:790c:4a56 with SMTP id
+ ffacd0b85a97d-4abb5cc17dcmr69392927f8f.33.1796213853294; 
+ Wed, 02 Dec 2026 04:17:33 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it.
+ [82.192.128.231]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ab6c61f558sm79030632f8f.58.2026.12.02.04.17.32
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 02 Dec 2026 04:17:32 -0800 (PST)
+Message-ID: <444510d0-308a-4d82-8725-01ff1dea2020@redhat.com>
+Date: Wed, 2 Dec 2026 13:17:31 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Anton Litvinov <jnashicq@googlemail.com>
-Date: Tue, 1 Dec 2026 21:25:11 +0400
-X-Gm-Features: Aa3M54qROhJT_a9_EEdn1PWia5rP_GfL7XoVJ1VUpb1ENQh8QqadhEYlCbHo7OQ
-Message-ID: <CAG_zMNJah7xPjCvkorm8cVyrTqEkJFdsKZGPC2rDcDJNvbYjmw@mail.gmail.com>
-Subject: Bug: wg-quick's DNS-reapply-on-route-event logic causes massive
- configd/storagekitd log spam and unnecessary disk I/O on macOS when DNS= is
- set
-To: wireguard@lists.zx2c4.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] wireguard: peerlookup: avoid redundant peer pointer
+ store
+To: Zheng Shuhao <viennaoffh@gmail.com>, netdev@vger.kernel.org
+Cc: Jason@zx2c4.com, wireguard@lists.zx2c4.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ syzbot+434045ea68296f3f0219@syzkaller.appspotmail.com
+References: <20261124150517.565-1-viennaoffh@gmail.com>
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261124150517.565-1-viennaoffh@gmail.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 9kxFJonpOs8pSayva9qregSxDM9zSUBgen3EEhNHszU_1796213854
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: wireguard@lists.zx2c4.com
 X-Mailman-Version: 2.1.30rc1
 Precedence: list
@@ -96,91 +100,48 @@ List-Help: <mailto:wireguard-request@lists.zx2c4.com?subject=help>
 List-Subscribe: <https://lists.zx2c4.com/mailman/listinfo/wireguard>,
  <mailto:wireguard-request@lists.zx2c4.com?subject=subscribe>
 Sender: "WireGuard" <wireguard-bounces@lists.zx2c4.com>
-X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-## Bug
-`wg-quick`'s DNS-reapply-on-route-event logic causes massive
-`configd`/`storagekitd` log spam and unnecessary disk I/O on macOS
-when `DNS=3D` is set
+On 11/24/26 16:05, Zheng Shuhao wrote:
+> syzbot reported a KCSAN data race between
+> wg_index_hashtable_lookup() and wg_packet_decrypt_worker().
+> 
+> wg_index_hashtable_lookup() obtains a reference to entry->peer, then
+> writes the reference back to entry->peer. The peer pointer is set when
+> the index entry is initialized; the lookup does not need to modify it.
+> Packet workers read this field concurrently, so the redundant store
+> triggers the KCSAN report.
+> 
+> Keep the acquired reference in a local variable and return it through
+> the peer output parameter instead.
+> 
+> Testing:
+> - Built x86_64 with CONFIG_KCSAN=y and CONFIG_KCSAN_EARLY_ENABLE=y.
+>    CONFIG_KCSAN_REPORT_VALUE_CHANGE_ONLY and
+>    CONFIG_KCSAN_ASSUME_PLAIN_WRITES_ATOMIC were unset.
+> - Ran a 120-second local QEMU stress test with bidirectional UDP traffic
+>    over two WireGuard network namespaces. Four iperf3 ports with -P 8
+>    generated 32 streams per direction (64 total). The baseline reported
+>    39 races involving wg_packet_decrypt_worker and 115 reports involving
+>    wg_index_hashtable_lookup overall. The patched kernel reported none
+>    involving wg_index_hashtable_lookup. Both runs completed successfully;
+>    unrelated KCSAN reports remained in the patched run.
+> - The upstream WireGuard QEMU selftest suite was not rerun with this
+>    exact KCSAN configuration.
+> 
+> Reported-by: syzbot+434045ea68296f3f0219@syzkaller.appspotmail.com
+> Fixes: e7096c131e51 ("net: WireGuard secure network tunnel")
+> Closes: https://syzkaller.appspot.com/bug?extid=434045ea68296f3f0219
+> Signed-off-by: Zheng Shuhao <viennaoffh@gmail.com>
+@Jason: I assume this will go via your tree first, please LMK if you
+prefer we take it directly.
 
-## Environment
-- wireguard-tools 1.0.20260223, wireguard-go 0.0.20250522 (Homebrew on macO=
-S)
-- macOS 27.2.1 (Build 26B131), Apple Silicon (M4)
+FTR, the data race looks harmless, this is net-next material,
 
-## Steps to reproduce
-1. Configure a WireGuard tunnel with a `DNS =3D <ip>` directive in the
-config (e.g. `DNS =3D 1.1.1.1`).
-2. Bring the tunnel up: `wg-quick up <tunnel>`.
-3. Observe background processes: `wg-quick` spawns a long-lived `route
--n monitor` process that watches the kernel routing-table socket.
-4. Leave the tunnel up for a few minutes under normal network activity
-(no actual interface changes needed).
+/P
 
-## Actual behavior
-`route -n monitor` reacts to **any** routing-table event =E2=80=94 not only
-genuine interface/DNS-relevant changes =E2=80=94 by re-running the
-DNS-reapplication path (`collect_new_service_dns` =E2=86=92 `networksetup
--getdnsservers`/`-setdnsservers` for every network service on the
-system). On macOS this has a costly side effect: each `networksetup`
-call touches System Configuration preferences, which triggers
-`configd`'s `PreferencesMonitor` subsystem
-(`syncNetworkConfigurationToPrebootVolume`) to re-sync network config
-into the Preboot APFS volume via `storagekitd`
-(`EnsureBooter`/`UpdatePreboot`).
-
-In our case this produced a sustained, uninterrupted loop of
-`configd:PreferencesMonitor` "sync started/complete" cycles (~20-24
-per minute, essentially continuous), and `storagekitd` logged
-**millions of `UpdatePreboot` lines per day** (confirmed via `log show
---predicate 'process =3D=3D "storagekitd" AND eventMessage CONTAINS
-"UpdatePreboot"'` =E2=80=94 4.5-5.6M/day during the affected period). This:
-- fills the unified log with noise, making real log analysis/auditing
-much harder (this surfaced during an unrelated security-incident
-investigation, initially mistaken for a stuck OS update or malware),
-- generates continuous, unnecessary disk I/O purely from log writes
-(~1 GB/day of logging alone from this behavior),
-- can degrade general system responsiveness (observed symptoms: UI
-input lag, mouse responsiveness issues, Finder/Chrome input
-queuing/batched-action artifacts under load).
-
-## Expected behavior
-DNS should only be reapplied when there's an actual, meaningful
-network change relevant to DNS resolution (e.g., primary
-interface/default route actually changed, or a DNS-affecting
-reconfiguration occurred) =E2=80=94 not on every routing-table event the
-kernel reports.
-
-## Root cause (as far as we could determine)
-`route -n monitor`'s event handler in `wg-quick` (macOS branch)
-doesn't filter/debounce routing events before calling `set_dns()`.
-Combined with how often the routing table legitimately emits events
-during normal network activity, this causes `set_dns()` (and therefore
-`networksetup`) to run far more often than DNS actually needs
-reapplying.
-
-## Workaround found
-Removing the `DNS =3D ...` line from the tunnel config and reloading the
-tunnel immediately stopped the loop (verified before/after:
-`syncNetworkConfigurationToPrebootVolume` and `UpdatePreboot` dropped
-from ~20-24/min and millions/day respectively to ~1/min baseline). The
-`route -n monitor` process itself keeps running regardless (it's
-needed for route re-establishment), but without a `DNS` directive
-there's nothing costly for it to reapply.
-
-## Suggested fix
-Debounce/filter the DNS-reapplication trigger in the macOS `route -n
-monitor` handler =E2=80=94 e.g., only re-run `set_dns()` when the default
-route or primary interface actually changed, or add a minimum interval
-between reapplications, rather than firing on every routing-socket
-message.
-
-
---=20
-best regards,
-  Anton Litvinov
