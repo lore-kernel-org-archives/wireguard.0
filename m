@@ -2,94 +2,83 @@ Received: from lists.zx2c4.com (lists.zx2c4.com [165.227.139.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF2AA606A33A
-	for <zx2c4-wireguard@archiver.kernel.org>; Wed,  2 Dec 2026 12:17:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2AF8606A327
+	for <zx2c4-wireguard@archiver.kernel.org>; Wed,  2 Dec 2026 12:32:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iKsaDEs9
+	dkim=pass (1024-bit key) header.d=zx2c4.com header.i=@zx2c4.com header.a=rsa-sha256 header.s=20210105 header.b=iWFyI+Vb
 Received: 
-	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 14b993ed;
-	Wed, 2 Dec 2026 12:17:42 +0000 (UTC)
-Received: from us-smtp-delivery-124.mimecast.com
- (us-smtp-delivery-124.mimecast.com [170.10.129.124])
- by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 8fe60a0f
+	by lists.zx2c4.com (OpenSMTPD) with ESMTP id d83fb51c;
+	Wed, 2 Dec 2026 12:32:53 +0000 (UTC)
+Received: from mail-pj1-x1063.google.com (mail-pj1-x1063.google.com
+ [2607:f8b0:4864:20::1063])
+ by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 30cf9b12
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
- for <wireguard@lists.zx2c4.com>; Wed, 2 Dec 2026 12:17:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796213856;
+ for <wireguard@lists.zx2c4.com>; Wed, 2 Dec 2026 12:32:47 +0000 (UTC)
+Received: by mail-pj1-x1063.google.com with SMTP id
+ 98e67ed59e1d1-3b09a83d12aso9023603a91.2
+ for <wireguard@lists.zx2c4.com>; Wed, 02 Dec 2026 04:32:46 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796214765; x=1796819565;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:dkim-signature
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=tEXgUe9FvXXU00p4HlocjhuMoMszTdVMlCuvrOYHjRU=;
+ b=NL6utHiYqJxr7Qd8gdEVMz3Nn1aBT8W5mcL3kr0FXhve4zQCjmo6y3HbtrdHotA3aN
+ b3jn95moyR/K8E2M7LU0NXO1GYKIoTL+DFXzboP0QW4Ph1ixbWfMhLgeeFHYMbkP3C/I
+ XDje7SLfklwS2/XtPAzLO6qRhKHgYtsxv6vXQ+7rF394bgJzo2/ronG0eftkyVWffMeM
+ 1WoDM1Jw2bQRO/psn8RQeB5qIO96sG06A+WK6XbReG4yhVZqaFUWsmNXea49jJD0Ofpc
+ bgeUw5j3zR2Ms2uWSfMetXokw+f4Q0jSuY3Wy9PD6LztVq1921Z+hm/jFzVZ5r2wgsp5
+ JNKA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFWlEUvbCdTZ/ZuQEizAN9Sa4oP3CDhYDWlvZAtCyCQWvRrSI+MgNvZUecAe6DSTFpNZF0GNbSsYiI=@lists.zx2c4.com
+X-Gm-Message-State: APuU4Z9ib7Al4iQ/3XKjgIp9rh/l+UHFiARFJ/0fcD5GJoXzvWTvjF8C
+ MA+mGk1ginWys6C3Fs+jF4cNS6lQ9XT0Csm0cHgoxLhBcgkIWB8aTIIIGT3TugXna4QRDj5pL7i
+ 6jQbPxxOLitpgGyJ5foQ6klvZww63k7pJZZbuHXgw3A==
+X-Gm-Gg: AZFdTZfmlb/New/cxdtwn5VunFwBQthfNOkMOAW8VsPaSlQfoQWFa+wa4RkNtcWFvz4
+ Kr+f14W97xR9Wp1lIYE5AyLtJcvtu6CzYfYc1+l8sxTZwlCBGiVPsmwN1pBIvlnTQCOrCdMeNp/
+ mitkz7wKNxDozWy2dZ0J6DTW4fI6jMQ/sjq68cDx7kAsbhtkUtp5PgI0AE340QRtfmQVN81g4jx
+ 0oF8oh6Dy9K5Vy957Mu4buITl+iLib8Q0vZYYrN2t3ZiEhkQwPL789vT4nIgxSm1S/SG2Du0L94
+ 6Mlu9CYuP/DQA6feTykVX9LeOTrwwHEyyD6dBVe/wabiMxEKmsn6yHd/zN8Dwh6Hh9gk1ABjHGd
+ oRg==
+X-Received: by 2002:a17:90b:1dcd:b0:3b0:9e2c:9b57 with SMTP id
+ 98e67ed59e1d1-3b41c7c7a57mr44169187a91.4.1796214765303; 
+ Wed, 02 Dec 2026 04:32:45 -0800 (PST)
+Received: from zx2c4.com (mail.zx2c4.com. [104.131.123.232])
+ by smtp-relay.gmail.com with ESMTPS id
+ 98e67ed59e1d1-3b41d245549sm13092058a91.2.2026.12.02.04.32.43
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 02 Dec 2026 04:32:45 -0800 (PST)
+X-Relaying-Domain: zx2c4.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=zx2c4.com; s=20210105; 
+ t=1796214760;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=VvgNkw7ZUzgYA/5ZkK3QMz7OYQ0I1vr2vdPXFPcFIXg=;
- b=iKsaDEs9xZUThpSXTZ4pAsPAsCuJ+QXNzyeeSBmVLP3J3ku9b9lIHmX9D/dwMMZZZgN6rQ
- BZVtWPWniHx5rDg1CSqzFuBUSLZi5iQxmgaS/qZnLQrHkDuZqReiWfm8wJTttvnBBybe7Y
- W7qR2O4U2+e1qqyPMvi976vPmlhojvo=
-X-MC-Rep: binary re single
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-567-RenZyytzM2-bND28SB_Spw-1; Wed, 2 Dec 2026 12:17:34 +0000
-X-MC-Unique: RenZyytzM2-bND28SB_Spw-1
-X-Mimecast-MFC-AGG-ID: RenZyytzM2-bND28SB_Spw_1796213854
-Received: by mail-wr1-f72.google.com with SMTP id
- ffacd0b85a97d-4a7c864000eso7571443f8f.0
- for <wireguard@lists.zx2c4.com>; Wed, 02 Dec 2026 04:17:34 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796213853; x=1796818653;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=VvgNkw7ZUzgYA/5ZkK3QMz7OYQ0I1vr2vdPXFPcFIXg=;
- b=jE4AEDgu0xzdWi1EFF8ZsVAHPLDx8VBZMHa8GWWrxpkREB0PpvnfcumOZhZ+Xz5hQB
- sqghVjwJa8jM/681sn29CSL9pGIpjhJgXkizsK+djf0qOlU8FrOT9xjDaT/zcbn0Gdsd
- DnsOFqDmi2vTOsv/ePSEtJrTl0Ug+JvjgKSLQVctPDbSg10nZXrqeL1ZQdGpJlH11CZR
- lzuaim1BcdWm7FMGt+cInWNQ1EZTTadgm2nENs4jTFaLQoYcLhvIp5nSVlEFbu/orPWY
- 9YVpR/0xFIl8gWitTcJ4m8fAu507kgbZaQesOvhQ/l5P++8Cm3s//+XaZKjp2ujCP+zO
- z6rQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErGUzUqGkQPOp1r11C7qzyUe3wMF2pg9nKDyFSlZGUkiEg2r49Yu9cJg+dJPhognqaKV6X761R1zliY=@lists.zx2c4.com
-X-Gm-Message-State: APuU4Z/STz3+mgRelGqy7kGlKzhFFgsXc5HMYmtntgl9zvsu7Wsg4EHY
- qRazUKULdzC5e+8RmoDM6iVn7nDLLsQfWqyELFY2T1DOOSlqv+2s29Pi3vuwrhvcEJ6t+GPmVmQ
- cruovhJ/ru0WIO2v7nXzTmJdL4rInyxASr1yteoLqjcEyIcF6jddDcl5QNDiOIw==
-X-Gm-Gg: AZFdTZdyTh7KmYDkF8BOvqhXGkD7DU2n9Cz5JebAeJ/Ui9rH/JHDOBYFyvKnaPZx0Wz
- XksAyMbc3l7G2aAJ8zlG54XFq89jRGcSbrKwYpfX1hAG6Hvl5MglF5gh8cLfc3jMnb3O67KYBWn
- O2ZB3PVkYTj3Q6xFI4M+NMibp/irUS+2HsHG4BVwoyHTdFyV0UuvpNLlcXXZXxgHTv4L9FCRbLe
- wVf1gQtVl8s+enl+Yusk+DVYhy2kiJNUitwwUA0lBohlBNsa4mji5TdiXeZiH3UvwM4Z49/+O2f
- hKa+cVPa9x+kUs10bBAUnbsbzJPsspMC1SwysUKQiVEKl9Ji0LbNtXF08gNCloOx+pSUjgV2RuD
- Pa9V6Jk/vY03o11vylqJ8tSAvTU6qC7ltOmNVKa3Q1Dqshu5oZ+lxBmODP8tGRW04tk/QmHpMgg
- 1K7xgq5V09VSC+m3CAezd8JJmRp/SJKAIuMjrjIw1fmEU=
-X-Received: by 2002:adf:e183:0:b0:4a7:790c:4a56 with SMTP id
- ffacd0b85a97d-4abb5cc17dcmr69392969f8f.33.1796213853717; 
- Wed, 02 Dec 2026 04:17:33 -0800 (PST)
-X-Received: by 2002:adf:e183:0:b0:4a7:790c:4a56 with SMTP id
- ffacd0b85a97d-4abb5cc17dcmr69392927f8f.33.1796213853294; 
- Wed, 02 Dec 2026 04:17:33 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it.
- [82.192.128.231]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6c61f558sm79030632f8f.58.2026.12.02.04.17.32
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 02 Dec 2026 04:17:32 -0800 (PST)
-Message-ID: <444510d0-308a-4d82-8725-01ff1dea2020@redhat.com>
-Date: Wed, 2 Dec 2026 13:17:31 +0100
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] wireguard: peerlookup: avoid redundant peer pointer
- store
-To: Zheng Shuhao <viennaoffh@gmail.com>, netdev@vger.kernel.org
-Cc: Jason@zx2c4.com, wireguard@lists.zx2c4.com, andrew+netdev@lunn.ch,
+ bh=tEXgUe9FvXXU00p4HlocjhuMoMszTdVMlCuvrOYHjRU=;
+ b=iWFyI+VbhLb4OePojrfsr2m7THl+RsJiAf+A3KDBZbruWF6AitIxBmtXzEDq+RaU+SVJ7O
+ qgj0UT0p4HlH0kj+fMQKoQJlciekQ2n5LtkURILDvFKICL1XknYf6uCP+JIK9+i3lWodGY
+ xmeMP+DLf6klWhiuVwF3zHnOVcne0+c=
+Received: by mail.zx2c4.com (OpenSMTPD) with ESMTPSA id b06f61d8
+ (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
+ Wed, 2 Dec 2026 12:32:39 +0000 (UTC)
+Date: Wed, 2 Dec 2026 13:32:37 +0100
+From: "Jason A. Donenfeld" <Jason@zx2c4.com>
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: Zheng Shuhao <viennaoffh@gmail.com>, netdev@vger.kernel.org,
+ wireguard@lists.zx2c4.com, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  syzbot+434045ea68296f3f0219@syzkaller.appspotmail.com
+Subject: Re: [PATCH net] wireguard: peerlookup: avoid redundant peer pointer
+ store
+Message-ID: <axAP5TSs9YD0Z9yt@zx2c4.com>
 References: <20261124150517.565-1-viennaoffh@gmail.com>
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <20261124150517.565-1-viennaoffh@gmail.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 9kxFJonpOs8pSayva9qregSxDM9zSUBgen3EEhNHszU_1796213854
-X-Mimecast-Originator: redhat.com
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+ <444510d0-308a-4d82-8725-01ff1dea2020@redhat.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <444510d0-308a-4d82-8725-01ff1dea2020@redhat.com>
 X-BeenThere: wireguard@lists.zx2c4.com
 X-Mailman-Version: 2.1.30rc1
 Precedence: list
@@ -100,48 +89,12 @@ List-Help: <mailto:wireguard-request@lists.zx2c4.com?subject=help>
 List-Subscribe: <https://lists.zx2c4.com/mailman/listinfo/wireguard>,
  <mailto:wireguard-request@lists.zx2c4.com?subject=subscribe>
 Sender: "WireGuard" <wireguard-bounces@lists.zx2c4.com>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/24/26 16:05, Zheng Shuhao wrote:
-> syzbot reported a KCSAN data race between
-> wg_index_hashtable_lookup() and wg_packet_decrypt_worker().
-> 
-> wg_index_hashtable_lookup() obtains a reference to entry->peer, then
-> writes the reference back to entry->peer. The peer pointer is set when
-> the index entry is initialized; the lookup does not need to modify it.
-> Packet workers read this field concurrently, so the redundant store
-> triggers the KCSAN report.
-> 
-> Keep the acquired reference in a local variable and return it through
-> the peer output parameter instead.
-> 
-> Testing:
-> - Built x86_64 with CONFIG_KCSAN=y and CONFIG_KCSAN_EARLY_ENABLE=y.
->    CONFIG_KCSAN_REPORT_VALUE_CHANGE_ONLY and
->    CONFIG_KCSAN_ASSUME_PLAIN_WRITES_ATOMIC were unset.
-> - Ran a 120-second local QEMU stress test with bidirectional UDP traffic
->    over two WireGuard network namespaces. Four iperf3 ports with -P 8
->    generated 32 streams per direction (64 total). The baseline reported
->    39 races involving wg_packet_decrypt_worker and 115 reports involving
->    wg_index_hashtable_lookup overall. The patched kernel reported none
->    involving wg_index_hashtable_lookup. Both runs completed successfully;
->    unrelated KCSAN reports remained in the patched run.
-> - The upstream WireGuard QEMU selftest suite was not rerun with this
->    exact KCSAN configuration.
-> 
-> Reported-by: syzbot+434045ea68296f3f0219@syzkaller.appspotmail.com
-> Fixes: e7096c131e51 ("net: WireGuard secure network tunnel")
-> Closes: https://syzkaller.appspot.com/bug?extid=434045ea68296f3f0219
-> Signed-off-by: Zheng Shuhao <viennaoffh@gmail.com>
-@Jason: I assume this will go via your tree first, please LMK if you
-prefer we take it directly.
+Yes, this will go via my tree.
 
-FTR, the data race looks harmless, this is net-next material,
-
-/P
-
+Jason
