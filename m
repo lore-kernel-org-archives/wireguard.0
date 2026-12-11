@@ -2,72 +2,73 @@ Received: from lists.zx2c4.com (lists.zx2c4.com [165.227.139.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E75F606A32F
-	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 10:48:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CEFB606A685
+	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 10:52:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=permerror header.d=gmail.com header.i=@gmail.com header.a=rsa-sha1 header.s=20260707 header.b=EvzI3NmO
+	dkim=permerror header.d=gmail.com header.i=@gmail.com header.a=rsa-sha1 header.s=20260707 header.b=pESwLZCu
 Received: 
-	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 730fb399;
+	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 23a8ea5d;
 	Sat, 19 Dec 2026 09:04:47 +0000 (UTC)
-Received: from mail-wm1-x333.google.com (mail-wm1-x333.google.com
- [2a00:1450:4864:20::333])
- by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 20ad52c9
+Received: from mail-wm1-x32f.google.com (mail-wm1-x32f.google.com
+ [2a00:1450:4864:20::32f])
+ by lists.zx2c4.com (OpenSMTPD) with ESMTPS id aa1e431c
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
  for <wireguard@lists.zx2c4.com>;
- Fri, 11 Dec 2026 20:53:57 +0000 (UTC)
-Received: by mail-wm1-x333.google.com with SMTP id
- 5b1f17b1804b1-4bc28257948so12508675e9.3
- for <wireguard@lists.zx2c4.com>; Fri, 11 Dec 2026 12:53:57 -0800 (PST)
+ Fri, 11 Dec 2026 20:53:58 +0000 (UTC)
+Received: by mail-wm1-x32f.google.com with SMTP id
+ 5b1f17b1804b1-4bc2e1bbb7dso7982795e9.0
+ for <wireguard@lists.zx2c4.com>; Fri, 11 Dec 2026 12:53:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797022437; x=1797627237; darn=lists.zx2c4.com;
+ d=gmail.com; s=20260707; t=1797022438; x=1797627238; darn=lists.zx2c4.com;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=N+YB9smsJxUwGZDDbrfzf8pZzbqTUWPM/DEn+EpXIrI=;
- b=EvzI3NmOwLNzHx8NtR1z2FuWa+OhF0HF+DPjUPASOL30TofCwtfU/uZRWr1mnLWsVI
- 50ZUIHHLxRVFuuS8oQmaBSImWKEhnofQc2TRr+gjUu3WKJIJHi1JdVHByuW6ycs76Act
- 9ddyXfhrwlDgx1v2eLHrCleOD2v6k7YorYE9JQBMVf8neKej7SDF4HDtgDAEaUIr4aL1
- MrRKwyUJn7VApSU1ug3tV6tg/WWW26JLIWN5EMJSZgExk+Bp68vndMLaUdZmMGwDLVMd
- T3N2g3hXUXph4kD/ssYKqIGsdTagRxfhtpDo1J+EuhDfVeEGDK/J7fCoitB4n5rPhTXe
- hRWQ==
+ bh=sSaybqIA1tnQOxrF7ClsiDJEGFNKTaDBMMk0PFrLLEA=;
+ b=pESwLZCufd1DD/TCW507VmXVT0CZM6GVEhZgpWRrfqOxjKylDtX3uJI05xOSyz/gvz
+ v8OLzHDvJBlv0uodP2Ut1YwwE8U+ZG3F1ThWpBJrvEpnHbIucjbVXZo7O0xECnR8Hyqm
+ ItZFcDCiQVx6F3pBcWZHDZ5nfulKB0d28DbOJuOlnD+9dPoyjnna3Qk/BQWZhUllOBh8
+ 1z9GdTVa412ayUvWxqm22YIThkcEyiv+bpaZoA2q58Z/PXgK88m9DbKdp8k0HDwPSehg
+ H0S8cJ1hkL8Ql7hYz87pImtmcD3ohH1Z6fJsJWvBxv0TooFqB5/hN/9gWcEGTV0e765A
+ axVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797022437; x=1797627237;
+ d=1e100.net; s=20260707; t=1797022438; x=1797627238;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=N+YB9smsJxUwGZDDbrfzf8pZzbqTUWPM/DEn+EpXIrI=;
- b=2X2PQHMPFkwrqR59RZ6rjp9dVg8Sun3NWRcqp+S5/k/6veLITkzSgh0ZvzlXgZR9YV
- B3hmCyEFdJQgTQt0Ed3lwRPhA1volW8mT18jKJhVNC+UhzEsPyBGCxjVKg/ODM4NOeS2
- p3OtXfLVzevEzrczPh+ycGwZfD+mTS1zd11+TaRRH3EItWIYLUJyYiQxwBc2Ed4GOOmM
- jMzEhTAWpX6Ys5kqn+JIDq7L3jD3IPI7OLnbhGbQfSnnh71W8P7SnL6z6sI+keKLcqOU
- I5XrDEk0ld5wMI4h0+pWk+MyBlMc8OzAl4dA7GN7cRHsP+yPFikjFOjUgKNk9VIxyzT5
- YuLA==
-X-Gm-Message-State: APuU4Z80x8K7GyTPj5OJlqEO43OnadIsX5zYIWJYpj9OnPMImGPo5YVO
- WxBchJdYQdF/YR94tIvlPIoQDdrQ06PcRewA32AFCTaO9QPEqldkn1STnMD/zNv8
-X-Gm-Gg: AZFdTZdFQK8jTWO2P/F4EphglDO/FBYamu5zAys4j4NmNCsb2p9NRKICQeZ+/04BDOz
- z8l27FXh35spX7K4hkOGLCZFV8lf1JOSIKWIOOyj2sKHpY52WWNuUBhEvg3+xosYTTzMWebwOGO
- 0+zHxkhjY8d5MNUdFy6eHJm79DlLXvaAJIbOi5jIoUzxy4Qcnn6MPGm4JIYev6tHcTiy13++zcu
- 9NHTmU2vDyy3yUfmFwDiDrpU44idEBkKO67dN9/WdSWFC5TLA6vMzz1sxmJv5Ld4w2KEH1ZqiNH
- t42+brG0GFjyk1nWIfft8ZI7jm0QEUtjMnCv4AIIq20VAwsN9GqUopJMdjpxw2wuII/rgvE35Mb
- C6yYG3qUPR1zOOg/ozA/diwbpPFUMSsuGjVJKUc3jj2XDEIma4hvIzJBRd43PXVh5yS/NUGPpcO
- eoZe+d1G9pvZpkuqSrRtEJ8vYC3X4t0K6rqU6JsYOF84PKOAUaCfKAbnsfaS9cqo4XH93rxtHZx
- UOtMs/u5ilVa/tSDPwAY3iEorRmjqqYhXalcZRLcn7ElmyDaQrA83qPHufcVXnQwPQwzDo/j+Yh
- n+OXQZKnNDPL6U6G65HV6dsqBLPVVWsTjgd23eDiTmZ3h8DNAK3V45xjZzucB6X9iMl5QbpIVSq
- 0d8ysYezRZBHacA==
-X-Received: by 2002:a05:600c:5488:b0:4a2:392:9de2 with SMTP id
- 5b1f17b1804b1-4bc27a3d99dmr79494835e9.28.1797022437158; 
- Fri, 11 Dec 2026 12:53:57 -0800 (PST)
+ bh=sSaybqIA1tnQOxrF7ClsiDJEGFNKTaDBMMk0PFrLLEA=;
+ b=Nb8RDRLgaA3aIffP6l34rJGri0ENvH6ryYFiTPfF+z0ozMvVw/ouS4UGst+tydHSVQ
+ sgxxgp0328drZgAl1UnAVGHB9dehpr+ozscNyybIM2//eVzeW+bA7UvVvjJC7EL+UT/w
+ boy8vzmAReq9Tf34Kug84dG3WmHINpxQG5sWF03AJ+YUPg+sZ62dLGYoOc7t7kJQpUcl
+ XOxnjP2AEozd++s+tNsYHPba8K+F2xWxhsDftUGJILpAkPG9DkyezPP/HyJuaRmf/Eh6
+ 8+4q88erIVnFrpIjvLe6F6adpKDThxuRFRAPYgzbNpAZwTnf7lHOrH2/hTBMdxNVxl9u
+ YYrA==
+X-Gm-Message-State: APuU4Z9TEasGYYW3UrFj/5j4MWPjZF2pXLSCZLkPSrbUfdifMAV7ev+S
+ hnPISRDGaMUFrj5GWvikP/G4Iew/BLQ4/IoF2tEHSymmYE3JY5xgIQEkPbqCajLc
+X-Gm-Gg: AZFdTZfZ0mbe5PRjkyO3ZlZu5qeWfrOpOoClTodraIcQ5LFlY0gXNmlcaP1ohPhHYQM
+ idZY9JeBivJu/yYydBxfLbl5FM0h7vbvsRge6M+fgAG7B+WAVE5XsO2bek3vSNEBr+RMFRJ4EQW
+ GIcoZ9VXFq5r/5J+RRULLiZCV8aO/KL3FxG90nctfR43MSP56zPLlIQjo64CobSJzfRHqDwWJfZ
+ tvfrSPR56KqCF1fMZzsnBYHjm2PYdErBvYBC0XyyU8N+ukv6Rpw69nNyIvYoKA9jtOYSaq8QK9/
+ QGiUgEiZ9CqC/4jo0f7COTOacvMtKSMV5nwijbyWd6enQ/fTBTcEAzq/A+Z80F+RL0Wak8JhOyY
+ Q3lIxTJBRmJaqBqvmlRSL4J+kAQLDmgwdNaa0BNnWdDiYUCXVLrvAknf1lpR2qNwGBcRGRIPNPu
+ GEHIpvC7o+m2mQsE3FjWSVmkRTgkHCp3LmCtaxg4aD1Cp+p26jzmqral5pUawfEY8vdywUiqfoM
+ Yr1Os2SAbAAvEz2Zstp6cF0eWb6/i+CoGAZTsGrdmowbJmj+zWt3C7M8Db1KXDVG6xvHmKa51i7
+ jFnf9YSYEGceRprwJwSiZIQtxU1Ytxc9fSh68vfOI7HR5SLoxp6294GQiSUmUjwLG1QNdsdBChI
+ bjuU19kpVThtpgQ==
+X-Received: by 2002:a05:600c:8011:b0:4bc:1bc5:6d79 with SMTP id
+ 5b1f17b1804b1-4bc27a17a59mr82486375e9.18.1797022438286; 
+ Fri, 11 Dec 2026 12:53:58 -0800 (PST)
 Received: from localhost.localdomain ([2a0c:5a80:c30b:be01:202f:cfcd:77b:ec6c])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc27beed39sm105487125e9.1.2026.12.11.12.53.56
+ 5b1f17b1804b1-4bc27beed39sm105487125e9.1.2026.12.11.12.53.57
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Fri, 11 Dec 2026 12:53:56 -0800 (PST)
+ Fri, 11 Dec 2026 12:53:57 -0800 (PST)
 From: Yoandy Isse <yoandysse@gmail.com>
 To: wireguard@lists.zx2c4.com
 Cc: razvan.cremenescu@gmail.com
-Subject: [PATCH wireguard-apple v2 2/7] macOS: make the tunnels list resizable
-Date: Fri, 11 Dec 2026 21:53:46 +0100
-Message-ID: <20261211205351.37143-3-yoandysse@gmail.com>
+Subject: [PATCH wireguard-apple v2 3/7] App: fall back to English for missing
+ translations
+Date: Fri, 11 Dec 2026 21:53:47 +0100
+Message-ID: <20261211205351.37143-4-yoandysse@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261211205351.37143-1-yoandysse@gmail.com>
 References: <20261211205351.37143-1-yoandysse@gmail.com>
@@ -93,103 +94,59 @@ X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The tunnels list had a fixed width of 180 points, so long tunnel names
-were truncated with no way to see them in full.
+When a key is missing from the current language's Localizable.strings,
+NSLocalizedString returns the key itself, so untranslated strings show
+up in the UI as raw keys such as "macFieldKey (Interface)" or
+"macToggleStatusButtonEnableOnDemand".
 
-Put the list and the detail view in a split view with a draggable
-divider. The list can be resized between 150 and 500 points, keeps its
-width when the window is resized, and the chosen width is remembered
-across launches.
+Look the key up in the development language strings when the current
+language lacks a translation, so that the English text is shown
+instead. This affects every localization that lags behind Base.
 
 Signed-off-by: Yoandy Isse <yoandysse@gmail.com>
 ---
-Changes since v1:
-- Use our own UserDefaults flag to decide whether to set the initial
-  divider position, instead of reading the undocumented key AppKit
-  uses internally for autosaveName (suggested by Razvan Cremenescu).
+ Sources/WireGuardApp/LocalizationHelper.swift | 26 +++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
 
- .../ManageTunnelsRootViewController.swift     | 48 +++++++++++++++----
- .../TunnelsListTableViewController.swift      |  3 +-
- 2 files changed, 40 insertions(+), 11 deletions(-)
-
-diff --git a/Sources/WireGuardApp/UI/macOS/ViewController/ManageTunnelsRootViewController.swift b/Sources/WireGuardApp/UI/macOS/ViewController/ManageTunnelsRootViewController.swift
-index 88eb8be..91c12f8 100644
---- a/Sources/WireGuardApp/UI/macOS/ViewController/ManageTunnelsRootViewController.swift
-+++ b/Sources/WireGuardApp/UI/macOS/ViewController/ManageTunnelsRootViewController.swift
-@@ -41,21 +41,49 @@ class ManageTunnelsRootViewController: NSViewController {
-         let tunnelsListView = tunnelsListVC!.view
+diff --git a/Sources/WireGuardApp/LocalizationHelper.swift b/Sources/WireGuardApp/LocalizationHelper.swift
+index fcf13a9..8c88e71 100644
+--- a/Sources/WireGuardApp/LocalizationHelper.swift
++++ b/Sources/WireGuardApp/LocalizationHelper.swift
+@@ -3,10 +3,32 @@
  
-         addChild(tunnelsListVC!)
--        view.addSubview(tunnelsListView)
--        view.addSubview(tunnelDetailContainerView)
+ import Foundation
  
--        tunnelsListView.translatesAutoresizingMaskIntoConstraints = false
-+        // The tunnels list and the detail view are separated by a draggable
-+        // divider, so that long tunnel names can be shown in full. The list
-+        // keeps its width when the window is resized, and the chosen width is
-+        // remembered across launches.
-+        let detailWrapperView = NSView()
-+        detailWrapperView.addSubview(tunnelDetailContainerView)
-         tunnelDetailContainerView.translatesAutoresizingMaskIntoConstraints = false
-+        NSLayoutConstraint.activate([
-+            tunnelDetailContainerView.topAnchor.constraint(equalTo: detailWrapperView.topAnchor),
-+            tunnelDetailContainerView.bottomAnchor.constraint(equalTo: detailWrapperView.bottomAnchor),
-+            tunnelDetailContainerView.leadingAnchor.constraint(equalTo: detailWrapperView.leadingAnchor, constant: centralSpacing),
-+            tunnelDetailContainerView.trailingAnchor.constraint(equalTo: detailWrapperView.trailingAnchor),
-+            detailWrapperView.widthAnchor.constraint(greaterThanOrEqualToConstant: 320)
-+        ])
-+
-+        let splitView = NSSplitView()
-+        splitView.isVertical = true
-+        splitView.dividerStyle = .thin
-+        splitView.addArrangedSubview(tunnelsListView)
-+        splitView.addArrangedSubview(detailWrapperView)
-+        splitView.setHoldingPriority(NSLayoutConstraint.Priority(260), forSubviewAt: 0)
-+        splitView.setHoldingPriority(NSLayoutConstraint.Priority(250), forSubviewAt: 1)
-+        view.addSubview(splitView)
- 
-+        splitView.translatesAutoresizingMaskIntoConstraints = false
-         NSLayoutConstraint.activate([
--            tunnelsListView.topAnchor.constraint(equalTo: container.topAnchor),
--            tunnelsListView.bottomAnchor.constraint(equalTo: container.bottomAnchor),
--            tunnelsListView.leadingAnchor.constraint(equalTo: container.leadingAnchor),
--            tunnelDetailContainerView.topAnchor.constraint(equalTo: container.topAnchor),
--            tunnelDetailContainerView.bottomAnchor.constraint(equalTo: container.bottomAnchor),
--            tunnelDetailContainerView.leadingAnchor.constraint(equalTo: tunnelsListView.trailingAnchor, constant: centralSpacing),
--            tunnelDetailContainerView.trailingAnchor.constraint(equalTo: container.trailingAnchor)
-+            splitView.topAnchor.constraint(equalTo: container.topAnchor),
-+            splitView.bottomAnchor.constraint(equalTo: container.bottomAnchor),
-+            splitView.leadingAnchor.constraint(equalTo: container.leadingAnchor),
-+            splitView.trailingAnchor.constraint(equalTo: container.trailingAnchor)
-         ])
-+
-+        // Set the initial width of the list only the first time, and let
-+        // autosaveName restore the user's chosen width afterwards.
-+        splitView.autosaveName = "ManageTunnelsSplitView"
-+        let initialPositionKey = "ManageTunnelsSplitViewInitialPositionSet"
-+        if !UserDefaults.standard.bool(forKey: initialPositionKey) {
-+            UserDefaults.standard.set(true, forKey: initialPositionKey)
-+            DispatchQueue.main.async {
-+                splitView.setPosition(180, ofDividerAt: 0)
-+            }
++/// Bundle holding the development-language (English) strings, used when the
++/// current language lacks a translation, so that a missing translation shows
++/// the English text instead of the raw key.
++private let fallbackBundle: Bundle? = {
++    for name in ["Base", "en"] {
++        if let path = Bundle.main.path(forResource: name, ofType: "lproj"), let bundle = Bundle(path: path) {
++            return bundle
 +        }
-     }
++    }
++    return nil
++}()
++
++private let missingTranslationMarker = "\u{0}__missing_translation__"
++
++private func localizedString(_ key: String) -> String {
++    let value = Bundle.main.localizedString(forKey: key, value: missingTranslationMarker, table: nil)
++    if value != missingTranslationMarker {
++        return value
++    }
++    return fallbackBundle?.localizedString(forKey: key, value: key, table: nil) ?? key
++}
++
+ func tr(_ key: String) -> String {
+-    return NSLocalizedString(key, comment: "")
++    return localizedString(key)
+ }
  
-     private func setTunnelDetailContentVC(_ contentVC: NSViewController) {
-diff --git a/Sources/WireGuardApp/UI/macOS/ViewController/TunnelsListTableViewController.swift b/Sources/WireGuardApp/UI/macOS/ViewController/TunnelsListTableViewController.swift
-index a6cc5c5..659c8eb 100644
---- a/Sources/WireGuardApp/UI/macOS/ViewController/TunnelsListTableViewController.swift
-+++ b/Sources/WireGuardApp/UI/macOS/ViewController/TunnelsListTableViewController.swift
-@@ -129,7 +129,8 @@ class TunnelsListTableViewController: NSViewController {
-         ])
- 
-         NSLayoutConstraint.activate([
--            containerView.widthAnchor.constraint(equalToConstant: 180),
-+            containerView.widthAnchor.constraint(greaterThanOrEqualToConstant: 150),
-+            containerView.widthAnchor.constraint(lessThanOrEqualToConstant: 500),
-             containerView.heightAnchor.constraint(greaterThanOrEqualToConstant: 120)
-         ])
- 
+ func tr(format: String, _ arguments: CVarArg...) -> String {
+-    return String(format: NSLocalizedString(format, comment: ""), arguments: arguments)
++    return String(format: localizedString(format), arguments: arguments)
+ }
 -- 
 2.54.0 (Apple Git-157)
 
