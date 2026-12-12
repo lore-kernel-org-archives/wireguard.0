@@ -2,71 +2,72 @@ Received: from lists.zx2c4.com (lists.zx2c4.com [165.227.139.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA73A606A331
-	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 09:49:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A48C606A332
+	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 09:49:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=permerror header.d=gmail.com header.i=@gmail.com header.a=rsa-sha1 header.s=20260707 header.b=dQaEwxJH
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uArqraRH
 Received: 
-	by lists.zx2c4.com (OpenSMTPD) with ESMTP id af7ea293;
-	Sat, 19 Dec 2026 08:59:46 +0000 (UTC)
-Received: from mail-ej1-x630.google.com (mail-ej1-x630.google.com
- [2a00:1450:4864:20::630])
- by lists.zx2c4.com (OpenSMTPD) with ESMTPS id ede93f07
+	by lists.zx2c4.com (OpenSMTPD) with ESMTP id a8b87c2e;
+	Sat, 19 Dec 2026 08:59:48 +0000 (UTC)
+Received: from mail-wm1-x336.google.com (mail-wm1-x336.google.com
+ [2a00:1450:4864:20::336])
+ by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 886e68ae
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
- for <wireguard@lists.zx2c4.com>; Thu, 3 Dec 2026 12:50:59 +0000 (UTC)
-Received: by mail-ej1-x630.google.com with SMTP id
- a640c23a62f3a-c4203bbb1e9so2439577266b.3
- for <wireguard@lists.zx2c4.com>; Thu, 03 Dec 2026 04:50:59 -0800 (PST)
+ for <wireguard@lists.zx2c4.com>;
+ Sat, 12 Dec 2026 17:14:04 +0000 (UTC)
+Received: by mail-wm1-x336.google.com with SMTP id
+ 5b1f17b1804b1-4bc1c1fd5bfso16782265e9.1
+ for <wireguard@lists.zx2c4.com>; Sat, 12 Dec 2026 09:14:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796302259; x=1796907059; darn=lists.zx2c4.com;
+ d=gmail.com; s=20260707; t=1797095644; x=1797700444; darn=lists.zx2c4.com;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=sdIn5OBxZwHpgPa/6eQJ7f8Zriw3+8anXFDiw/pqcgw=;
- b=dQaEwxJHnPi0xy3dqIqfHHE4QyqkQ9mAE/fWiFPr0c4ym0JT7KqZpO5eay+EORHgh2
- V/YURvDHATSTeBWdLESqXw9TagF+vRpO6Jdh0wxmYKH5qWVwPqxX9TiPl5YJjyoKpfYE
- pqpJa4OGMqxZNdnAt2NYJTIdsfqKGdxiBqMm8UvK8NgqpwiAwOlzqKeCf4w7sNL8qwBO
- WamULY2aBSObLEUbBnpDFSg4KCd25ww51iTTErrQqd1kev4zFPxenX5WtrStaTDQS8yn
- lbDPqMYC4EjvNtlD8vbZhDF5urEzxP1/TXu+kxWEaKr2kMrI4lEPa248lbKW5zC1I1Xb
- gaSg==
+ bh=7cyWA336+lw2HQnR6H7kpivaD2T2aNygEWfe0p5cpOU=;
+ b=uArqraRHF9g3CNo9f4SzsVUleQUkdohuQ5Tyc8k1EVgkP2jMNj41WgzRfZ1KYVVPI0
+ rOv92WlfgZQJtRy7p7mfJ+hsAGLhzQAEj8WVGx5CmSsm4+TlAUwmbV+vETRp73hoOCCH
+ u8JSGGE90DQjftKaY+6+zdPQHyTsGdPtPEB0wBv7pT/tCIzE5TI9j27n0aOmBMPeW7Cz
+ h3U5I015TqcVe7JtdTaOvM/uWgInkMxfMuJBgV099QFuCT8ghYNc5wXQCrmyHJo0eBt7
+ eR+/62RqP1Rt7e5ZI7R14xG08Mxri0bEkXY2T+ptE8EoD8q+3oZrHna6l7SOjR5Xt8W6
+ O3nQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796302259; x=1796907059;
+ d=1e100.net; s=20260707; t=1797095644; x=1797700444;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=sdIn5OBxZwHpgPa/6eQJ7f8Zriw3+8anXFDiw/pqcgw=;
- b=yTaqMVpEgj73wec+0S+YjiK/eZmM2rVKfkWNoNpFB9LM5TOdKiZXoDTwQMCmgtvoZw
- aBvWlCfGg6RFhrdLRmVFrPWZczuUY0HOsh1FnUC/xLKR/dEcaYHVLYtP4od4fSyMsoPh
- 63sZwfu9TP66Q7KZftAoEbDpP6l4yTrblGhuGlx8edqL/A2UY92m2rCk2VL1KE13AvVL
- o1w+q77Mtgvo5zLjkZfy4z35EUbyZq5tRg5Wf+A4UOLfOMK87JAyIVeVxppmtEAaowNQ
- CRKailAO7TnG3oChhLEtX7BA4qH52XUJ2/efOOzPS0rXDRVGqZVUhpXH25WTcb4ylVLQ
- QinQ==
-X-Gm-Message-State: APuU4Z/VxVf2AFIuY3k1ywnUFDWUZXiqAso9JOifp1evBO6PDPn/yOmD
- GizGW0ygjXjNhCqcHV3FZ+zx8wCNCK1E0CMUR9aL5cXnX8vi00HonlEpzF3mmg==
-X-Gm-Gg: AZFdTZeySBeWcQ6GGIot4B/tYb1Hy3RWz237vG4NqsD0idCE/YR01ps9B5mp+LKMgsX
- U1cyjxhYJeKE8adSbGsDZl2m3UpltT7uQxusNVRPPSUcluIGYkukFvSxcyQubQEKKu1WK310Eym
- fGu3J42XQt1uHdPblzJ5/QSQ+6XjkLnbH5swgGPG5Holk+ApM6AVmwITG8RgtB0CG8K4PP46uup
- knwIo4JtxXS/PO7kurdIk7+5tXhKsxEcHUWneAoCiuQMdvW/cRTBBJK7QR4Bc65hiOQDgjL9QYU
- Jky3r5MYV+mM9O7emzfUy6jfILeNAvfXPsLKAwjaulx357jggYhcnbgnxj77zfNfkBvfEmILjYe
- qPeZ0Y5TiIxSBdVoHLU7xkFpiUg+2DPuDtYhVCR5BILORZ//RtgYaf1hsJjOGqA5e3jLJBZiH56
- 9s1ZHnlgwvsxtqc9Qk/Sdhzp5URibqgLOpUmpI1/7GUkXpTxa45gmSNmsyhDmct+s4xKmmFa0ms
- zCn1Gtql3R+QHcKvfzhU7kMOl9dgW/WsUyp4bJT3PrsqmxrX9w/hK3QYhzTjKdG6tK8OwNJcA8T
- 5VW8Z7Hc78lG5TlNq844pNPUwWl3zR+wYRNlkL29WqkqK32nGO94NIYqs5kDWE43rSE9uWcURME
- =
-X-Received: by 2002:a17:907:3ea7:b0:c52:4e14:8b56 with SMTP id
- a640c23a62f3a-c524e148cdemr126053666b.36.1796302258802; 
- Thu, 03 Dec 2026 04:50:58 -0800 (PST)
-Received: from alpinem1.lan (static-ip-91-187-224-3.shlnet.pl. [91.187.224.3])
+ bh=7cyWA336+lw2HQnR6H7kpivaD2T2aNygEWfe0p5cpOU=;
+ b=ZpgBZEMCnjw8phEdAbrdY3AY86/6xeS7fpJh2WPmoV1/XE5QnN2u35VWbknrCUxRzb
+ 4EJucNwSNBE+OUwp2YuAQQK135e0lKFLPG9YAVGv2xgazpr7Du0caf9OU6dtBuOhqhsz
+ L4o+IgdDANMflex4K9BirjuE7J93sBM88wvSJ9BdiZu7LscVNMkmST+2qX4my5Lf/5ab
+ piG4XrNXurnpEBEbVWByKU5CdlXWsnurZPE/dK6OhkaLsqejaIzjp2vxyetCvMTWIGI6
+ wlMUVJ4jbdAiA87IgNsKGHW+9DRElW5fekWwoaTWhqQgpiTHCFtCwn81E0kfJ0eP6vSw
+ LA9A==
+X-Gm-Message-State: APuU4Z/CnY7r6Z4v8lQmebuN3N7VCja3vd47kNDMg/l7TYqtmSuopDWY
+ KNW2hAbO7MgmABUVXwZETwqjo5OMA82rCzp/2tZp0rqdQ4OI3+kPlk7F+ZYshofViYozqw==
+X-Gm-Gg: AZFdTZeAHqx3/JkWZIIzK6v8Kp3CESsxE9D56qP4CTq0IxesmHgOK2aD0HOLQsTM2Hm
+ l0Ak1tlgCHXT8fJ/ESBjREiihB7ziRvUgkM5U3kdHinzCNOiulDpquh5GyOh3YFjHofO59Fcbja
+ BXK/CWv+6FXfZcyxMOAGIrf8AVt9ueO4hKdkBqT5NFWp/TNzaE9kKwPXKgF9yNm9QlcHRkSmksI
+ 5s5Xv5XgZJ7A3houdaJkzdVVkM3pmurS42Vj2Prjg/0l0Tj5Y1Y4UfHuVok/hao1ivgNgE2mlR5
+ QzvxA4fJUVFmZu/qS8SRivmf+Z/mYC9PoM8LsFYOO+Af6tACs2opJ5IdO948zUyVF32DvlJ5d4Y
+ AYQ0xuAC4HOjVdWzNGvPWj3ZaBHFTPqGGZqSJDljwDi60gFFK33pLUk9QWjMAi++ubAPV3l9bCC
+ 1yIKrwP5BnTCaHphIJY+ZwaYSuHhfkOzxygFmICJ/k+nhpnemylciVGbZLOZexxokUpkgpjJE7d
+ VQ+rlmh/0vK8z1a0cN2V5ti6xdJIJXq/7n+H6uZDI9t1OutY73mHqxf1WSMtmfYQy2T1L5FlCpK
+ 650g0x74BsXAGx0JhtjiNzu+8hAcJXH6dbkeWm+J2x7ItYZsRdTZISDPODaZ+Vvi9A==
+X-Received: by 2002:a05:600c:1991:b0:4bc:2d6f:cea5 with SMTP id
+ 5b1f17b1804b1-4bc36818c8fmr27297035e9.2.1797095643594; 
+ Sat, 12 Dec 2026 09:14:03 -0800 (PST)
+Received: from toolbx.petri.internal ([151.30.177.104])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c513aea28f4sm1498387066b.33.2026.12.03.04.50.58
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Thu, 03 Dec 2026 04:50:58 -0800 (PST)
-From: ALPINE <alpin32k@gmail.com>
+ ffacd0b85a97d-4e34290bac8sm14456862f8f.48.2026.12.12.09.14.02
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 12 Dec 2026 09:14:03 -0800 (PST)
+From: Giacomo Bersani <bersanig27@gmail.com>
 To: wireguard@lists.zx2c4.com
-Cc: ALPINE <alpin32k@gmail.com>
-Subject: [PATCH] wg-quick: darwin: ignore routing messages that change nothing
-Date: Thu,  3 Dec 2026 13:50:48 +0100
-Message-ID: <20261203125048.47794-1-alpin32k@gmail.com>
-X-Mailer: git-send-email 2.54.0
+Cc: Giacomo Bersani <bersanig27@gmail.com>
+Subject: [PATCH wireguard-android] tunnel: avoid leaking wireguard-go devices
+ when setState races
+Date: Sat, 12 Dec 2026 18:14:00 +0100
+Message-ID: <20261212171400.180613-1-bersanig27@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -81,57 +82,180 @@ List-Help: <mailto:wireguard-request@lists.zx2c4.com?subject=help>
 List-Subscribe: <https://lists.zx2c4.com/mailman/listinfo/wireguard>,
  <mailto:wireguard-request@lists.zx2c4.com?subject=subscribe>
 Sender: "WireGuard" <wireguard-bounces@lists.zx2c4.com>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The route monitor redoes its refresh for every message on the routing
-socket, but several message types report nothing that changed: RTM_MISS
-is sent for every failed route lookup (for example each IPv6 connection
-attempt on a network without IPv6 routes), RTM_GET answers any
-process's `route get`, and RTM_LOSING is a TCP hint.
+GoBackend.setState() isn't synchronized. If two requests to bring a
+tunnel up overlap, for example a double tap on the quick settings
+tile, both start a wireguard-go device and only the second handle is
+kept. The first device can't be turned off anymore. It keeps
+handshaking with the peer using the same key, even after the tunnel
+is turned off, and makes the real tunnel drop out once it is turned
+back on.
 
-With DNS = in the config this is expensive. Each such message makes the
-monitor call set_dns, which runs networksetup -setdnsservers and
--setsearchdomains for every network service, and the ALRM trap runs it
-once more two seconds later. On a machine with eight network services
-(the WireGuard app's VPN configurations count too), one set_dns took
-about five seconds, so a few RTM_MISS messages per ten seconds kept the
-monitor busy all the time: about 130 networksetup invocations per 40
-seconds, each one a SystemConfiguration preferences write. airportd
-re-evaluates the known Wi-Fi networks after every such write; it fell
-further and further behind (the "waited" time in its "Updating
-SystemConfiguration interfaces" log lines grew past five minutes) and
-stayed at 100% CPU while the tunnel was up.
+Hold a lock for the whole state change, in the getters, and
+VpnService.onDestroy(). Resolve endpoints before taking the lock, so
+that DNS retries never block onDestroy() on the main thread.
 
-Skip RTM_GET, RTM_MISS and RTM_LOSING. Route, address and interface
-changes still reach the loop, including the ones that announce that the
-interface is gone. With this change the same machine saw 32 RTM_MISS
-messages in 40 seconds and no networksetup invocations, and airportd
-went back to idle once it had worked through its backlog.
-
-Signed-off-by: ALPINE <alpin32k@gmail.com>
+Signed-off-by: Giacomo Bersani <bersanig27@gmail.com>
 ---
- src/wg-quick/darwin.bash | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Reproduced on an emulator with a 3 second sleep before establish():
+without this patch a second device stays alive after the tunnel is
+turned off; with it, there is only ever one.
+The bug can also be reproduced by repetedly tapping the quick settings
+tile, without the need for an artificial wait.
 
-diff --git a/src/wg-quick/darwin.bash b/src/wg-quick/darwin.bash
-index 0179afb..b745341 100755
---- a/src/wg-quick/darwin.bash
-+++ b/src/wg-quick/darwin.bash
-@@ -333,7 +333,7 @@ monitor_daemon() {
- 	# then too. That function should be able to gracefully cleanup if the
- 	# endpoints change.
- 	while read -u 19 -r event; do
--		[[ $event == RTM_* ]] || continue
-+		[[ $event == RTM_* && $event != RTM_GET:* && $event != RTM_MISS:* && $event != RTM_LOSING:* ]] || continue
- 		ifconfig "$REAL_INTERFACE" >/dev/null 2>&1 || break
- 		[[ $AUTO_ROUTE4 -eq 1 || $AUTO_ROUTE6 -eq 1 ]] && set_endpoint_direct_route
- 		[[ -z $MTU ]] && set_mtu
+Fix tested on an emulator and on a Samsung A52s.
+
+Disclosure: the patch was written with the help of Claude Opus.
+I encountered the bug during everyday usage of the app, likely due
+to slow DNS.
+
+---
+ .../wireguard/android/backend/GoBackend.java  | 75 +++++++++++--------
+ 1 file changed, 44 insertions(+), 31 deletions(-)
+
+diff --git a/tunnel/src/main/java/com/wireguard/android/backend/GoBackend.java b/tunnel/src/main/java/com/wireguard/android/backend/GoBackend.java
+index 1b91aeda..4fa9221e 100644
+--- a/tunnel/src/main/java/com/wireguard/android/backend/GoBackend.java
++++ b/tunnel/src/main/java/com/wireguard/android/backend/GoBackend.java
+@@ -87,7 +87,7 @@ public final class GoBackend implements Backend {
+      * @return A set of string values denoting names of running tunnels.
+      */
+     @Override
+-    public Set<String> getRunningTunnelNames() {
++    public synchronized Set<String> getRunningTunnelNames() {
+         if (currentTunnel != null) {
+             final Set<String> runningTunnels = new ArraySet<>();
+             runningTunnels.add(currentTunnel.getName());
+@@ -103,7 +103,7 @@ public final class GoBackend implements Backend {
+      * @return {@link State} associated with the given tunnel.
+      */
+     @Override
+-    public State getState(final Tunnel tunnel) {
++    public synchronized State getState(final Tunnel tunnel) {
+         return currentTunnel == tunnel ? State.UP : State.DOWN;
+     }
+ 
+@@ -114,7 +114,7 @@ public final class GoBackend implements Backend {
+      * @return {@link Statistics} associated with the given tunnel.
+      */
+     @Override
+-    public Statistics getStatistics(final Tunnel tunnel) {
++    public synchronized Statistics getStatistics(final Tunnel tunnel) {
+         final Statistics stats = new Statistics();
+         if (tunnel != currentTunnel || currentTunnelHandle == -1)
+             return stats;
+@@ -215,7 +215,14 @@ public final class GoBackend implements Backend {
+      * @throws Exception Exception raised while changing tunnel state.
+      */
+     @Override
+-    public State setState(final Tunnel tunnel, State state, @Nullable final Config config) throws Exception {
++    public State setState(final Tunnel tunnel, final State state, @Nullable final Config config) throws Exception {
++        if (config != null && (state == State.UP || (state == State.TOGGLE && getState(tunnel) == State.DOWN)))
++            resolveEndpoints(config, DNS_RESOLUTION_RETRIES);
++        return setStateLocked(tunnel, state, config);
++    }
++
++    private synchronized State setStateLocked(final Tunnel tunnel, State state, @Nullable final Config config)
++            throws Exception {
+         final State originalState = getState(tunnel);
+ 
+         if (state == State.TOGGLE)
+@@ -240,6 +247,26 @@ public final class GoBackend implements Backend {
+         return getState(tunnel);
+     }
+ 
++    private static void resolveEndpoints(final Config config, final int attempts) throws Exception {
++        dnsRetry: for (int i = 0; i < attempts; ++i) {
++            // Pre-resolve IPs so they're cached when building the userspace string
++            for (final Peer peer : config.getPeers()) {
++                final InetEndpoint ep = peer.getEndpoint().orElse(null);
++                if (ep == null)
++                    continue;
++                if (ep.getResolved().orElse(null) == null) {
++                    if (i < attempts - 1) {
++                        Log.w(TAG, "DNS host \"" + ep.getHost() + "\" failed to resolve; trying again");
++                        Thread.sleep(1000);
++                        continue dnsRetry;
++                    } else
++                        throw new BackendException(Reason.DNS_RESOLUTION_FAILURE, ep.getHost());
++                }
++            }
++            break;
++        }
++    }
++
+     private void setStateInternal(final Tunnel tunnel, @Nullable final Config config, final State state)
+             throws Exception {
+         Log.i(TAG, "Bringing tunnel " + tunnel.getName() + ' ' + state);
+@@ -271,24 +298,7 @@ public final class GoBackend implements Backend {
+                 return;
+             }
+ 
+-
+-            dnsRetry: for (int i = 0; i < DNS_RESOLUTION_RETRIES; ++i) {
+-                // Pre-resolve IPs so they're cached when building the userspace string
+-                for (final Peer peer : config.getPeers()) {
+-                    final InetEndpoint ep = peer.getEndpoint().orElse(null);
+-                    if (ep == null)
+-                        continue;
+-                    if (ep.getResolved().orElse(null) == null) {
+-                        if (i < DNS_RESOLUTION_RETRIES - 1) {
+-                            Log.w(TAG, "DNS host \"" + ep.getHost() + "\" failed to resolve; trying again");
+-                            Thread.sleep(1000);
+-                            continue dnsRetry;
+-                        } else
+-                            throw new BackendException(Reason.DNS_RESOLUTION_FAILURE, ep.getHost());
+-                    }
+-                }
+-                break;
+-            }
++            resolveEndpoints(config, 1);
+ 
+             // Build config
+             final String goConfig = config.toWgUserspaceString();
+@@ -378,7 +388,7 @@ public final class GoBackend implements Backend {
+      * {@link android.net.VpnService} implementation for {@link GoBackend}
+      */
+     public static class VpnService extends android.net.VpnService {
+-        @Nullable private GoBackend owner;
++        @Nullable private volatile GoBackend owner;
+ 
+         public Builder getBuilder() {
+             return new Builder();
+@@ -392,15 +402,18 @@ public final class GoBackend implements Backend {
+ 
+         @Override
+         public void onDestroy() {
++            final GoBackend owner = this.owner;
+             if (owner != null) {
+-                final Tunnel tunnel = owner.currentTunnel;
+-                if (tunnel != null) {
+-                    if (owner.currentTunnelHandle != -1)
+-                        wgTurnOff(owner.currentTunnelHandle);
+-                    owner.currentTunnel = null;
+-                    owner.currentTunnelHandle = -1;
+-                    owner.currentConfig = null;
+-                    tunnel.onStateChange(State.DOWN);
++                synchronized (owner) {
++                    final Tunnel tunnel = owner.currentTunnel;
++                    if (tunnel != null) {
++                        if (owner.currentTunnelHandle != -1)
++                            wgTurnOff(owner.currentTunnelHandle);
++                        owner.currentTunnel = null;
++                        owner.currentTunnelHandle = -1;
++                        owner.currentConfig = null;
++                        tunnel.onStateChange(State.DOWN);
++                    }
+                 }
+             }
+             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
 -- 
-2.54.0 (Apple Git-157)
+2.56.1
 
