@@ -2,48 +2,51 @@ Received: from lists.zx2c4.com (lists.zx2c4.com [165.227.139.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED0E606A332
-	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 12:45:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 412BF606A332
+	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 12:45:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=pm.mtasv.net header.i=@pm.mtasv.net header.a=rsa-sha256 header.s=pm20250806 header.b=hjOQ2HM6;
-	dkim=permerror header.d=zajc.tel header.i=marko@zajc.tel header.a=rsa-sha1 header.s=20261027161655pm header.b=ShQedP5M
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=pm.mtasv.net header.i=@pm.mtasv.net header.a=rsa-sha256 header.s=pm20250806 header.b=eyd6oiYM;
+	dkim=permerror header.d=zajc.tel header.i=marko@zajc.tel header.a=rsa-sha1 header.s=20261027161655pm header.b=ginKetTf
 Received: 
-	by lists.zx2c4.com (OpenSMTPD) with ESMTP id f502d96c;
-	Sat, 19 Dec 2026 09:11:05 +0000 (UTC)
-Received: from mta204-ab1.mtasv.net (mta204-ab1.mtasv.net [50.31.205.204])
- by lists.zx2c4.com (OpenSMTPD) with ESMTPS id a1dc774f
+	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 69ecad77;
+	Sat, 19 Dec 2026 09:11:07 +0000 (UTC)
+Received: from mta235b-ord.mtasv.net (mta235b-ord.mtasv.net [104.245.209.235])
+ by lists.zx2c4.com (OpenSMTPD) with ESMTPS id f1f82383
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
  for <wireguard@lists.zx2c4.com>;
- Mon, 14 Dec 2026 23:08:53 +0000 (UTC)
+ Mon, 14 Dec 2026 23:10:16 +0000 (UTC)
 X-KumoRef: eyJfQF8iOiJcXF8vIiwicmVjaXBpZW50Ijoid2lyZWd1YXJkQGxpc3RzLnp4MmM0LmNvbSJ9
 DKIM-Signature: v=1; a=rsa-sha256; d=pm.mtasv.net; s=pm20250806;
  c=relaxed/relaxed; 
- bh=2fHMcMI0Gns/OTjpAwIHc3mIZmrP48+002WOGjG95A8=;
+ bh=u3S5kKG6TmBZCK/IFQpk135VdM29M/i2ak3Z55G0f90=;
  h=from:to:subject:date:mime-version:content-type:sender:cc:date:message-id;
- t=1797289732; x=1797894532;
- b=hjOQ2HM6L8xC/Lr0TgZH7QXo40ugzIqyqCWfV/+N3IUMVN4VVPGdHWwwfb6lzevKzI+qLvKC7
- 6ZnaSul1bXmNIjMytsbvM7q6SQoESWbUUzZt9cfXeOqbEM/BS4fGTUSCfOr0EVsGcTTXP0AjPJW
- 74GNxZZY8a7QGCtcmjxj+ISfTxmpmKtKFQTEJ6QLeaZrRdlA5l7JQnXv73BS1OxDeEODazmaUJF
- Thb1i114RVRJB6MpX6x6ykWwohjtxcfP4RED57Yo4U/5VLJR+6TWoTIYDRcwSR8D50VssDbzLXt
- rO993OkM/htwGRMDJfFff2TlfDo1JbUaWbuo0lg1xeeQ==;
-Received: from ip-172-26-33-57.us-east-2.compute.internal (172.26.33.57)
- by production-pmta-useast2.internal.postmarkapp.com (KumoMTA 10.97.243.192) 
- with ESMTP id 53f6c96cf81311f1aaed02fff743b9cf for <wireguard@lists.zx2c4.com>;
- Mon, 14 Dec 2026 23:08:52 +0000
+ t=1797289815; x=1797894615;
+ b=eyd6oiYMFtNx71UXsLUi9qWByBBT84mPYCQd8z5IN2BsZKizRE63aC0arfYCXco9uuES5lyMX
+ X3FF4rvpRR1i9gZjuy9qG3uURFudV9z3gWwMyNSuTVbFSR89FQL+wRjsnB6tRcq2z6CUV2ooTgo
+ TxXa+8hFS4M3m9yI4v281yV5ef6RABprksN08tap+88qh8HuNqZEEzvL2msji3lJgRhSaWP0+UL
+ o5TaN/BJG8kQZ4ryX/LvElIXmwN9khqHd/v/y2g5exfGpbRqWxKimQUwzz5SBN9HgDvbPfhw8mT
+ oRyVfBFiJm7dKZBtDUQfDPm9DMSyC1FG5eigJONG0hKQ==;
+Received: from ip-172-26-23-82.us-east-2.compute.internal (172.26.23.82)
+ by production-pmta-useast2.internal.postmarkapp.com (KumoMTA 10.97.250.150) 
+ with ESMTP id 85567ac1f81311f1923e0affda5b5a63 for <wireguard@lists.zx2c4.com>;
+ Mon, 14 Dec 2026 23:10:15 +0000
 DKIM-Signature: v=1; a=rsa-sha256; d=zajc.tel; s=20261027161655pm;
- c=relaxed/relaxed; i=marko@zajc.tel; t=1797289732; x=1797462532;
+ c=relaxed/relaxed; i=marko@zajc.tel; t=1797289814; x=1797462614;
  h=date:date:from:from:message-id:reply-to:sender:subject:subject:to:to:cc:
- feedback-id:mime-version:content-type;
- bh=2fHMcMI0Gns/OTjpAwIHc3mIZmrP48+002WOGjG95A8=;
- b=ShQedP5MR8ibvcuu5mcndm5hU7eSxh5pXCHUE4Y1RmAiCnqpK6PlCcEOdUsQK51kotZy7ymX9Mg
- olurSzeQldzRfgD0qP1G4vg2Dvj4zM9NcXy0imo5/LUwKrBsoafEsjzQ5w/H1Ql+4BBTHcXF4xYIN
- aU+1nwD/BeTm0p7QASw=
+ references:in-reply-to:feedback-id:mime-version:content-type:
+ content-transfer-encoding;
+ bh=u3S5kKG6TmBZCK/IFQpk135VdM29M/i2ak3Z55G0f90=;
+ b=ginKetTfseHeMKjgMWqofpNp4gD7qMdSbJF16d47o+wOlkXR5xjfs7KdAMVH5PRQpvfuTtrcZSb
+ ZePO8E25B22spT7jBAs2H55cYF41yKqH0cUibM+Va9wWeptHw8WNAKFwsjbOjwC5uxjzjBL7pqbLL
+ 1P+7hAzWQBO79njnQ5E=
 From: Marko Zajc <marko@zajc.tel>
-Date: Mon, 14 Dec 2026 23:08:51 +0000
-Subject: Bug: WireGuard on Android does not work with multiple addresses
-Message-Id: <253d928b-d663-4ad3-a5bc-4f2e6d3e948c@mtasv.net>
+Date: Mon, 14 Dec 2026 23:10:14 +0000
+Subject: [PATCH] wg-quick: android: use 'ip addr add' instead of 'ndc
+ interface setcfg'
+Message-Id: <60cfd3a0-fdc7-400d-8abf-002766021394@mtasv.net>
 To: wireguard@lists.zx2c4.com
 Cc: Marko Zajc <marko@zajc.tel>
+References: <2fa4e28e-a5d9-4777-be11-16fac0f27373@zajc.tel>
 Autocrypt: addr=marko@zajc.tel; keydata=
  xsFNBF/j588BEADcNh/kd2JS/Aa0tiaHFkR6e0BnGFWFh2yi/RAF95nj9DoyfZi6mSDCSYIL
  7UwAa6lOXo79rXwbZNLTzvAGPDVSP7ycHvZoRcbzjbyDPKXZN/ZjLzmO1fRn/VHyHK7Kecr8
@@ -87,18 +90,20 @@ Autocrypt: addr=marko@zajc.tel; keydata=
  2Gx9MhSCY4RmH9kREvCpaZUzgHUo+zJ/sIxH0rdpszz3aYBsJedezAAYG/a6UdQHFtvS0xaM
  T8V2igNma54wxit9gRNNylO9u3ImNV/xwV1JTuyADmCXkObvoN7lFrvjwjCCg08cvje/bcM8
  qatpHPaMra70MqXPeQHqkF34t5QnmNfyJvMFSZ9HIq3Zakob
+In-Reply-To: <2fa4e28e-a5d9-4777-be11-16fac0f27373@zajc.tel>
 Feedback-ID: s21183599-_:s21183599:a579189:postmark
 X-Complaints-To: abuse@postmarkapp.com
 X-Job: 579189_21183599
-X-PM-Message-Id: 253d928b-d663-4ad3-a5bc-4f2e6d3e948c
+X-PM-Message-Id: 60cfd3a0-fdc7-400d-8abf-002766021394
 X-PM-RCPT: |bTB8NTc5MTg5fDIxMTgzNTk5fHdpcmVndWFyZEBsaXN0cy56eDJjNC5jb20=|
 X-PM-Message-Options: v1;
- 1._oQT5YPK1lG42ZF1BC_LXA.M9nJyVaKZvifaPyxy2LkM9ZbcI7Wq9BHg6YKWXJHtTzrvc155CO3l2r3EyYSjTMOSL2pKdzgIeBC9wjjrcA15bDz9AdnGtfj-90j-8JHMGpj0xI1dlWpR_ope2Tc3s6xpIsj54EnE-No3i_1U2-LgpbgYiWe10Y7boomgMVDSN0-9HpLJYGMN9v4fQl1f5ru
+ 1.gn-K28DZ1igZRW-gTiDZzg.Px9b5M2cb6bZ5gNhofSLlAhLa7Wizx3xYBwRLBfwylrlfKAif7m-JlHvpobX7lMRZR8FFiT2Hc6UGXdXQTldrmxUQjgjO4AdtpHQVIxG0mp53Ydtqkkl7EwCttb6Vzw9oPAHwhxL4nd_KvVO3PKDTUW55qUogDxsriBuyKVezMhTVFeFAbWFPQNui78wyrvX
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-virtual-MTA: mta204-ab1
+X-virtual-MTA: ord-104-245-209-235
 X-PM-MTA-Pool: transactional-3
-Content-Type: multipart/mixed; boundary=mk3-78ab75e471c34a889f54e63c1ca97de6
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Sat, 19 Dec 2026 09:11:02 +0000
 X-BeenThere: wireguard@lists.zx2c4.com
 X-Mailman-Version: 2.1.30rc1
@@ -110,54 +115,42 @@ List-Help: <mailto:wireguard-request@lists.zx2c4.com?subject=help>
 List-Subscribe: <https://lists.zx2c4.com/mailman/listinfo/wireguard>,
  <mailto:wireguard-request@lists.zx2c4.com?subject=subscribe>
 Sender: "WireGuard" <wireguard-bounces@lists.zx2c4.com>
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---mk3-78ab75e471c34a889f54e63c1ca97de6
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+The latter could only overwrite addresses, not add new ones, which meant
+that multi-address interfaces didn't work.
 
-WireGuard tunnels can be configured to use multiple addresses, for example:
+Signed-off-by: Marko Zajc <marko@zajc.tel>
+---
+ src/wg-quick/android.c | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
-	[Interface]
-	Address =3D 10.0.0.1/32, 10.0.1.1/32
-
-When a tunnel is configured this way on Android with the kernel module (wg-=
-quick) backend, only the last address is used; `wg-quick up` for the exampl=
-e above would produce an interface with only the 10.0.1.1/32 address.
-
-This happens because wg-quick adds addresses using `ndc interface setcfg`[0=
-]. I'm attaching a patch that changes it to an `ip addr add` call, which se=
-ems to work as expected.
-
-[0] ndc seems poorly documented, but NdcDispatcher::InterfaceCmd::runComman=
-d's case for setcfg calls mNetd->interfaceSetCfg, which calls InterfaceCont=
-roller::setCfg, which uses the SIOCSIFADDR ioctl with an ifreq with no ifr_=
-addr, which (according to the man 7 netdevice) removes the address. Conside=
-ring all names use 'set' instead of 'add', I assume that's by design.
-
---mk3-78ab75e471c34a889f54e63c1ca97de6
-Content-Type: application/pgp-signature; name=OpenPGP_signature.asc
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename=OpenPGP_signature.asc
-
-LS0tLS1CRUdJTiBQR1AgU0lHTkFUVVJFLS0tLS0KCndzRjVCQUFCQ0FBakZpRUU1eU8vRnZ2Y3BQ
-cjRyUDVBMTJQL2ErYnlwNm9GQW1zZ2R3RUZBd0FBQUFBQUNna1ExMlAvYStieXA2cmoKMHhBQXJE
-UEpST1dVVWp5WTduSlBoNkQ1YlNXcWdGcHdxejRGeVhCMzFwSVRKemxJUkxWNGxacDlnVkducTIx
-b2ZScHAydUdhbjVPcgpOdXBjOHpiREJmZkoybUpwTjRobmwwZ1ZkZS9sQzRJOVcyck42b2lGa0Rs
-V0l3Mjc4Zkg5TVVPd1FJQkZzc256dXBVdDlXT3I2LzI0Ck5xcmRNZVc4U3pBUjBiT0dwbU9RbTlL
-WDYweHZRYldqZU5RdFh3NEdFVG9nazNlQldWV3BTTktublpGU2NWZGZVb3BuZzJreC8rRHkKL1N6
-UUJBZVhyVlFZUDFUbkdmNHZ3RFZINlVuZHBVcEo4ellHekNqeG9yMmRsK3pydDBRSHZNc0lPVFMw
-Y2JaNXhWclRnWUR4UitVTQpJaTlmUlBtZUt3UStvSy9SQ2xEaGlWT1lIclMwYktqM0NQL3RicXNI
-aHJQK2lLKytrREpWclE0d0RoMytLcjB2ang4YkNERjd5MmJYCnl2VkZuQk0xM2lUdVhhTkxjcEdS
-Z0ZsWlB3T01HYjlpcnJka1R3SlNDc1RlY3lPY0lKOWRMTm50RXE1NXhMZVZINTdNQWJKMjFia2MK
-UUFCVDcwYmd0OWkzaWRQbGd4UUN6MnJ3dU11SUJGSEl3QjQ5WDJGUzhDMjRqUlFUaDE2VzdqWkVK
-bFJNMmwyTWN4Mlc4NXAybFZqVgo0bXJyZzlUQzVxQjhYN3NUc0hFdERUZW9QYW5kaU5oMzZqZy9q
-WlpoMEJ1Wk1xSjFLUmZkSUQ5VlpzTmk0S2JTVmY1ZHZmaytOQ2Z6CmI2bmVCdE9iWHQ0TVMwbFR0
-djBEWXJNRXAyaHNBa3l0ckl5Tkx1VGN4Yy81SVR6R1k2Ums3dFB0Q3hLTU91MEtRa05lNE9VK1A3
-eSsKZkpzPQo9SXQ5VgotLS0tLUVORCBQR1AgU0lHTkFUVVJFLS0tLS0K
-
---mk3-78ab75e471c34a889f54e63c1ca97de6--
+diff --git a/src/wg-quick/android.c b/src/wg-quick/android.c
+index 1263ee4..fcd33b3 100644
+--- a/src/wg-quick/android.c
++++ b/src/wg-quick/android.c
+@@ -930,15 +930,7 @@ static void add_addr(const char *iface, const char *ad=
+dr)
+ 		cndc("interface ipv6 %s enable", iface);
+ 		cmd("ip -6 addr add '%s' dev %s", addr, iface);
+ 	} else {
+-		_cleanup_free_ char *mut_addr =3D strdup(addr);
+-		char *slash =3D strchr(mut_addr, '/');
+-		unsigned char mask =3D 32;
+-
+-		if (slash) {
+-			*slash =3D '\0';
+-			mask =3D atoi(slash + 1);
+-		}
+-		cndc("interface setcfg %s '%s' %u", iface, mut_addr, mask);
++		cmd("ip addr add '%s' dev %s", addr, iface);
+ 	}
+ }
+=20
+--=20
+2.53.0
