@@ -2,83 +2,54 @@ Received: from lists.zx2c4.com (lists.zx2c4.com [165.227.139.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B63B5606A331
-	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 09:50:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 846EA606A332
+	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 09:50:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TSWIinfy
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=orpheum.tv header.i=@orpheum.tv header.a=rsa-sha256 header.s=zoho header.b=IFIR6RD4
 Received: 
-	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 3f7cbb0e;
-	Sat, 19 Dec 2026 08:59:49 +0000 (UTC)
-Received: from mail-pf1-x435.google.com (mail-pf1-x435.google.com
- [2607:f8b0:4864:20::435])
- by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 6a3a1430
+	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 7a44af4c;
+	Sat, 19 Dec 2026 08:59:50 +0000 (UTC)
+Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com
+ [165.173.180.15])
+ by lists.zx2c4.com (OpenSMTPD) with ESMTPS id f5adb71a
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
  for <wireguard@lists.zx2c4.com>;
- Tue, 15 Dec 2026 13:46:06 +0000 (UTC)
-Received: by mail-pf1-x435.google.com with SMTP id
- d2e1a72fcca58-8dc85e3adb1so374491b3a.0
- for <wireguard@lists.zx2c4.com>; Tue, 15 Dec 2026 05:46:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797342365; x=1797947165; darn=lists.zx2c4.com;
- h=content-transfer-encoding:content-type:in-reply-to:from:to
- :references:content-language:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=153+FgLl0FFUlKUAxkoJ8F4mmyp2siceGfAanHea0hg=;
- b=TSWIinfyRBft0zrRxOKpZT69Q3Sz/lX/s6GAqzBZsCWyetyCCHyldE7qQJWvi6Q0l0
- 7GiWPjTKZ13V6SO41Y/lmYeAljjuhE06vEw/H0cz3jVvlQpcTV1hTTNg9lTMrrWuNwaw
- LB+NHVy/CvjcNHkHMTeQbn1JbJg6SLVpBEoQ7nyPGK/cpCdSmPSS/K4ubx/iUgA7GUWn
- cMyfqPpJLZ4GoOz09TIXgZ4+i0aMVLJ4dcMz0CgzCeFK7W7uUj0+w/jDpYRkoXQfWRmN
- 4mqW09juyHA8A8nuTdYf8gXWWbjMCcKmnpyv5ZAoEkwdLoYcVqx2l614Wx+8r30H56Hi
- 4sqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797342365; x=1797947165;
- h=content-transfer-encoding:content-type:in-reply-to:from:to
- :references:content-language:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=153+FgLl0FFUlKUAxkoJ8F4mmyp2siceGfAanHea0hg=;
- b=ZX6VHCnECNTkXGBXTgqGDOi/W3fBMirvyaRxpX6prkMIVuY9ZQkFsfGmdF0vmtyvsZ
- QZwwe1l71pOFfyfkDWfI2fpCjQrDldmJ2aWucTWhhMCGXzgsiixVA2/iRZo7tr58Hapd
- vro/voFhJUsvPSDPI/ihZajKhxn790+xKbrcX01sFWDC8rHZe1kFUZ42xVzAvQf/Lo4l
- nWdtBgq3NroyNdaP7OihGgWQrQjnqnj6DyyEwoSPbO7fBAYM35eH1vsFVupDfgGXFIsy
- dDJJZ5hZ8cGaaXEnDsJhQ/3vNCIolYUY/a3LuxhWhswNUD0QwIOD2dIAqxV1blmjjQaS
- 2Zhw==
-X-Gm-Message-State: AB4q+uHdf71luV9dkMg43nStVGXGX/SWFCgU9js94rUVavCPuZBjn0vA
- jNlfHTRaEMFLG46shFoPW5Jn/6bxFfXEQqXQyKSl2H27w/BHfQugs+PorTphIA==
-X-Gm-Gg: AZFdTZc8Qj/XrGHdavkUqCOg0cgnUIIRrnqZFdQaeGM7aQg2oTRwPmiGwVnturaEus0
- 9EtIFR73mZaJBBu5NGyg4HTpJqSnvI7rm1k8YfiaL647yz3wEQYvd/aYMobR9+s35VbqB47q0Id
- 33EhMFoC1b+fu+R4wd6oKgRpxWTVZqpORpLslfn2m2xeB1iO3La+LBxwZcw+DCxjDRlfg9wvmrf
- xgsaxxXsnr/iTEvkBA9x57/bS4cZeKM7BwPKYyAqVoEl5u6SDz9UBItU9JswLphdDB1GP2bVeD4
- f9elE+ri1djEJ/UsepVYs5NRMkP4lcNelSHR0E4JR0IpQF0Ny3RFTVj+ziOpVYP8/UGXZ02wql2
- +aoWk6ZTajh7tyyX8PCsdDecR6pDZ99ASSE013i1zS1ciBouMC1UsFKV/3F4LQCod1ZBEhRjhRe
- 34QYRzQFUTQbNg5HNgN525nQNJGlaJhwsomCRhjJjp5BuWl6ykK3rMk+DcM7ArjG1iLK8WqZVvr
- 9NfGW93A2uEvjVSXaov2lZ79O8JWCPIXJjFZi1ltswKxQct+m9Gl1gViSg2TJGwR0BkZaSr6ZoF
- EeJiZ9HTs/wu+uUUyFcTHt8=
-X-Received: by 2002:a05:6a00:92a6:b0:8e2:3cd6:4243 with SMTP id
- d2e1a72fcca58-8e9ea9c6c82mr7873264b3a.22.1797342364203; 
- Tue, 15 Dec 2026 05:46:04 -0800 (PST)
-Received: from [192.168.254.161] ([200.61.41.6])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef7ab74110sm2118637b3a.57.2026.12.15.05.46.03
- for <wireguard@lists.zx2c4.com>
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 05:46:03 -0800 (PST)
-Message-ID: <315d3854-5b6d-43d2-a18c-8d0ecc6d92c8@gmail.com>
-Date: Tue, 15 Dec 2026 10:46:27 -0300
+ Wed, 16 Dec 2026 17:21:21 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; t=1797441678; cv=none; 
+ d=zohomail.com; s=zohoarc; 
+ b=iP05jSVqQO/sOqphi1TXOjOEht6+d+3PWHh6qIKCNvCNLR0ySHSIb5M/4BT2lxkDDaTZ1BkMcp3a9qQJmlgVYDmxmK7h+n8EaJTeCdLxaChZGqMemT8Pip9zMLIMpeAC9M6/lHgFVQ9M18AM+Up9FBl/dXLuqqn/TO6JvS7K61o=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
+ s=zohoarc; t=1797441678;
+ h=Content-Type:Content-Transfer-Encoding:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To:Cc;
+ bh=QbEe5b8/s1+kf+D5ww7MatNZ64YcQRf8m6zNlWZ0jIw=; 
+ b=gKGDI5WY0X+BZRp7uP/6PFCsgnJHBRxISHqlxipLaIz1d8Kr1KSA+TjWDSiJ1v5y79C+qHmusNl1L11eLsiTjPi0rpOouQxsrTxWSAlF9/U4RxSUNind84LFwOIg+A33t8CXfnqvUWj3lG80j6AcdcdNh/651nl1yD3wyflHn84=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+ dkim=pass  header.i=orpheum.tv;
+ spf=pass  smtp.mailfrom=developer@orpheum.tv;
+ dmarc=pass header.from=<developer@orpheum.tv>
+DKIM-Signature: a=rsa-sha256;
+ b=IFIR6RD4j3Wfo+oZ0TCUz28fjvKh8H1jGY8+W/ApOyzQpPrXfD67JrOKgtv3zRy7S2nTWZMY7diO3gQ8bE4FaLTlbcj5yqduNNZcFGL2kHwIKnNxslvDmNTra5iDqewrzjECH3ScX5fd1P4PVOGtafNH/psSXdfBpRu0Aom0BXCJWs5fCvloQaBnGdmkUVEe/zPofUMG6exNzzrJKiYe12z1jCslPF6hckAcm+VsU8KRr2EnPEpWQjopDC2dAqEI18Moz3+DbDU8dshNKs7+R2LV/cOZszR4sVPrJrnLqOAZo1e4dvJ8BXXm9qrtAPx1wREm0Z79udlWeVQE4Dh0FQ==;
+ c=relaxed/relaxed; s=zoho; d=orpheum.tv; v=1;
+ bh=QbEe5b8/s1+kf+D5ww7MatNZ64YcQRf8m6zNlWZ0jIw=;
+ h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: from mail.zoho.com by mx.zohomail.com
+ with SMTP id 1797441675112616.7505215422643;
+ Wed, 16 Dec 2026 09:21:15 -0800 (PST)
+Date: Wed, 16 Dec 2026 07:21:15 -1000
+From: Development Manager <developer@orpheum.tv>
+To: "wireguard" <wireguard@lists.zx2c4.com>
+Message-ID: <1a27fdf5f02.3a6b500a186682.3306617440384149648@orpheum.tv>
+In-Reply-To: <1a27fd93fe0.7cdbe0d2181662.6783977478855670302@orpheum.tv>
+References: <1a27fd93fe0.7cdbe0d2181662.6783977478855670302@orpheum.tv>
+Subject: Fwd: device: a rate-limited handshake retry is dropped without
+ re-arming the retransmit timer, so crossed initiations can stall a session
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Wireguard client Windows
-Content-Language: es-AR
-References: <debafe26-2bc8-4db3-803b-4fa3d0a98ef2@gmail.com>
-To: wireguard@lists.zx2c4.com
-From: "Fontana Daniel (DESARTEC S.R.L.)" <desartecsrl@gmail.com>
-In-Reply-To: <debafe26-2bc8-4db3-803b-4fa3d0a98ef2@gmail.com>
-X-Forwarded-Message-Id: <debafe26-2bc8-4db3-803b-4fa3d0a98ef2@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Antivirus: Avast (VPS 261215-2, 15/12/2026), Outbound message
-X-Antivirus-Status: Clean
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+Importance: Medium
+User-Agent: Zoho Mail
+X-Mailer: Zoho Mail
 X-Mailman-Approved-At: Sat, 19 Dec 2026 08:59:25 +0000
 X-BeenThere: wireguard@lists.zx2c4.com
 X-Mailman-Version: 2.1.30rc1
@@ -90,80 +61,46 @@ List-Help: <mailto:wireguard-request@lists.zx2c4.com?subject=help>
 List-Subscribe: <https://lists.zx2c4.com/mailman/listinfo/wireguard>,
  <mailto:wireguard-request@lists.zx2c4.com?subject=subscribe>
 Sender: "WireGuard" <wireguard-bounces@lists.zx2c4.com>
-X-Spam-Status: No, score=-4.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
-
-I have a question regarding the WireGuard client on Windows. We 
-frequently experience an issue where the VPN tunnel does not start 
-automatically after Windows boots. We found that the tunnel service 
-starts before |WireGuardManager|, causing the tunnel to fail and abort 
-startup. We resolved this initial issue by adding |WireGuardManager| as 
-a service dependency for the tunnel service.
-
-However, we are now encountering a second issue: the tunnel service 
-conflicts or shuts down when the link drops or for some unknown reason 
-(such as temporary DNS unavailability during boot).
-
-Here is an excerpt from the WireGuard log:
-
-Plaintext
-
-|12:15:02 [TUN] Starting at boot WireGuard/1.1.1 12:15:02 [TUN] SCM 
-locked for 2s by NT Service Control Manager, marking service as started 
-12:15:02 [TUN] Watching network interfaces 12:15:03 [TUN] Resolving DNS 
-names 12:15:08 [MGR] Failed to find matching adapter name 12:15:15 [TUN] 
-Host not found when resolving domain.subdomain.com at boot time |
-
-This is conclusive regarding that startup attempt: WireGuard could not 
-resolve |domain.subdomain.com| and ended up shutting down the service:
-
-Plaintext
-
-|12:17:43 [TUN] Unable to resolve one or more DNS hostname endpoints: 
-Unknown host. 12:17:43 [TUN] Shutting down |
-
-Windows Event Viewer also confirms the failure:
-
-Plaintext
-
-|13/12/2026 12:17:43 Event ID: 7023 The WireGuard Tunnel service 
-terminated with the following error: No such host is known. (Unknown host.)=
- |
-
-Additionally, we noticed in the WireGuard source code that when 
-|InstallTunnel()| is executed, it configures the service as follows:
-
-Go
-
-|config :=3D mgr.Config{ ServiceType: windows.SERVICE_WIN32_OWN_PROCESS, 
-StartType: mgr.StartAutomatic, ErrorControl: mgr.ErrorNormal, 
-Dependencies: []string{"Nsi", "TcpIp"}, } |
-
-Shouldn't |WireGuardManager| also be included in the service 
-dependencies by default, like this?
-
-Go
-
-|config :=3D mgr.Config{ ServiceType: windows.SERVICE_WIN32_OWN_PROCESS, 
-StartType: mgr.StartAutomatic, ErrorControl: mgr.ErrorNormal, 
-Dependencies: []string{"Nsi", "TcpIp", "WireGuardManager"}, } |
-
-Also, is there any recommended way to prevent the tunnel service from 
-terminating completely when DNS resolution temporarily fails at boot or 
-after a connection drop?
-
-Thank you.
+Hello, while developing something around wiregard-go I noticed a retry problem that causes sessions to drop from handshake interruptions, and one retry would fix it. 
+ 
+ > Affected version: current master, commit b3bc704ef0ee21a36298601a9e1e5ff90377ac52, tested on Windows only.
+ > 
+ > When two peers send handshake initiations to each other at about the same time, both handshakes fail. The 5-second retransmit that should recover is then often skipped by the rate limit in SendHandshakeInitiation, and the skipped call does not re-arm the timer. No further retry is scheduled. Recovery waits for the next outbound packet or persistent keepalive, which tend to fire in step on both sides and cross again.
+ > 
+ > 
+ > How it happens:
+ > 1)  Both peers call SendHandshakeInitiation at about the same time.
+ > Each sets lastSentHandshake = T(device/send.go:115) and arms retransmitHandshake for 5 s jitter (send.go:137, timersHandshakeInitiated, device/timers.go:170-174).
+ > 
+ > 2) At T+d (d = one-way delay) each receives the other's initiation. ConsumeMessageInitiation replaces the pending handshake state (device/noise-protocol.go:434), and SendHandshakeResponse sets lastSentHandshake = T+d (send.go:142-146).
+ > 
+ > 3) At T+2d each receives the other's response. ConsumeMessageResponse rejects it because the state is no longer handshakeInitiationCreated (noise-protocol.go:537); the log shows "Received invalid response message". Each side now holds only a responder keypair in next, with no current, so neither can send data.
+ > 
+ > 4) At T+5s+jitter, expiredRetransmitHandshake calls SendHandshakeInitiation(true) (timers.go:105). If jitter < d, then time.Since(lastSentHandshake) < RekeyTimeout and the function returns nil at send.go:104-107 (or 111-114), before timersHandshakeInitiated. The caller ignores the result. (*************HERE!**********) 
+ > 
+ > 5) retransmitHandshake.Mod is called only from timersHandshakeInitiated, so the timer stays unarmed. handshakeAttempts has been incremented, but no attempt was made.
+ > After that, a new initiation is sent only by SendStagedPackets (send.go:343-346) when a packet is queued, or by the persistent keepalive. Both are aligned on the two peers: the keepalive timer was last reset at T+d on each side, and the rate limit opens at T+d+5s on each side. So the next attempts also cross.
+ > 
+ > Conditions that reproduce this thing: 
+ > 
+ > -Both peers initiate within about one one-way delay of each other which can happen if they start on a timer for example 
+ > 
+ > -One-way delay larger than the retransmit jitter drawn. Above about 334 ms the retry is skipped every time.
+ > 
+ > 
+ > Possible fix: 
+ > 
+ > Either do not let the timestamp written by SendHandshakeResponse suppress a timer-driven retry
+ > OR re-arm retransmitHandshake for the remaining interval when a retry is rate-limited. 
+ > 
+ > Note that when the delay exceeds the jitter range, retries that do fire on both sides would cross again, so a tie-break between the two peers may also be needed.
+ > 
+ > 
 
 
-
--- 
-Este correo electr=C3=B3nico ha sido analizado en busca de virus por el sof=
-tware antivirus de Avast.
-www.avast.com
