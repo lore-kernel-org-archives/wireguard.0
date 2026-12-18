@@ -2,72 +2,72 @@ Received: from lists.zx2c4.com (lists.zx2c4.com [165.227.139.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8428606A332
-	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 12:45:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E802606A332
+	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 12:45:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DdyMnheA
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OIqN/SFC
 Received: 
-	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 67599960;
-	Sat, 19 Dec 2026 09:11:11 +0000 (UTC)
-Received: from mail-pj1-x1029.google.com (mail-pj1-x1029.google.com
- [2607:f8b0:4864:20::1029])
- by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 444259cd
+	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 5250793b;
+	Sat, 19 Dec 2026 09:11:13 +0000 (UTC)
+Received: from mail-pf1-x436.google.com (mail-pf1-x436.google.com
+ [2607:f8b0:4864:20::436])
+ by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 1a56f913
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
  for <wireguard@lists.zx2c4.com>;
  Fri, 18 Dec 2026 13:57:58 +0000 (UTC)
-Received: by mail-pj1-x1029.google.com with SMTP id
- 98e67ed59e1d1-3b564fe29cfso1077238a91.3
- for <wireguard@lists.zx2c4.com>; Fri, 18 Dec 2026 05:57:57 -0800 (PST)
+Received: by mail-pf1-x436.google.com with SMTP id
+ d2e1a72fcca58-8e23e2f6fb2so873005b3a.1
+ for <wireguard@lists.zx2c4.com>; Fri, 18 Dec 2026 05:57:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797602276; x=1798207076; darn=lists.zx2c4.com;
+ d=gmail.com; s=20260707; t=1797602277; x=1798207077; darn=lists.zx2c4.com;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=rGjIWy915STx4ydu5nQJhMI7j5ya3Wljdp9+rI8HE7c=;
- b=DdyMnheAFQFVFfddpZNjqeo+xUFGy/5XNUPnQP7nfINg3PCHk5El4l2OHbUeMWFTxQ
- 48P3cTctiKfZ3WLSNsRsSQcO+6byHS+P14fKdzZK3roHjfXHCSh6b1u3x0LFxVxbze4m
- 8L2dBymCOMY2Y4JYfgFd9mCIwF+xlEjIHnJJ8tWz7TRaMtC3dTF5P2+OsdM3xTCYXVMF
- 5IVv9AaaXA5W+toDww4vtURHFwBFkt8i3LP4CTlXrj/TNrUkmjwRiv/5wnJaVu/S7Nry
- j0dahp1UkNfVMx7GUsCx3ETFEUNz6jlyI99j4o08Ch1pI92EBXsPexC849hmBYdYunB0
- BOeA==
+ bh=+GJoIyvHOvFKsiZmYh+iNXP59unUPLluQvTwcrrnbks=;
+ b=OIqN/SFCN8qiIGn9zUAYJyYNkGbXDEKhfvBUXBfauYtFa3zeAoZlfVgMYonfSct0GK
+ pXj3otG20bbwPc33pDYNjRw2nD439GskuHkO3STq3sBrMPHsNBKFKptakFPbTk6rvOrC
+ zTp/PMeb1LODXxyQ5bFUCY/bxLfl2Cf4ZlafcwleEphUH8oy3u44SJvD8j1pFQaKGd4E
+ 4N2hz6P1NnC31APk0UTR7gsfh7luxpse9hxwIOUcVVXxkR3lz/6567yR3u4rDbkW/Kvw
+ 4EEmIgN4SaSTPAxZ67ATAzoKKDqi/b4IrxDYC36O1jg6FHEWSjhBgGGBJHKcdyir8jOy
+ 0DNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797602276; x=1798207076;
+ d=1e100.net; s=20260707; t=1797602277; x=1798207077;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=rGjIWy915STx4ydu5nQJhMI7j5ya3Wljdp9+rI8HE7c=;
- b=WA6tMnVd+KYNX9XXBx/NYAvMKE6m6PudgxDDEvJe55fxQ4sBDwSvZS5k3kBwGrJKky
- WpfommeUYQBK9ZJ9ZirtIzJhxI/sX9wKWyf5fQrxwE68Euksh4YHf71Sdz1XqkX1Bw14
- lzbLNwVHaHGj47TumYI7kCieRpHZ5AWEID/gm4Jzf0yzjgMUCQporURtojnpjTYA303V
- yH2ZLPBNpM78Y5Qld0+Xn5rOwCoYwLPzXSRNyHADXeYRmnDSv7m50Tu1zGP6bZdQCYY7
- 0HtYl2DyzppMrd1Ky/8syI0cGK5xesKlqHVU/n2k6I1XqZ8SD9W32DAgAzGmHo2n64q+
- 8KvQ==
-X-Gm-Message-State: AB4q+uHM+NUK0mKD+7bGUqd5p12uUxP3Ezmw76ZQI5lbzvgl54cMPqKe
- 1/ThrZHD2d18eDDOXMKkb9lURkloyb/ArkdFn/kWEA/9s9LkFK+nXPp05G39HiY/
-X-Gm-Gg: AZFdTZcQTfQcuHLl3OagFbPOPRb+qUFQm0OkW5/kNe8Six43rJZbrRm6tp9OgrTjAF6
- L91OkbURB2ftOeA5hft3P0LXNMWyFB6fyn1neYQ5noIRifW8mHSGI6thJPGU/3fHf65WQm3eoHF
- tAfuNSUr61FyYmpC65idok1E7gwuRdVn3KFMDT0MwinS/+gmvxH9RBC9m6nB1eRfiqOVVXZb3tp
- ayiRYhi3GR8RfnTN+aVB85BJ1i6wOsSqLQmJ1QKJqI6tto+Uc7CSur2ETUB1aiInqh1C4sraPXd
- fQV2DSTii5JBAzQAiOCnlPH9ZmkhC3KZl1udan1cMByaYBhpcy1zDv6FszfTjmA2PTu/5lBY3i6
- +g9CgvmgvpQ00I44s9iTc7n0LoVd1TMrxISSWCxeADHT4J4AXjJHujIMPlnwbeXadzi2Q9/XRDn
- hUOZZ83hdPOy0WkATZqEcGg62b7mKBGKvAsOSlBGGTwB9zybfCmTeDDBwTrEgiJVKA7R71nLUyO
- jTtwq5RGy02tz0DUnBrIfQTpwpOG+Y70sarsBPL80ZmAVBhat0rkfhDR36w8bVHd0O1oaMuxDbe
- IH9I0jhmx3bQWdcmKR8WTXLd4Dy94Nmvd1HF/KlUpCKTXB0IoAz1j3AnVeBv1bLJRKbXjmAel93
- KltVL7rXnBP8GFmk=
-X-Received: by 2002:a17:90b:4b04:b0:3b3:c998:6d6d with SMTP id
- 98e67ed59e1d1-3b97029eb10mr4373064a91.47.1797602275810; 
- Fri, 18 Dec 2026 05:57:55 -0800 (PST)
+ bh=+GJoIyvHOvFKsiZmYh+iNXP59unUPLluQvTwcrrnbks=;
+ b=NDgvsblhw+h7UoIep8eFhug6gIO+an3eytqdsQ9F5K5aOG/ndUFoyFDpG7lT4GcLGs
+ +SMG5v/qd1eta3eFJaRvUyXQMbk6WVwm5kxBWEoKropNhRcT6+H75iN+7RPbYuk11aRB
+ P0TdW8jh2FoFJXeQYMv0GjsdpO9EUdkNRRPLyBPiydqFXWki+K1YVNbLPtyOQl5qCJzl
+ CxiIOS//qpY/bjHbmWzhQdp4V2Vr99FJAsy68g+lQF7hEvhBZQ79ffv2Yl8KfVgGfpLQ
+ ZAky/Qwn6Paie9tdhOCTmSLa1PlQY6SDx1Hjp64Tm/X01G/3/UInTcTPFroOwbEFLJmo
+ kUSg==
+X-Gm-Message-State: AB4q+uFcS/ERusj7SwH+F2PeWu95OMgRURhef3wBFcbObDpHjW6ucjEP
+ 6fqhgOBgFN8JTEuZYrexrG+FhVKcacjbIiN9tFYxNbz6t+4adN6V1Jv8pThobymb
+X-Gm-Gg: AZFdTZdAwIt2/qdfXyM+S30s/9uvyD/UBM1GYuYoNZsZxAD7nI6SG2/fQAPNoWdSE6N
+ kmWmYlh6EXcZ00TPyh3BBoeS4P30ZTfxt/sjfvAcQpGtXvPs0f9wn5LPEQxVToEIa1mROzrivC8
+ hkk7bVhLbD2XYeJ/ya25qygs0t5LY6U0wKXQfjK33tTADXSrUB35yzf7NH0GZcMJnLkfSg+WQg6
+ BmmG2pSIEf/ZwGpXwtzmR7GOT0orOYul0hr1/HDOXW83Zm4GEHQgkeMG2lHdNvuySIrXLdqWSxd
+ oLkSOMMlFXhSnkWVUa099/TkpauW3eWq/t008GvHNiBLHB9NBtqj/a81RoHyJDHeQKhnjyc75h5
+ 433I2UP0o5mdDQn0gy+HeIVvciMPvz+ZxJ5abTqKxQ5gyht5Ml+9sru99tt70neezqLziqVVuLf
+ 8qZ6cE3BNGkuR+S1C5KrkLEocD4Y6uzqp0v7hlaH8mVULfYxBQFhJY3Xqp20a2kPeymX3n/RQ5b
+ ioujYwaNgoP/PB7MN+cmkNsBbbmyjPNTJ8nv8jcHMoPTfMUvXZODwUU/pE0JYuAfwELdU2yK/3t
+ Rt3ZUZRiEkrbTBx7GOwqFrqzrbUS9k4wlBEG5t6xGAmW1RO8oPRFSaxn03JID9uVC62TdKj+4HF
+ NFjiCbdAT+b0g3Qw=
+X-Received: by 2002:a05:6a00:b8f:b0:8e0:3ea0:803b with SMTP id
+ d2e1a72fcca58-8f22bd2e4femr1767104b3a.0.1797602276542; 
+ Fri, 18 Dec 2026 05:57:56 -0800 (PST)
 Received: from ROG-FlowX13 ([76.28.208.182]) by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef79703f22sm10985137b3a.18.2026.12.18.05.57.55
+ d2e1a72fcca58-8ef79703f22sm10985137b3a.18.2026.12.18.05.57.56
  for <wireguard@lists.zx2c4.com>
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 05:57:55 -0800 (PST)
+ Fri, 18 Dec 2026 05:57:56 -0800 (PST)
 From: Sandeep Kaza <kvsc999@gmail.com>
 To: wireguard@lists.zx2c4.com
-Subject: [PATCH wireguard-windows 1/2] winipcfg: use %v instead of %w in test
- error messages
-Date: Fri, 18 Dec 2026 07:57:50 -0600
-Message-ID: <20261218135751.2615-2-kvsc999@gmail.com>
+Subject: [PATCH wireguard-windows 2/2] winipcfg: run address,
+ route and DNS tests for IPv6 too
+Date: Fri, 18 Dec 2026 07:57:51 -0600
+Message-ID: <20261218135751.2615-3-kvsc999@gmail.com>
 X-Mailer: git-send-email 2.56.1.windows.2
 In-Reply-To: <20261218135751.2615-1-kvsc999@gmail.com>
 References: <20261218135751.2615-1-kvsc999@gmail.com>
@@ -93,456 +93,376 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-testing.T.Errorf does not wrap errors, so go vet rejects %w there.
-Because go test runs vet first, the package's tests did not build.
+TestAddDeleteIPAddress, TestAddDeleteRoute, TestFlushDNS and TestSetDNS
+only exercised IPv4. Run each as a subtest per address family, and
+resolve the TODO asking for IPv6 tests.
+
+The IPv6 route uses a ULA next hop rather than a link-local one,
+because link-local next hops come back with a zone and would not
+compare equal. When an interface has no IPv6 DNS servers, Windows lists
+fec0:0:0:ffff::1-3, so the IPv6 flush check ignores those.
+
+Also document that the test adapter needs an IPv4 and an IPv6 address:
+without one, Windows sends no change notifications for that family and
+the notification checks fail, upstream IPv4 tests included.
 
 Signed-off-by: Sandeep Kaza <kvsc999@gmail.com>
 ---
- tunnel/winipcfg/winipcfg_test.go | 102 +++++++++++++++----------------
- 1 file changed, 51 insertions(+), 51 deletions(-)
+ tunnel/winipcfg/winipcfg_test.go | 157 ++++++++++++++++++++++---------
+ 1 file changed, 113 insertions(+), 44 deletions(-)
 
 diff --git a/tunnel/winipcfg/winipcfg_test.go b/tunnel/winipcfg/winipcfg_test.go
-index abef7a2..0ba79ea 100644
+index 0ba79ea..d37a324 100644
 --- a/tunnel/winipcfg/winipcfg_test.go
 +++ b/tunnel/winipcfg/winipcfg_test.go
-@@ -84,7 +84,7 @@ func getTestIPInterface(family AddressFamily) (*MibIPInterfaceRow, error) {
- func TestAdaptersAddresses(t *testing.T) {
- 	ifcs, err := GetAdaptersAddresses(windows.AF_UNSPEC, GAAFlagIncludeAll)
- 	if err != nil {
--		t.Errorf("GetAdaptersAddresses() returned error: %w", err)
-+		t.Errorf("GetAdaptersAddresses() returned error: %v", err)
- 	} else if ifcs == nil {
- 		t.Errorf("GetAdaptersAddresses() returned nil.")
- 	} else if len(ifcs) == 0 {
-@@ -108,7 +108,7 @@ func TestAdaptersAddresses(t *testing.T) {
- 	for _, i := range ifcs {
- 		ifc, err := i.LUID.Interface()
- 		if err != nil {
--			t.Errorf("LUID.Interface() returned an error: %w", err)
-+			t.Errorf("LUID.Interface() returned an error: %v", err)
- 			continue
- 		} else if ifc == nil {
- 			t.Errorf("LUID.Interface() returned nil.")
-@@ -119,7 +119,7 @@ func TestAdaptersAddresses(t *testing.T) {
- 	for _, i := range ifcs {
- 		guid, err := i.LUID.GUID()
- 		if err != nil {
--			t.Errorf("LUID.GUID() returned an error: %w", err)
-+			t.Errorf("LUID.GUID() returned an error: %v", err)
- 			continue
- 		}
- 		if guid == nil {
-@@ -129,7 +129,7 @@ func TestAdaptersAddresses(t *testing.T) {
+@@ -13,6 +13,10 @@ Some tests in this file require:
+ 	Tests will add, remove, flush DNS servers, change adapter IP address, manipulate
+ 	routes etc.
+ 	The adapter will not be returned to previous state, so use an expendable one.
++	The adapter needs both an IPv4 and an IPv6 address, preferably in
++	172.16.1.0/24 and fd00:ac10:1::/64 so the test routes' next hops are
++	on-link: Windows sends no change notifications for a family that has no
++	address, and the notification checks would then fail.
  
- 		luid, err := LUIDFromGUID(guid)
- 		if err != nil {
--			t.Errorf("LUIDFromGUID() returned an error: %w", err)
-+			t.Errorf("LUIDFromGUID() returned an error: %v", err)
- 			continue
- 		}
- 		if luid != i.LUID {
-@@ -142,7 +142,7 @@ func TestAdaptersAddresses(t *testing.T) {
- func TestIPInterface(t *testing.T) {
- 	ifcs, err := GetAdaptersAddresses(windows.AF_UNSPEC, GAAFlagDefault)
- 	if err != nil {
--		t.Errorf("GetAdaptersAddresses() returned error: %w", err)
-+		t.Errorf("GetAdaptersAddresses() returned error: %v", err)
- 	}
+ - Elevation
+ 	Run go test as Administrator
+@@ -24,7 +28,6 @@ package winipcfg
+ import (
+ 	"net/netip"
+ 	"strings"
+-	"syscall"
+ 	"testing"
+ 	"time"
  
- 	for _, i := range ifcs {
-@@ -152,12 +152,12 @@ func TestIPInterface(t *testing.T) {
- 			continue
- 		}
- 		if err != nil {
--			t.Errorf("LUID.IPInterface(%s) returned an error: %w", i.FriendlyName(), err)
-+			t.Errorf("LUID.IPInterface(%s) returned an error: %v", i.FriendlyName(), err)
- 		}
+@@ -35,17 +38,56 @@ const (
+ 	testInterfaceMarker = "winipcfg_test" // The interface we will use for testing must contain this string in its name
+ )
  
- 		_, err = i.LUID.IPInterface(windows.AF_INET6)
- 		if err != nil {
--			t.Errorf("LUID.IPInterface(%s) returned an error: %w", i.FriendlyName(), err)
-+			t.Errorf("LUID.IPInterface(%s) returned an error: %v", i.FriendlyName(), err)
- 		}
- 	}
+-// TODO: Add IPv6 tests.
+ var (
+-	nonexistantIPv4ToAdd      = netip.MustParsePrefix("172.16.1.114/24")
+-	nonexistentRouteIPv4ToAdd = RouteData{
+-		Destination: netip.MustParsePrefix("172.16.200.0/24"),
+-		NextHop:     netip.MustParseAddr("172.16.1.2"),
+-		Metric:      0,
+-	}
+-	dnsesToSet = []netip.Addr{netip.MustParseAddr("8.8.8.8"), netip.MustParseAddr("8.8.4.4")}
++	nonexistentIPsToAdd = []netip.Prefix{
++		netip.MustParsePrefix("172.16.1.114/24"),
++		netip.MustParsePrefix("fd00:ac10:1::114/64"),
++	}
++	nonexistentRoutesToAdd = []RouteData{
++		{
++			Destination: netip.MustParsePrefix("172.16.200.0/24"),
++			NextHop:     netip.MustParseAddr("172.16.1.2"),
++			Metric:      0,
++		},
++		{
++			// Not link-local: those come back from Windows with a zone, which would not compare equal.
++			Destination: netip.MustParsePrefix("fd00:ac10:c8::/64"),
++			NextHop:     netip.MustParseAddr("fd00:ac10:1::2"),
++			Metric:      0,
++		},
++	}
++	dnsesToSet = []netip.Addr{
++		netip.MustParseAddr("8.8.8.8"),
++		netip.MustParseAddr("8.8.4.4"),
++		netip.MustParseAddr("2001:4860:4860::8888"),
++		netip.MustParseAddr("2001:4860:4860::8844"),
++	}
++	families = []AddressFamily{windows.AF_INET, windows.AF_INET6}
++	// fec0:0:0:ffff::1, ::2 and ::3, which Windows lists when an interface has no IPv6 DNS servers.
++	windowsDefaultIPv6DNS = netip.MustParsePrefix("fec0:0:0:ffff::/126")
+ )
+ 
++func familyName(family AddressFamily) string {
++	if family == windows.AF_INET6 {
++		return "IPv6"
++	}
++	return "IPv4"
++}
++
++func isFamily(a netip.Addr, family AddressFamily) bool {
++	return (family == windows.AF_INET && a.Is4()) || (family == windows.AF_INET6 && a.Is6())
++}
++
++func filterFamily(addrs []netip.Addr, family AddressFamily) []netip.Addr {
++	var r []netip.Addr
++	for _, a := range addrs {
++		if isFamily(a, family) {
++			r = append(r, a)
++		}
++	}
++	return r
++}
++
+ func runningElevated() bool {
+ 	var process windows.Token
+ 	err := windows.OpenProcessToken(windows.CurrentProcess(), windows.TOKEN_QUERY, &process)
+@@ -360,6 +402,12 @@ func TestUnicastIPAddress(t *testing.T) {
  }
-@@ -165,7 +165,7 @@ func TestIPInterface(t *testing.T) {
- func TestIPInterfaces(t *testing.T) {
- 	tab, err := GetIPInterfaceTable(windows.AF_UNSPEC)
- 	if err != nil {
--		t.Errorf("GetIPInterfaceTable() returned an error: %w", err)
-+		t.Errorf("GetIPInterfaceTable() returned an error: %v", err)
- 		return
- 	} else if tab == nil {
- 		t.Error("GetIPInterfaceTable() returned nil.")
-@@ -180,7 +180,7 @@ func TestIPInterfaces(t *testing.T) {
- func TestIPChangeMetric(t *testing.T) {
- 	ipifc, err := getTestIPInterface(windows.AF_INET)
- 	if err != nil {
--		t.Errorf("getTestIPInterface() returned an error: %w", err)
-+		t.Errorf("getTestIPInterface() returned an error: %v", err)
- 		return
- 	}
- 	if !runningElevated() {
-@@ -199,13 +199,13 @@ func TestIPChangeMetric(t *testing.T) {
- 		}
- 	})
- 	if err != nil {
--		t.Errorf("RegisterInterfaceChangeCallback() returned error: %w", err)
-+		t.Errorf("RegisterInterfaceChangeCallback() returned error: %v", err)
- 		return
- 	}
- 	defer func() {
- 		err = cb.Unregister()
- 		if err != nil {
--			t.Errorf("UnregisterInterfaceChangeCallback() returned error: %w", err)
-+			t.Errorf("UnregisterInterfaceChangeCallback() returned error: %v", err)
- 		}
- 	}()
  
-@@ -221,14 +221,14 @@ func TestIPChangeMetric(t *testing.T) {
- 	ipifc.Metric = newMetric
- 	err = ipifc.Set()
- 	if err != nil {
--		t.Errorf("MibIPInterfaceRow.Set() returned an error: %w", err)
-+		t.Errorf("MibIPInterfaceRow.Set() returned an error: %v", err)
- 	}
- 
- 	time.Sleep(500 * time.Millisecond)
- 
- 	ipifc, err = getTestIPInterface(windows.AF_INET)
- 	if err != nil {
--		t.Errorf("getTestIPInterface() returned an error: %w", err)
-+		t.Errorf("getTestIPInterface() returned an error: %v", err)
- 		return
- 	}
- 	if ipifc.Metric != newMetric {
-@@ -246,14 +246,14 @@ func TestIPChangeMetric(t *testing.T) {
- 	ipifc.Metric = metric
- 	err = ipifc.Set()
- 	if err != nil {
--		t.Errorf("MibIPInterfaceRow.Set() returned an error: %w", err)
-+		t.Errorf("MibIPInterfaceRow.Set() returned an error: %v", err)
- 	}
- 
- 	time.Sleep(500 * time.Millisecond)
- 
- 	ipifc, err = getTestIPInterface(windows.AF_INET)
- 	if err != nil {
--		t.Errorf("getTestIPInterface() returned an error: %w", err)
-+		t.Errorf("getTestIPInterface() returned an error: %v", err)
- 		return
- 	}
- 	if ipifc.Metric != metric {
-@@ -270,7 +270,7 @@ func TestIPChangeMetric(t *testing.T) {
- func TestIPChangeMTU(t *testing.T) {
- 	ipifc, err := getTestIPInterface(windows.AF_INET)
- 	if err != nil {
--		t.Errorf("getTestIPInterface() returned an error: %w", err)
-+		t.Errorf("getTestIPInterface() returned an error: %v", err)
- 		return
- 	}
- 	if !runningElevated() {
-@@ -283,14 +283,14 @@ func TestIPChangeMTU(t *testing.T) {
- 	ipifc.NLMTU = mtuToSet
- 	err = ipifc.Set()
- 	if err != nil {
--		t.Errorf("Interface.Set() returned error: %w", err)
-+		t.Errorf("Interface.Set() returned error: %v", err)
- 	}
- 
- 	time.Sleep(500 * time.Millisecond)
- 
- 	ipifc, err = getTestIPInterface(windows.AF_INET)
- 	if err != nil {
--		t.Errorf("getTestIPInterface() returned an error: %w", err)
-+		t.Errorf("getTestIPInterface() returned an error: %v", err)
- 		return
- 	}
- 	if ipifc.NLMTU != mtuToSet {
-@@ -300,14 +300,14 @@ func TestIPChangeMTU(t *testing.T) {
- 	ipifc.NLMTU = prevMTU
- 	err = ipifc.Set()
- 	if err != nil {
--		t.Errorf("Interface.Set() returned error: %w", err)
-+		t.Errorf("Interface.Set() returned error: %v", err)
- 	}
- 
- 	time.Sleep(500 * time.Millisecond)
- 
- 	ipifc, err = getTestIPInterface(windows.AF_INET)
- 	if err != nil {
--		t.Errorf("getTestIPInterface() returned an error: %w", err)
-+		t.Errorf("getTestIPInterface() returned an error: %v", err)
- 	}
- 	if ipifc.NLMTU != prevMTU {
- 		t.Errorf("Interface.NLMTU is %d although %d is expected.", ipifc.NLMTU, prevMTU)
-@@ -317,13 +317,13 @@ func TestIPChangeMTU(t *testing.T) {
- func TestGetIfRow(t *testing.T) {
- 	ifc, err := getTestInterface()
- 	if err != nil {
--		t.Errorf("getTestInterface() returned an error: %w", err)
-+		t.Errorf("getTestInterface() returned an error: %v", err)
- 		return
- 	}
- 
- 	row, err := ifc.LUID.Interface()
- 	if err != nil {
--		t.Errorf("LUID.Interface() returned an error: %w", err)
-+		t.Errorf("LUID.Interface() returned an error: %v", err)
- 		return
- 	}
- 
-@@ -336,7 +336,7 @@ func TestGetIfRow(t *testing.T) {
- func TestGetIfRows(t *testing.T) {
- 	tab, err := GetIfTable2Ex(MibIfEntryNormal)
- 	if err != nil {
--		t.Errorf("GetIfTable2Ex() returned an error: %w", err)
-+		t.Errorf("GetIfTable2Ex() returned an error: %v", err)
- 		return
- 	} else if tab == nil {
- 		t.Errorf("GetIfTable2Ex() returned nil")
-@@ -354,7 +354,7 @@ func TestGetIfRows(t *testing.T) {
- func TestUnicastIPAddress(t *testing.T) {
- 	_, err := GetUnicastIPAddressTable(windows.AF_UNSPEC)
- 	if err != nil {
--		t.Errorf("GetUnicastAddresses() returned an error: %w", err)
-+		t.Errorf("GetUnicastAddresses() returned an error: %v", err)
- 		return
- 	}
- }
-@@ -362,7 +362,7 @@ func TestUnicastIPAddress(t *testing.T) {
  func TestAddDeleteIPAddress(t *testing.T) {
++	for _, ipToAdd := range nonexistentIPsToAdd {
++		t.Run(ipToAdd.String(), func(t *testing.T) { testAddDeleteIPAddress(t, ipToAdd) })
++	}
++}
++
++func testAddDeleteIPAddress(t *testing.T, ipToAdd netip.Prefix) {
  	ifc, err := getTestInterface()
  	if err != nil {
--		t.Errorf("getTestInterface() returned an error: %w", err)
-+		t.Errorf("getTestInterface() returned an error: %v", err)
- 		return
- 	}
- 	if !runningElevated() {
-@@ -375,7 +375,7 @@ func TestAddDeleteIPAddress(t *testing.T) {
- 		t.Errorf("Unicast address %s already exists. Please set nonexistantIPv4ToAdd appropriately.", nonexistantIPv4ToAdd.Addr().String())
- 		return
- 	} else if err != windows.ERROR_NOT_FOUND {
--		t.Errorf("LUID.IPAddress() returned an error: %w", err)
-+		t.Errorf("LUID.IPAddress() returned an error: %v", err)
+ 		t.Errorf("getTestInterface() returned an error: %v", err)
+@@ -370,9 +418,9 @@ func TestAddDeleteIPAddress(t *testing.T) {
  		return
  	}
  
-@@ -392,7 +392,7 @@ func TestAddDeleteIPAddress(t *testing.T) {
- 		}
- 	})
- 	if err != nil {
--		t.Errorf("RegisterUnicastAddressChangeCallback() returned an error: %w", err)
-+		t.Errorf("RegisterUnicastAddressChangeCallback() returned an error: %v", err)
- 	} else {
- 		defer cb.Unregister()
- 	}
-@@ -402,7 +402,7 @@ func TestAddDeleteIPAddress(t *testing.T) {
- 	}
- 	err = ifc.LUID.AddIPAddresses([]netip.Prefix{nonexistantIPv4ToAdd})
- 	if err != nil {
--		t.Errorf("LUID.AddIPAddresses() returned an error: %w", err)
-+		t.Errorf("LUID.AddIPAddresses() returned an error: %v", err)
- 	}
- 
- 	time.Sleep(500 * time.Millisecond)
-@@ -416,7 +416,7 @@ func TestAddDeleteIPAddress(t *testing.T) {
- 	}
- 	addr, err = ifc.LUID.IPAddress(nonexistantIPv4ToAdd.Addr())
- 	if err != nil {
--		t.Errorf("LUID.IPAddress() returned an error: %w", err)
-+		t.Errorf("LUID.IPAddress() returned an error: %v", err)
- 	} else if addr == nil {
- 		t.Errorf("Unicast address %s still doesn't exist, although it's added successfully.", nonexistantIPv4ToAdd.Addr().String())
- 	}
-@@ -426,7 +426,7 @@ func TestAddDeleteIPAddress(t *testing.T) {
- 
- 	err = ifc.LUID.DeleteIPAddress(nonexistantIPv4ToAdd)
- 	if err != nil {
--		t.Errorf("LUID.DeleteIPAddress() returned an error: %w", err)
-+		t.Errorf("LUID.DeleteIPAddress() returned an error: %v", err)
- 	}
- 
- 	time.Sleep(500 * time.Millisecond)
-@@ -435,7 +435,7 @@ func TestAddDeleteIPAddress(t *testing.T) {
+-	addr, err := ifc.LUID.IPAddress(nonexistantIPv4ToAdd.Addr())
++	addr, err := ifc.LUID.IPAddress(ipToAdd.Addr())
  	if err == nil {
- 		t.Errorf("Unicast address %s still exists, although it's deleted successfully.", nonexistantIPv4ToAdd.Addr().String())
+-		t.Errorf("Unicast address %s already exists. Please set nonexistantIPv4ToAdd appropriately.", nonexistantIPv4ToAdd.Addr().String())
++		t.Errorf("Unicast address %s already exists. Please set nonexistentIPsToAdd appropriately.", ipToAdd.Addr().String())
+ 		return
  	} else if err != windows.ERROR_NOT_FOUND {
--		t.Errorf("LUID.IPAddress() returned an error: %w", err)
-+		t.Errorf("LUID.IPAddress() returned an error: %v", err)
+ 		t.Errorf("LUID.IPAddress() returned an error: %v", err)
+@@ -400,7 +448,7 @@ func TestAddDeleteIPAddress(t *testing.T) {
+ 	for addr := ifc.FirstUnicastAddress; addr != nil; addr = addr.Next {
+ 		count--
  	}
- 	if !deleted {
- 		t.Errorf("Notification handler has not been called on delete.")
-@@ -445,7 +445,7 @@ func TestAddDeleteIPAddress(t *testing.T) {
- func TestGetRoutes(t *testing.T) {
- 	_, err := GetIPForwardTable2(windows.AF_UNSPEC)
+-	err = ifc.LUID.AddIPAddresses([]netip.Prefix{nonexistantIPv4ToAdd})
++	err = ifc.LUID.AddIPAddresses([]netip.Prefix{ipToAdd})
  	if err != nil {
--		t.Errorf("GetIPForwardTable2() returned error: %w", err)
-+		t.Errorf("GetIPForwardTable2() returned error: %v", err)
+ 		t.Errorf("LUID.AddIPAddresses() returned an error: %v", err)
  	}
+@@ -414,26 +462,26 @@ func TestAddDeleteIPAddress(t *testing.T) {
+ 	if count != 1 {
+ 		t.Errorf("After adding there are %d new interface(s).", count)
+ 	}
+-	addr, err = ifc.LUID.IPAddress(nonexistantIPv4ToAdd.Addr())
++	addr, err = ifc.LUID.IPAddress(ipToAdd.Addr())
+ 	if err != nil {
+ 		t.Errorf("LUID.IPAddress() returned an error: %v", err)
+ 	} else if addr == nil {
+-		t.Errorf("Unicast address %s still doesn't exist, although it's added successfully.", nonexistantIPv4ToAdd.Addr().String())
++		t.Errorf("Unicast address %s still doesn't exist, although it's added successfully.", ipToAdd.Addr().String())
+ 	}
+ 	if !created {
+ 		t.Errorf("Notification handler has not been called on add.")
+ 	}
+ 
+-	err = ifc.LUID.DeleteIPAddress(nonexistantIPv4ToAdd)
++	err = ifc.LUID.DeleteIPAddress(ipToAdd)
+ 	if err != nil {
+ 		t.Errorf("LUID.DeleteIPAddress() returned an error: %v", err)
+ 	}
+ 
+ 	time.Sleep(500 * time.Millisecond)
+ 
+-	addr, err = ifc.LUID.IPAddress(nonexistantIPv4ToAdd.Addr())
++	addr, err = ifc.LUID.IPAddress(ipToAdd.Addr())
+ 	if err == nil {
+-		t.Errorf("Unicast address %s still exists, although it's deleted successfully.", nonexistantIPv4ToAdd.Addr().String())
++		t.Errorf("Unicast address %s still exists, although it's deleted successfully.", ipToAdd.Addr().String())
+ 	} else if err != windows.ERROR_NOT_FOUND {
+ 		t.Errorf("LUID.IPAddress() returned an error: %v", err)
+ 	}
+@@ -450,6 +498,12 @@ func TestGetRoutes(t *testing.T) {
  }
  
-@@ -474,7 +474,7 @@ func TestAddDeleteRoute(t *testing.T) {
- 
- 	ifc, err := getTestInterface()
- 	if err != nil {
--		t.Errorf("getTestInterface() returned an error: %w", err)
-+		t.Errorf("getTestInterface() returned an error: %v", err)
+ func TestAddDeleteRoute(t *testing.T) {
++	for _, routeToAdd := range nonexistentRoutesToAdd {
++		t.Run(routeToAdd.Destination.String(), func(t *testing.T) { testAddDeleteRoute(t, routeToAdd) })
++	}
++}
++
++func testAddDeleteRoute(t *testing.T, routeToAdd RouteData) {
+ 	findRoute := func(luid LUID, dest netip.Prefix) ([]MibIPforwardRow2, error) {
+ 		var family AddressFamily
+ 		if dest.Addr().Is4() {
+@@ -482,20 +536,20 @@ func TestAddDeleteRoute(t *testing.T) {
  		return
  	}
- 	if !runningElevated() {
-@@ -487,13 +487,13 @@ func TestAddDeleteRoute(t *testing.T) {
- 		t.Error("LUID.Route() returned a route although it isn't added yet. Have you forgot to set nonexistentRouteIPv4ToAdd appropriately?")
+ 
+-	_, err = ifc.LUID.Route(nonexistentRouteIPv4ToAdd.Destination, nonexistentRouteIPv4ToAdd.NextHop)
++	_, err = ifc.LUID.Route(routeToAdd.Destination, routeToAdd.NextHop)
+ 	if err == nil {
+-		t.Error("LUID.Route() returned a route although it isn't added yet. Have you forgot to set nonexistentRouteIPv4ToAdd appropriately?")
++		t.Error("LUID.Route() returned a route although it isn't added yet. Have you forgot to set nonexistentRoutesToAdd appropriately?")
  		return
  	} else if err != windows.ERROR_NOT_FOUND {
--		t.Errorf("LUID.Route() returned an error: %w", err)
-+		t.Errorf("LUID.Route() returned an error: %v", err)
+ 		t.Errorf("LUID.Route() returned an error: %v", err)
  		return
  	}
  
- 	routes, err := findRoute(ifc.LUID, nonexistentRouteIPv4ToAdd.Destination)
+-	routes, err := findRoute(ifc.LUID, nonexistentRouteIPv4ToAdd.Destination)
++	routes, err := findRoute(ifc.LUID, routeToAdd.Destination)
  	if err != nil {
--		t.Errorf("findRoute() returned an error: %w", err)
-+		t.Errorf("findRoute() returned an error: %v", err)
+ 		t.Errorf("findRoute() returned an error: %v", err)
  	} else if len(routes) != 0 {
- 		t.Errorf("findRoute() returned %d items although the route isn't added yet. Have you forgot to set nonexistentRouteIPv4ToAdd appropriately?", len(routes))
+-		t.Errorf("findRoute() returned %d items although the route isn't added yet. Have you forgot to set nonexistentRouteIPv4ToAdd appropriately?", len(routes))
++		t.Errorf("findRoute() returned %d items although the route isn't added yet. Have you forgot to set nonexistentRoutesToAdd appropriately?", len(routes))
  	}
-@@ -508,13 +508,13 @@ func TestAddDeleteRoute(t *testing.T) {
- 		}
- 	})
- 	if err != nil {
--		t.Errorf("RegisterRouteChangeCallback() returned an error: %w", err)
-+		t.Errorf("RegisterRouteChangeCallback() returned an error: %v", err)
+ 
+ 	var created, deleted bool
+@@ -512,42 +566,42 @@ func TestAddDeleteRoute(t *testing.T) {
  	} else {
  		defer cb.Unregister()
  	}
- 	err = ifc.LUID.AddRoute(nonexistentRouteIPv4ToAdd.Destination, nonexistentRouteIPv4ToAdd.NextHop, nonexistentRouteIPv4ToAdd.Metric)
+-	err = ifc.LUID.AddRoute(nonexistentRouteIPv4ToAdd.Destination, nonexistentRouteIPv4ToAdd.NextHop, nonexistentRouteIPv4ToAdd.Metric)
++	err = ifc.LUID.AddRoute(routeToAdd.Destination, routeToAdd.NextHop, routeToAdd.Metric)
  	if err != nil {
--		t.Errorf("LUID.AddRoute() returned an error: %w", err)
-+		t.Errorf("LUID.AddRoute() returned an error: %v", err)
+ 		t.Errorf("LUID.AddRoute() returned an error: %v", err)
  	}
  
  	time.Sleep(500 * time.Millisecond)
-@@ -523,7 +523,7 @@ func TestAddDeleteRoute(t *testing.T) {
+ 
+-	route, err := ifc.LUID.Route(nonexistentRouteIPv4ToAdd.Destination, nonexistentRouteIPv4ToAdd.NextHop)
++	route, err := ifc.LUID.Route(routeToAdd.Destination, routeToAdd.NextHop)
  	if err == windows.ERROR_NOT_FOUND {
  		t.Error("LUID.Route() returned nil although the route is added successfully.")
  	} else if err != nil {
--		t.Errorf("LUID.Route() returned an error: %w", err)
-+		t.Errorf("LUID.Route() returned an error: %v", err)
- 	} else if route.DestinationPrefix.RawPrefix.Addr() != nonexistentRouteIPv4ToAdd.Destination.Addr() || route.NextHop.Addr() != nonexistentRouteIPv4ToAdd.NextHop {
+ 		t.Errorf("LUID.Route() returned an error: %v", err)
+-	} else if route.DestinationPrefix.RawPrefix.Addr() != nonexistentRouteIPv4ToAdd.Destination.Addr() || route.NextHop.Addr() != nonexistentRouteIPv4ToAdd.NextHop {
++	} else if route.DestinationPrefix.RawPrefix.Addr() != routeToAdd.Destination.Addr() || route.NextHop.Addr() != routeToAdd.NextHop {
  		t.Error("LUID.Route() returned a wrong route!")
  	}
-@@ -533,7 +533,7 @@ func TestAddDeleteRoute(t *testing.T) {
+ 	if !created {
+ 		t.Errorf("Route handler has not been called on add.")
+ 	}
  
- 	routes, err = findRoute(ifc.LUID, nonexistentRouteIPv4ToAdd.Destination)
+-	routes, err = findRoute(ifc.LUID, nonexistentRouteIPv4ToAdd.Destination)
++	routes, err = findRoute(ifc.LUID, routeToAdd.Destination)
  	if err != nil {
--		t.Errorf("findRoute() returned an error: %w", err)
-+		t.Errorf("findRoute() returned an error: %v", err)
+ 		t.Errorf("findRoute() returned an error: %v", err)
  	} else if len(routes) != 1 {
  		t.Errorf("findRoute() returned %d items although %d is expected.", len(routes), 1)
- 	} else if routes[0].DestinationPrefix.RawPrefix.Addr() != nonexistentRouteIPv4ToAdd.Destination.Addr() {
-@@ -542,7 +542,7 @@ func TestAddDeleteRoute(t *testing.T) {
+-	} else if routes[0].DestinationPrefix.RawPrefix.Addr() != nonexistentRouteIPv4ToAdd.Destination.Addr() {
+-		t.Errorf("findRoute() returned a wrong route. Dest: %s; expected: %s.", routes[0].DestinationPrefix.RawPrefix.Addr().String(), nonexistentRouteIPv4ToAdd.Destination.Addr().String())
++	} else if routes[0].DestinationPrefix.RawPrefix.Addr() != routeToAdd.Destination.Addr() {
++		t.Errorf("findRoute() returned a wrong route. Dest: %s; expected: %s.", routes[0].DestinationPrefix.RawPrefix.Addr().String(), routeToAdd.Destination.Addr().String())
+ 	}
  
- 	err = ifc.LUID.DeleteRoute(nonexistentRouteIPv4ToAdd.Destination, nonexistentRouteIPv4ToAdd.NextHop)
+-	err = ifc.LUID.DeleteRoute(nonexistentRouteIPv4ToAdd.Destination, nonexistentRouteIPv4ToAdd.NextHop)
++	err = ifc.LUID.DeleteRoute(routeToAdd.Destination, routeToAdd.NextHop)
  	if err != nil {
--		t.Errorf("LUID.DeleteRoute() returned an error: %w", err)
-+		t.Errorf("LUID.DeleteRoute() returned an error: %v", err)
+ 		t.Errorf("LUID.DeleteRoute() returned an error: %v", err)
  	}
  
  	time.Sleep(500 * time.Millisecond)
-@@ -551,7 +551,7 @@ func TestAddDeleteRoute(t *testing.T) {
+ 
+-	_, err = ifc.LUID.Route(nonexistentRouteIPv4ToAdd.Destination, nonexistentRouteIPv4ToAdd.NextHop)
++	_, err = ifc.LUID.Route(routeToAdd.Destination, routeToAdd.NextHop)
  	if err == nil {
  		t.Error("LUID.Route() returned a route although it is removed successfully.")
  	} else if err != windows.ERROR_NOT_FOUND {
--		t.Errorf("LUID.Route() returned an error: %w", err)
-+		t.Errorf("LUID.Route() returned an error: %v", err)
- 	}
- 	if !deleted {
+@@ -557,7 +611,7 @@ func TestAddDeleteRoute(t *testing.T) {
  		t.Errorf("Route handler has not been called on delete.")
-@@ -559,7 +559,7 @@ func TestAddDeleteRoute(t *testing.T) {
- 
- 	routes, err = findRoute(ifc.LUID, nonexistentRouteIPv4ToAdd.Destination)
- 	if err != nil {
--		t.Errorf("findRoute() returned an error: %w", err)
-+		t.Errorf("findRoute() returned an error: %v", err)
- 	} else if len(routes) != 0 {
- 		t.Errorf("findRoute() returned %d items although the route is deleted successfully.", len(routes))
  	}
-@@ -568,7 +568,7 @@ func TestAddDeleteRoute(t *testing.T) {
+ 
+-	routes, err = findRoute(ifc.LUID, nonexistentRouteIPv4ToAdd.Destination)
++	routes, err = findRoute(ifc.LUID, routeToAdd.Destination)
+ 	if err != nil {
+ 		t.Errorf("findRoute() returned an error: %v", err)
+ 	} else if len(routes) != 0 {
+@@ -566,6 +620,12 @@ func TestAddDeleteRoute(t *testing.T) {
+ }
+ 
  func TestFlushDNS(t *testing.T) {
++	for _, family := range families {
++		t.Run(familyName(family), func(t *testing.T) { testFlushDNS(t, family) })
++	}
++}
++
++func testFlushDNS(t *testing.T, family AddressFamily) {
  	ifc, err := getTestInterface()
  	if err != nil {
--		t.Errorf("getTestInterface() returned an error: %w", err)
-+		t.Errorf("getTestInterface() returned an error: %v", err)
- 		return
- 	}
- 	if !runningElevated() {
-@@ -578,12 +578,12 @@ func TestFlushDNS(t *testing.T) {
- 
- 	prevDNSes, err := ifc.LUID.DNS()
- 	if err != nil {
--		t.Errorf("LUID.DNS() returned an error: %w", err)
-+		t.Errorf("LUID.DNS() returned an error: %v", err)
+ 		t.Errorf("getTestInterface() returned an error: %v", err)
+@@ -581,34 +641,41 @@ func TestFlushDNS(t *testing.T) {
+ 		t.Errorf("LUID.DNS() returned an error: %v", err)
  	}
  
- 	err = ifc.LUID.FlushDNS(syscall.AF_INET)
+-	err = ifc.LUID.FlushDNS(syscall.AF_INET)
++	err = ifc.LUID.FlushDNS(family)
  	if err != nil {
--		t.Errorf("LUID.FlushDNS() returned an error: %w", err)
-+		t.Errorf("LUID.FlushDNS() returned an error: %v", err)
+ 		t.Errorf("LUID.FlushDNS() returned an error: %v", err)
  	}
  
  	ifc, _ = getTestInterface()
-@@ -591,7 +591,7 @@ func TestFlushDNS(t *testing.T) {
- 	n := 0
+ 
+-	n := 0
  	dns, err := ifc.LUID.DNS()
  	if err != nil {
--		t.Errorf("LUID.DNS() returned an error: %w", err)
-+		t.Errorf("LUID.DNS() returned an error: %v", err)
+ 		t.Errorf("LUID.DNS() returned an error: %v", err)
  	}
++	var left []netip.Addr
  	for _, a := range dns {
- 		if a.Is4() {
-@@ -611,7 +611,7 @@ func TestFlushDNS(t *testing.T) {
- func TestSetDNS(t *testing.T) {
- 	ifc, err := getTestInterface()
- 	if err != nil {
--		t.Errorf("getTestInterface() returned an error: %w", err)
-+		t.Errorf("getTestInterface() returned an error: %v", err)
- 		return
+-		if a.Is4() {
+-			n++
++		// With no IPv6 DNS servers configured, Windows reports its well-known site-local defaults.
++		if isFamily(a, family) && !windowsDefaultIPv6DNS.Contains(a) {
++			left = append(left, a)
+ 		}
  	}
- 	if !runningElevated() {
-@@ -621,12 +621,12 @@ func TestSetDNS(t *testing.T) {
- 
- 	prevDNSes, err := ifc.LUID.DNS()
- 	if err != nil {
--		t.Errorf("LUID.DNS() returned an error: %w", err)
-+		t.Errorf("LUID.DNS() returned an error: %v", err)
+-	if n != 0 {
+-		t.Errorf("DNSServerAddresses contains %d items, although FlushDNS is executed successfully.", n)
++	if len(left) != 0 {
++		t.Errorf("DNSServerAddresses contains %d items (%v), although FlushDNS is executed successfully.", len(left), left)
  	}
  
- 	err = ifc.LUID.SetDNS(windows.AF_INET, dnsesToSet, nil)
+-	err = ifc.LUID.SetDNS(windows.AF_INET, prevDNSes, nil)
++	err = ifc.LUID.SetDNS(family, prevDNSes, nil)
  	if err != nil {
--		t.Errorf("LUID.SetDNS() returned an error: %w", err)
-+		t.Errorf("LUID.SetDNS() returned an error: %v", err)
- 		return
- 	}
- 
-@@ -634,7 +634,7 @@ func TestSetDNS(t *testing.T) {
- 
- 	newDNSes, err := ifc.LUID.DNS()
- 	if err != nil {
--		t.Errorf("LUID.DNS() returned an error: %w", err)
-+		t.Errorf("LUID.DNS() returned an error: %v", err)
- 	} else if len(newDNSes) != len(dnsesToSet) {
- 		t.Errorf("dnsesToSet contains %d items, while DNSServerAddresses contains %d.", len(dnsesToSet), len(newDNSes))
- 	} else {
-@@ -654,7 +654,7 @@ func TestSetDNS(t *testing.T) {
- func TestAnycastIPAddress(t *testing.T) {
- 	_, err := GetAnycastIPAddressTable(windows.AF_UNSPEC)
- 	if err != nil {
--		t.Errorf("GetAnycastIPAddressTable() returned an error: %w", err)
-+		t.Errorf("GetAnycastIPAddressTable() returned an error: %v", err)
- 		return
+ 		t.Errorf("LUID.SetDNS() returned an error: %v.", err)
  	}
  }
+ 
+ func TestSetDNS(t *testing.T) {
++	for _, family := range families {
++		t.Run(familyName(family), func(t *testing.T) { testSetDNS(t, family) })
++	}
++}
++
++func testSetDNS(t *testing.T, family AddressFamily) {
+ 	ifc, err := getTestInterface()
+ 	if err != nil {
+ 		t.Errorf("getTestInterface() returned an error: %v", err)
+@@ -624,7 +691,7 @@ func TestSetDNS(t *testing.T) {
+ 		t.Errorf("LUID.DNS() returned an error: %v", err)
+ 	}
+ 
+-	err = ifc.LUID.SetDNS(windows.AF_INET, dnsesToSet, nil)
++	err = ifc.LUID.SetDNS(family, dnsesToSet, nil)
+ 	if err != nil {
+ 		t.Errorf("LUID.SetDNS() returned an error: %v", err)
+ 		return
+@@ -632,20 +699,22 @@ func TestSetDNS(t *testing.T) {
+ 
+ 	ifc, _ = getTestInterface()
+ 
++	wantDNSes := filterFamily(dnsesToSet, family)
+ 	newDNSes, err := ifc.LUID.DNS()
++	newDNSes = filterFamily(newDNSes, family)
+ 	if err != nil {
+ 		t.Errorf("LUID.DNS() returned an error: %v", err)
+-	} else if len(newDNSes) != len(dnsesToSet) {
+-		t.Errorf("dnsesToSet contains %d items, while DNSServerAddresses contains %d.", len(dnsesToSet), len(newDNSes))
++	} else if len(newDNSes) != len(wantDNSes) {
++		t.Errorf("dnsesToSet contains %d items, while DNSServerAddresses contains %d.", len(wantDNSes), len(newDNSes))
+ 	} else {
+-		for i := range dnsesToSet {
+-			if dnsesToSet[i] != newDNSes[i] {
+-				t.Errorf("dnsesToSet[%d] = %s while DNSServerAddresses[%d] = %s.", i, dnsesToSet[i].String(), i, newDNSes[i].String())
++		for i := range wantDNSes {
++			if wantDNSes[i] != newDNSes[i] {
++				t.Errorf("dnsesToSet[%d] = %s while DNSServerAddresses[%d] = %s.", i, wantDNSes[i].String(), i, newDNSes[i].String())
+ 			}
+ 		}
+ 	}
+ 
+-	err = ifc.LUID.SetDNS(windows.AF_INET, prevDNSes, nil)
++	err = ifc.LUID.SetDNS(family, prevDNSes, nil)
+ 	if err != nil {
+ 		t.Errorf("LUID.SetDNS() returned an error: %v.", err)
+ 	}
 -- 
 2.56.1.windows.2
 
