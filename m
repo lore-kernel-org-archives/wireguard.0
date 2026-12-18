@@ -2,60 +2,60 @@ Received: from lists.zx2c4.com (lists.zx2c4.com [165.227.139.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E9E606A32F
-	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 12:45:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF51F606A32F
+	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 12:45:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xAmFemNM
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PKPX251q
 Received: 
-	by lists.zx2c4.com (OpenSMTPD) with ESMTP id bbc001b5;
-	Sat, 19 Dec 2026 09:11:16 +0000 (UTC)
-Received: from mail-pg1-x536.google.com (mail-pg1-x536.google.com
- [2607:f8b0:4864:20::536])
- by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 4064ff58
+	by lists.zx2c4.com (OpenSMTPD) with ESMTP id a0546c7d;
+	Sat, 19 Dec 2026 09:11:17 +0000 (UTC)
+Received: from mail-pf1-x434.google.com (mail-pf1-x434.google.com
+ [2607:f8b0:4864:20::434])
+ by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 6e335f62
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
  for <wireguard@lists.zx2c4.com>;
  Fri, 18 Dec 2026 13:58:05 +0000 (UTC)
-Received: by mail-pg1-x536.google.com with SMTP id
- 41be03b00d2f7-ce1bf5f41deso827712a12.3
+Received: by mail-pf1-x434.google.com with SMTP id
+ d2e1a72fcca58-8c700d6cc0bso357150b3a.1
  for <wireguard@lists.zx2c4.com>; Fri, 18 Dec 2026 05:58:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=gmail.com; s=20260707; t=1797602284; x=1798207084; darn=lists.zx2c4.com;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=nRn0UxD1MHI8+wH+MMuO4oa4/jVdfN4v9g6i36+mCtU=;
- b=xAmFemNMC1F6Y/dG4Q/Ks5vtwKlW4+q7KKWlSJ3eyJ/iGzVlgT+CZ12fwATH1A8Er+
- n/3AwDsIwXX1n97HgzpnkXI8n4jcGjA/QQmwOujrEHVEtcRzPLiSSvbUvlRyFMQEOIbx
- iDZlLoeP7WnB5jgq0xWoax6mvTpZqOxCsNRLJdmf3F7gQHwr+9+1TQRU7Ts9/T5jiNBS
- QbUQOqbOu7g2gyVCdppetK7rvbVTwWDM5g/JHB5hEWjinMpgJAbe/MCpTRbHQseU2UdM
- VNQV19e7vq28MkIaNc2g/iMsklRcUXvi0tci2J84UxMYK4OfmxDUGKPg7iGH8uQAQdf3
- HDBQ==
+ bh=JEe6QXXF4/s1/Mh5gr9/OPq6aXJsZy5h7+4SW565YX4=;
+ b=PKPX251qQH3JABwFVNM+zRC42MpvH3C6oQgM7BODFO3xse/opAu8+cUWdOOAfuPhaT
+ nMlnD2wXfBAz1PZSfFEN6bjBVHfA27bmbR4cAm3SN9AIjCNVAiNrjZNp+NFPwWBpGt7j
+ vTMpSz+aPn5/D9ntHOccczbYlSrcLHrgJfQSHY9lW/Z/UjI45bdxJ5gf1BF4eY4LQ0Gk
+ qSbgYZg/scb2PkD4gOwu5WH0BEYN1ccAbtrmBoJAikuJb+ZFg5p6rKKvku/CqWxwfsk7
+ eeU52yCroIq1AGY8FrEXLsUZo54a+EN4gphwRbh05h1ddtuiSscvlwRbxqChB/bs8BRn
+ TxqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1797602284; x=1798207084;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=nRn0UxD1MHI8+wH+MMuO4oa4/jVdfN4v9g6i36+mCtU=;
- b=U1tKuRbAvid34BzN0bPZvhvQlgLE1/FiT3zwPFcPhr08F2TGFYaGm3r2qHxOr646KN
- VQX4e1pMWk2FIoHkLjOsZl/tP/2BRc9N3Hr0V83iX2aGC/KVJimybXHUfml2FQ7uVu7E
- EiI0R/hpCGkfV0gtG5pamC3wMbBF7ffNWG5IEYid+CEVPz/mSI+/+/MHdJMKZgUj4WHi
- zj9f4a0Py2zSRa+9v1Mr158EllbEwvfyzu5owvmPE1RDcUxQofpWcGQ9VoKWyr4vIliA
- lFYEQCDf8Bftf82rKwl8Q0ad9uBoTSTeS6Sor4p3mj/9Ke5m9LGIfryj2mWMlaZYqrcF
- TjrA==
-X-Gm-Message-State: AB4q+uGChw7maExfl+BB40tTKVpfQBBlBP07QsTuBUOSTNtpiNgGX0vK
- KQ0d67hR5WwsPPMwj3DOzd6t2myl/Grl/n6VTpXyqYXNzfHsxZqz4cKBQNpSadn8
-X-Gm-Gg: AZFdTZcrCY0Bd7i/0CIhCiGI+Up+YyLsPTI1LmaqOF1cBiWbC5KFg8Zqo0pOYAjTrl2
- fRuB3h1Q/N447tDgxdKJiUa8TMK93uvLrfRaDWA5gSHIy7zf8DTIJJ+wG7X46mlSHYWvVSpZYz0
- jSIGEtIw1gHXAz0/WWiDbvVy2HYGEzNDE+TcR8t0FYz39/ImioTEpHmu/dn1Q+2jbijacd+TvEl
- s0W/Yl56S0myZUyORfvyDZtKTpINdc9fVcvwI0eyKzhCOnrMuz/fTCpiG7SbyloKfinmq7NyzB7
- l8kIpr6fxNbY9INuxXvlnOOSSJCcc4B6QSf0Yc9KX9bWf4w/jaI6V//9v+fWgR/peFo1Qq05Ygh
- pAuzmVkDrd7OOVroRhtp7a9pw3zcuZjqMWm6RaCW7Tx986U6zKLl0piSD44DUui5Kz5MNLFTxHu
- DOXkEOpOzHkhR3T1pFDAmrxfbCR5GQyF++VqFAfGa5toePOSlWhDs6mL/i3QC/iOVIDU0kb2Tte
- hl25Aq2XwUiW5gcu54Gd6e2QNtnKgc2HEaZ09q5NOhyg2Gch/1igH11TriaPecMlyqYEGb+sjkY
- YGzs3iGBXsAmoF56pmBmCN4ag2+yT3t92bvRlX6GvtSkyaKC91hbRhRZyoGqDD8uDLz2slBHMvq
- fxu87tmar6J4wTXDV
-X-Received: by 2002:a17:90b:3b44:b0:3ae:6fda:78b1 with SMTP id
- 98e67ed59e1d1-3b96ffd5bf9mr4754303a91.43.1797602283418; 
+ bh=JEe6QXXF4/s1/Mh5gr9/OPq6aXJsZy5h7+4SW565YX4=;
+ b=zr6+7uT6i5CvoW5/QTc/DIZrVmIA1yxR2gd6/4dDcqRLPhPB4mbyRE5AMl32UH+6tb
+ Tw5AVenFrXXMDJxC8Lenn6B7UJnna0TKUghM70yRJcKmnGGCyjY4AKe9mtBsJH+UV2Im
+ oxVuGSohykcaxjI5uYXIPbRGav5QkJZ26DzBuGgyEJX5tBKjPgqx8L/ZKaJsiGOoWE3G
+ ydbde1Qss+7HrJig76uv7D9gop3t6i4OGGtoSBKcufzA2yVDjlf0x5R/DWNtC8D/dci7
+ SiCmW95o2DomlgZ3kExMZgviDVRQvC70FqK/XQr/3jVpqrrl3ZeKvud/4VGnYx6lRQMi
+ HpOg==
+X-Gm-Message-State: AB4q+uFqAjEjEruQUG4SxgXJfNnFTrBAIzAWLb+vrnNV/H3VqTMFc4EO
+ y3KX72ylebViFZQrSsVeRJPYOtcFPbfmOdWBbkGuAbmwg48EixoQiGDK8Ui7Xnr5
+X-Gm-Gg: AZFdTZfeM6O9H4iOUiIDJijJwQZetU5Q7mvrOYbrHaOmEld/ldwbGj2h7oW19y60zuL
+ ImV58RyTvlfp8weJzaYCkE2gkJcr0XFFASsCcsPQz67PsXnwALPwodbpQuvL7S0KrMCqwX2E7yt
+ 8pk+VOF5/i7ormLAS9NvV5cnlWb7LRlNZzeq1abh6//pOQXqaxEl6nLsn7qydfqTsefUDUhq4o2
+ 8soq7MCTTlSPKdRhlR7HrpfqTKrvbVERm+Razvo4GR6ALad2nzPHqAU6R4ymjjlxVpkSE3rzmvh
+ wcu8CaOV4wW4/shwlinvD/EBPj01fMRKzIAW6c77gf0ZRRtEWhlDToFPdudLZeP9DgsLLrxhsIV
+ fL0+FLKXxjl8gq6RfRLj/pFGRRPX2t9TtLJ765kNQHdPEpl4U/17GvQ4PzjzeGRcps8CbztYFkU
+ al3KPd8kbgZz6uy2ch6FKoqiz9wph70YOQSM8UHrrZ+ODdmCZyRRRWHCLZxPD6yvKPsSIFcaRaL
+ +UjIPRXPQexrjuQ2eofO5xjqwy1enyCnAHg26Im8DJfzjq5Hz0v3T4BKYIesWxRqtT2qvh4Uwth
+ UsXAh9R4ATbuV9Ezj+mxE7zKEccWotxualxudggV7/c5jeNAbpJCLXI0EwYPE0olyX2JVk3Oa5H
+ YX4kzOiEY8P7sOxexxlFOc9m+VS8cufZ9HJCV0g==
+X-Received: by 2002:a17:90b:2ecb:b0:3b0:9bfa:72ac with SMTP id
+ 98e67ed59e1d1-3b97013dd5bmr3097113a91.21.1797602283929; 
  Fri, 18 Dec 2026 05:58:03 -0800 (PST)
 Received: from ROG-FlowX13 ([76.28.208.182]) by smtp.gmail.com with ESMTPSA id
  98e67ed59e1d1-3b934ba4ccbsm21618574a91.8.2026.12.18.05.58.03
@@ -64,10 +64,10 @@ Received: from ROG-FlowX13 ([76.28.208.182]) by smtp.gmail.com with ESMTPSA id
  Fri, 18 Dec 2026 05:58:03 -0800 (PST)
 From: Sandeep Kaza <kvsc999@gmail.com>
 To: wireguard@lists.zx2c4.com
-Subject: [PATCH wireguard-tools 1/5] wg-quick: freebsd,
- openbsd: read all of route get output for default MTU
-Date: Fri, 18 Dec 2026 07:57:56 -0600
-Message-ID: <20261218135800.2635-2-kvsc999@gmail.com>
+Subject: [PATCH wireguard-tools 2/5] wg-quick: darwin: base automatic MTU on
+ the endpoints' routes
+Date: Fri, 18 Dec 2026 07:57:57 -0600
+Message-ID: <20261218135800.2635-3-kvsc999@gmail.com>
 X-Mailer: git-send-email 2.56.1.windows.2
 In-Reply-To: <20261218135800.2635-1-kvsc999@gmail.com>
 References: <20261218135800.2635-1-kvsc999@gmail.com>
@@ -93,46 +93,61 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When no endpoint yields a route, set_mtu falls back to the interface
-of the default route. It reads the output of `route -n get default`
-with read -r, which stops at the first line, "route to: default". The
-"interface:" line comes later, so the fallback never matched and the
-MTU always ended up as 1500 - 80, whatever the default interface's MTU.
+Resolve the TODO in set_mtu by using the algorithm freebsd.bash and
+openbsd.bash already use: take the largest MTU among the interfaces
+that route to the peers' endpoints, falling back to the interface of
+the default route, then subtract 80. Previously darwin only looked at
+the first IPv4 default route, so a tunnel whose endpoints are reached
+over a different interface, or over IPv6, got the wrong MTU.
 
-Capture the whole output, as the endpoint loop above already does.
+Keep darwin's check that only calls ifconfig when the MTU changes,
+because set_mtu runs from the route monitor and setting the MTU itself
+emits routing messages. Skip routes through the tunnel interface
+itself: an endpoint can be routed through the tunnel before its direct
+route exists, and counting the tunnel's own MTU would shrink it by 80
+on every routing event.
 
 Signed-off-by: Sandeep Kaza <kvsc999@gmail.com>
 ---
- src/wg-quick/freebsd.bash | 2 +-
- src/wg-quick/openbsd.bash | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ src/wg-quick/darwin.bash | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-diff --git a/src/wg-quick/freebsd.bash b/src/wg-quick/freebsd.bash
-index a76638f..d9f46a1 100755
---- a/src/wg-quick/freebsd.bash
-+++ b/src/wg-quick/freebsd.bash
-@@ -195,7 +195,7 @@ set_mtu() {
- 		[[ $output =~ interface:\ ([^ ]+)$'\n' && $(ifconfig "${BASH_REMATCH[1]}") =~ mtu\ ([0-9]+) && ${BASH_REMATCH[1]} -gt $mtu ]] && mtu="${BASH_REMATCH[1]}"
- 	done < <(wg show "$INTERFACE" endpoints)
- 	if [[ $mtu -eq 0 ]]; then
--		read -r output < <(route -n get default || true) || true
-+		output="$(route -n get default || true)"
- 		[[ $output =~ interface:\ ([^ ]+)$'\n' && $(ifconfig "${BASH_REMATCH[1]}") =~ mtu\ ([0-9]+) && ${BASH_REMATCH[1]} -gt $mtu ]] && mtu="${BASH_REMATCH[1]}"
+diff --git a/src/wg-quick/darwin.bash b/src/wg-quick/darwin.bash
+index 0179afb..9aa8bda 100755
+--- a/src/wg-quick/darwin.bash
++++ b/src/wg-quick/darwin.bash
+@@ -171,19 +171,22 @@ add_addr() {
+ }
+ 
+ set_mtu() {
+-	# TODO: use better set_mtu algorithm from freebsd.bash
+-	local mtu=0 current_mtu=-1 destination netif defaultif
++	local mtu=0 current_mtu=-1 endpoint output family
+ 	if [[ -n $MTU ]]; then
+ 		cmd ifconfig "$REAL_INTERFACE" mtu "$MTU"
+ 		return
  	fi
- 	[[ $mtu -gt 0 ]] || mtu=1500
-diff --git a/src/wg-quick/openbsd.bash b/src/wg-quick/openbsd.bash
-index c1c0c65..406a399 100755
---- a/src/wg-quick/openbsd.bash
-+++ b/src/wg-quick/openbsd.bash
-@@ -178,7 +178,7 @@ set_mtu() {
- 		[[ $output =~ interface:\ ([^ ]+)$'\n' && $(ifconfig "${BASH_REMATCH[1]}") =~ mtu\ ([0-9]+) && ${BASH_REMATCH[1]} -gt $mtu ]] && mtu="${BASH_REMATCH[1]}"
- 	done < <(wg show "$REAL_INTERFACE" endpoints)
- 	if [[ $mtu -eq 0 ]]; then
--		read -r output < <(route -n get default || true) || true
+-	while read -r destination _ _ netif _; do
+-		if [[ $destination == default ]]; then
+-			defaultif="$netif"
+-			break
+-		fi
+-	done < <(netstat -nr -f inet)
+-	[[ -n $defaultif && $(ifconfig "$defaultif") =~ mtu\ ([0-9]+) ]] && mtu="${BASH_REMATCH[1]}"
++	while read -r _ endpoint; do
++		[[ $endpoint =~ ^\[?([a-z0-9:.]+)\]?:[0-9]+$ ]] || continue
++		family=inet
++		[[ ${BASH_REMATCH[1]} == *:* ]] && family=inet6
++		output="$(route -n get "-$family" "${BASH_REMATCH[1]}" || true)"
++		[[ $output =~ interface:\ ([^ ]+)$'\n' && ${BASH_REMATCH[1]} != "$REAL_INTERFACE" && $(ifconfig "${BASH_REMATCH[1]}") =~ mtu\ ([0-9]+) && ${BASH_REMATCH[1]} -gt $mtu ]] && mtu="${BASH_REMATCH[1]}"
++	done < <(wg show "$REAL_INTERFACE" endpoints)
++	if [[ $mtu -eq 0 ]]; then
 +		output="$(route -n get default || true)"
- 		[[ $output =~ interface:\ ([^ ]+)$'\n' && $(ifconfig "${BASH_REMATCH[1]}") =~ mtu\ ([0-9]+) && ${BASH_REMATCH[1]} -gt $mtu ]] && mtu="${BASH_REMATCH[1]}"
- 	fi
++		[[ $output =~ interface:\ ([^ ]+)$'\n' && ${BASH_REMATCH[1]} != "$REAL_INTERFACE" && $(ifconfig "${BASH_REMATCH[1]}") =~ mtu\ ([0-9]+) && ${BASH_REMATCH[1]} -gt $mtu ]] && mtu="${BASH_REMATCH[1]}"
++	fi
  	[[ $mtu -gt 0 ]] || mtu=1500
+ 	mtu=$(( mtu - 80 ))
+ 	[[ $(ifconfig "$REAL_INTERFACE") =~ mtu\ ([0-9]+) ]] && current_mtu="${BASH_REMATCH[1]}"
 -- 
 2.56.1.windows.2
 
