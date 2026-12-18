@@ -2,75 +2,72 @@ Received: from lists.zx2c4.com (lists.zx2c4.com [165.227.139.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 812E9606A33C
-	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 12:45:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B81A4606A337
+	for <zx2c4-wireguard@archiver.kernel.org>; Sat, 19 Dec 2026 12:45:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U/6b6NjR
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R6ZwwvUG
 Received: 
-	by lists.zx2c4.com (OpenSMTPD) with ESMTP id ced6e637;
-	Sat, 19 Dec 2026 09:11:19 +0000 (UTC)
-Received: from mail-pf1-x435.google.com (mail-pf1-x435.google.com
- [2607:f8b0:4864:20::435])
- by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 8b928e92
+	by lists.zx2c4.com (OpenSMTPD) with ESMTP id 36fd82a7;
+	Sat, 19 Dec 2026 09:11:20 +0000 (UTC)
+Received: from mail-pf1-x42d.google.com (mail-pf1-x42d.google.com
+ [2607:f8b0:4864:20::42d])
+ by lists.zx2c4.com (OpenSMTPD) with ESMTPS id 7b9fe982
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO)
  for <wireguard@lists.zx2c4.com>;
- Fri, 18 Dec 2026 13:58:07 +0000 (UTC)
-Received: by mail-pf1-x435.google.com with SMTP id
- d2e1a72fcca58-8e23e2f6fb2so873056b3a.1
- for <wireguard@lists.zx2c4.com>; Fri, 18 Dec 2026 05:58:07 -0800 (PST)
+ Fri, 18 Dec 2026 14:14:22 +0000 (UTC)
+Received: by mail-pf1-x42d.google.com with SMTP id
+ d2e1a72fcca58-8b271e573adso913315b3a.2
+ for <wireguard@lists.zx2c4.com>; Fri, 18 Dec 2026 06:14:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797602286; x=1798207086; darn=lists.zx2c4.com;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=FhKR21Pc4G6qoV7mNHufgcPSfoj5Ak3hOS4a/8XGS9g=;
- b=U/6b6NjRvvRnWM1ReN6HCjPwLsXJ7YzAHBe/Mnz/hEM7FbazR2Scpkv1zp+qPiQXom
- Igp7DQesvWWZFEdSELPvNstYYHMTXXtMUzZv5DEFfwN0uxkEGIfWh0ON9Tczk9baelC+
- KNHmhzCNIw14p9kdZPcxqPCkU6Hko+yv5g8mAh5dn51nrV8vaN3ZX5D/Gj5IlwzcOIRv
- lo/Hr1b9Etf2+z5Dg0NOFY0qvokH8coER3u9Tm5bd34IBwxtZgYrWpUkIlctsib82Tmn
- EHd4VXkIGsgu9OYfQeEStrfekANGoYA7/EjyFY9lQs9vM8VbiHOF1HfDA2jJ0D+xjCP4
- S+vQ==
+ d=gmail.com; s=20260707; t=1797603261; x=1798208061; darn=lists.zx2c4.com;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:to
+ :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=tShdEXmZtBJWYM/hmyDnjxf/vqrLyI73+w/rIn5Lkqs=;
+ b=R6ZwwvUGHuXk+RabEkQTkCRuYg2SdrRsBSsVxmtwMiQtfFa1y3xaIfMCDei/XNDtnI
+ GSRwDxRB3twczOrb14AoUEje22glxkEl1BPZe+JZTvQgMhz7BDFmfYF/es9SUsGkb8oX
+ hoyT60Ij7pKI7ZeO1hy3bVd3XDaG4IqWQMLck/4c5Y7feUqzuOjMR9/LFS9H9rkbQxeY
+ S93b+SEJcLBTEvbTVh/eJwvPlbkxEjIDTbdbyh3zsWaR4mSscSL1yZVVoCxoHFmK4wGB
+ WodcFmydS2+0ycQOw2FEKGVctv+COEhh0Xrxs3DBOL5ZtWOrDVEuJmNvbiiyBqOXFcNq
+ BxFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797602286; x=1798207086;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=FhKR21Pc4G6qoV7mNHufgcPSfoj5Ak3hOS4a/8XGS9g=;
- b=w5oFeosFigFQmfYh3Nyxte1WcmuNX0eLfHr22zwxJyHqMSMWbBK+33IPnckOGxqjlp
- BONHQZWL4Pbi5rtv+jue/1T99hdnxXC8+Gx6syztZjaD2UhEBtxv+PqjVv6Sdqjwi8Yt
- zm/aB2N3rKwLJt7ukjJ4mVCUh0lStwgwZmDXkmLNf0++HpAwX3B/2PnRD4W1ruhXzxg1
- ZbBWJ1aZfFb4sH95D0mIRlgH704473kBATu+bP8P88JhBA1IP+cU0irG2j5osXsli9qr
- gdTv8mfX4wLOntXtTLdEIJjB2Q6mI32P+5hEaYpsXoBednUy90HAOYoP+Lrm04z8rYia
- zi5Q==
-X-Gm-Message-State: AB4q+uFxGei41MU91AH8CwkwXyo9UfrtLLgwRlLZRqd6I1ppXFmzaoeY
- HcOzbqbgMOZQdKhpZ1XC6tlJKyQ1lxHhUW1nL76oFq/33TvuMrhRD3soXR1yShON
-X-Gm-Gg: AZFdTZekWu/rQ7uWoICX+iFUgVuAMRj2Dk0G5sf0kTipE1a2AlR/JoqRbbPNsd6pyqX
- Rd3O6iBQ5LqkUejjciz6TQ2nmA8bFwjkYDi4+MsyOigZncmac5CECg25eWIcMppo1MeVYgb9lon
- bOhwDoZRao5PnO/7ByObifCx8uXo3r/3rq/2vW/KfPYxg+Nckce6g+nsu3rQKOwOFJk03Op1vGq
- Yn9Ti7+TXamU5ExoNhwIea+rmLW4yvvWpWpDpp2mkN5hf7pR/UGVi0LsS4T/9yRikNgebnTntEf
- JQ5QyDWMynPqUUum5X+rdohFsbizUcW/167yH8W2fyoe6UhE0tE52VtCKsSguOpQaBlvhpB2OL2
- tL3dQ5b+NarR7wy5YNi8yRgG2HNAp2b7wQaetoUd4qYhIAVty1Z3SXmzArYgyLl8+TBJAFkuvYK
- pP6MhyQtTzyVqSaz0Hdt5vjZPmh8h20IJ/2s8vKSWLX2tL+95tIdADpttbQpx0MptQeB7O1Y3m+
- s7Bc1e+R0BqBFPe189KwVwBa0sKH6ZnzcV98dayL8UwXN5vLixKzQqbPPzwTp5W2wLC3cpWDE8D
- C1Kho+0h5r6gh8x0HVKdBQa/47fNZdtMBeeBVrqtqto1AWpYxtYyx3knlHp6IxmbatZGW8ExqCP
- SHjcHPmglcIW42ARl
-X-Received: by 2002:a17:90b:3946:b0:3ac:4e18:238c with SMTP id
- 98e67ed59e1d1-3b98f6cee99mr1535606a91.49.1797602285336; 
- Fri, 18 Dec 2026 05:58:05 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797603261; x=1798208061;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:to
+ :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=tShdEXmZtBJWYM/hmyDnjxf/vqrLyI73+w/rIn5Lkqs=;
+ b=Ul1YpLwzFCGYCxRjTH51ZL9EBiSfx/ktCHHG/wHqAlRTdrxiB9y/BOQJiO5EXmeAsg
+ oGpl5O8JISOiY7uPYlCF/KNBnZXpsVqjVDXNSyvNlwqQcBKvJwZmJINal4OlQt//SiKA
+ cIxvPQpbsk2NmK/fnCDvZk3tQgfg8PJZI5X0EnESzBoBmsjpUKMEPeaxHaIlXdCsNkp/
+ wvciOvGPVguB46gSn9DOqwpJWoYDIVk/T5ze8ERGx/NxcT6J4D2m15lEl0tiFKhbBwhe
+ wLVHK0TvhQdcCF0tfahWawjeM0tTkHJL5JjyucLcVbxWXm4s2IycYzr6E9/9ARmo5Pqw
+ dusg==
+X-Gm-Message-State: AB4q+uGFyYjn2ayJJETPD0npGy+ZQEHVlPdkti59CmI3yx/vX+vUgUIW
+ mpcId2frwOHfjuvOt2/PEkdD7v/4MPbPFdf1qHZCoqPZ+tQQdgCaq2AvlMh4HAHi
+X-Gm-Gg: AZFdTZdWTx1JzCFy82enUxF3Q7P6fAGFcEKBggiC7QOZ2tBCcqJrRHeAtw62+mnfONv
+ JN8PPKV1j3x9g05vA3nZvTCJXNAoofzsgNbVpqEYQcPXhzKoJkZskT7Pd6O3ttBPHaY72EL7aml
+ w2/2Cs2o79BHNYBsy8Kv5xRruICNet8NRwyxsOEKsJIG7ZolzbF6A2GV0iTT9D+IVRkyskEC1df
+ wF5zYrzyVjZMMTguXXKDbJBtQm9kaEemun7AoU+K0y+3X0qgx01voxTFDCopXGEMOTonY8Gfrkb
+ Y1hOuOQlzRA6txJL5KjjxAT1YEOh5YY3BPe8XZf4XIMZpcGvsh5JQeOr++RvkpfY2CXdXfwEi+B
+ B7TVoxthZMqapxIz2ThHG9lHqWkAIcYp7dLd7aDN6VMWPTjITthID0twivKZB87GujYd7gCgP5u
+ x33fHUURwwccye9WaoIx26rM79HvidT01pe21pCpc4MLDKabeYhjlx2cpcoSBCtpzP89qJQXPN/
+ 0Hxw5rwmx1+BpHwuHLTsL0zI34fCRHlUyYko9ihDMGUTNUyiQKwVSn9wfdtsOH+DYp3QcPeSvs+
+ 8c4HVdUum40Ir99I277nZpWcdEvHuO70TNO4njcGbgpG4wJtwpfvUDNDC1C+g9i2Bz+hUHctCbJ
+ VyuopUO0neSnWLje3
+X-Received: by 2002:a05:6a00:988:b0:8e2:eb33:2656 with SMTP id
+ d2e1a72fcca58-8f210a1185dmr4016701b3a.30.1797603260345; 
+ Fri, 18 Dec 2026 06:14:20 -0800 (PST)
 Received: from ROG-FlowX13 ([76.28.208.182]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b934ba4ccbsm21618574a91.8.2026.12.18.05.58.05
+ d2e1a72fcca58-8ef79703f22sm11017093b3a.18.2026.12.18.06.14.19
  for <wireguard@lists.zx2c4.com>
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 05:58:05 -0800 (PST)
+ Fri, 18 Dec 2026 06:14:20 -0800 (PST)
 From: Sandeep Kaza <kvsc999@gmail.com>
 To: wireguard@lists.zx2c4.com
-Subject: [PATCH wireguard-tools 5/5] wg-quick: keep DNS search domains when
- saving config
-Date: Fri, 18 Dec 2026 07:58:00 -0600
-Message-ID: <20261218135800.2635-6-kvsc999@gmail.com>
+Subject: [PATCH wireguard-go] tun: windows: read batches of packets from the
+ Wintun ring
+Date: Fri, 18 Dec 2026 08:14:17 -0600
+Message-ID: <20261218141417.2869-1-kvsc999@gmail.com>
 X-Mailer: git-send-email 2.56.1.windows.2
-In-Reply-To: <20261218135800.2635-1-kvsc999@gmail.com>
-References: <20261218135800.2635-1-kvsc999@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -93,74 +90,80 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since 7f236c7 ("wg-quick: support dns search domains"), non-address
-DNS entries are used as search domains, but save_config was not
-updated, so `SaveConfig = true` dropped them from the file on every
-`wg-quick down`.
+Resolve the TODO in BatchSize: after the first packet, keep taking
+packets that are already in the ring, without waiting, until the batch
+is full or the ring is empty, and report conn.IdealBatchSize. Write
+already handles batches.
 
-On Linux and FreeBSD, read the "search" line back from resolvconf
-alongside the nameservers. On Darwin and OpenBSD there is nothing that
-lists search domains per interface, so write out the configured ones.
+An error after the first packet ends the batch early; it is returned
+by the next Read, which gets it again from the ring.
+
+Measured on Windows 11 (x86_64) with a wireguard-go device on Wintun
+0.14.1 sending one TCP stream through the tunnel to kernel WireGuard in
+a local WSL2 VM, 9 runs of 10 seconds each, alternating old and new:
+
+                 before           after
+  throughput     250.9 +- 12.6    253.1 +- 6.2   Mbit/s  (no change)
+  process CPU     57.1 +-  2.7     53.7 +- 1.0   s per GB  (-5.9%)
+
+The CPU figure includes the TCP sender in the same process.
 
 Signed-off-by: Sandeep Kaza <kvsc999@gmail.com>
 ---
- src/wg-quick/darwin.bash  | 2 +-
- src/wg-quick/freebsd.bash | 1 +
- src/wg-quick/linux.bash   | 1 +
- src/wg-quick/openbsd.bash | 3 +++
- 4 files changed, 6 insertions(+), 1 deletion(-)
+ tun/tun_windows.go | 26 +++++++++++++++++++-------
+ 1 file changed, 19 insertions(+), 7 deletions(-)
 
-diff --git a/src/wg-quick/darwin.bash b/src/wg-quick/darwin.bash
-index 9aa8bda..850b6f3 100755
---- a/src/wg-quick/darwin.bash
-+++ b/src/wg-quick/darwin.bash
-@@ -383,7 +383,7 @@ save_config() {
- 		[[ $address =~ inet6?\ ([^ ]+) ]] && new_config+="Address = ${BASH_REMATCH[1]}"$'\n'
- 	done < <(ifconfig "$REAL_INTERFACE")
- 	# TODO: actually determine current DNS for interface
--	for address in "${DNS[@]}"; do
-+	for address in "${DNS[@]}" "${DNS_SEARCH[@]}"; do
- 		new_config+="DNS = $address"$'\n'
- 	done
- 	[[ -n $MTU ]] && new_config+="MTU = $MTU"$'\n'
-diff --git a/src/wg-quick/freebsd.bash b/src/wg-quick/freebsd.bash
-index 8213f52..2c5d9b8 100755
---- a/src/wg-quick/freebsd.bash
-+++ b/src/wg-quick/freebsd.bash
-@@ -354,6 +354,7 @@ save_config() {
- 	done } < <(netstat -I "$INTERFACE" -n -W -f inet6)
- 	while read -r address; do
- 		[[ $address =~ ^nameserver\ ([a-zA-Z0-9_=+:%.-]+)$ ]] && new_config+="DNS = ${BASH_REMATCH[1]}"$'\n'
-+		[[ $address =~ ^search\ (.+)$ ]] && new_config+="DNS = ${BASH_REMATCH[1]// /, }"$'\n'
- 	done < <(resolvconf -l "$INTERFACE" 2>/dev/null)
- 	[[ -n $MTU ]] && new_config+="MTU = $MTU"$'\n'
- 	[[ -n $TABLE ]] && new_config+="Table = $TABLE"$'\n'
-diff --git a/src/wg-quick/linux.bash b/src/wg-quick/linux.bash
-index 18e266c..0506e0e 100755
---- a/src/wg-quick/linux.bash
-+++ b/src/wg-quick/linux.bash
-@@ -261,6 +261,7 @@ save_config() {
- 	done
- 	while read -r address; do
- 		[[ $address =~ ^nameserver\ ([a-zA-Z0-9_=+:%.-]+)$ ]] && new_config+="DNS = ${BASH_REMATCH[1]}"$'\n'
-+		[[ $address =~ ^search\ (.+)$ ]] && new_config+="DNS = ${BASH_REMATCH[1]// /, }"$'\n'
- 	done < <(resolvconf -l "$(resolvconf_iface_prefix)$INTERFACE" 2>/dev/null || cat "/etc/resolvconf/run/interface/$(resolvconf_iface_prefix)$INTERFACE" 2>/dev/null)
- 	[[ -n $MTU && $(ip link show dev "$INTERFACE") =~ mtu\ ([0-9]+) ]] && new_config+="MTU = ${BASH_REMATCH[1]}"$'\n'
- 	[[ -n $TABLE ]] && new_config+="Table = $TABLE"$'\n'
-diff --git a/src/wg-quick/openbsd.bash b/src/wg-quick/openbsd.bash
-index 0f8bdf7..47c4280 100755
---- a/src/wg-quick/openbsd.bash
-+++ b/src/wg-quick/openbsd.bash
-@@ -362,6 +362,9 @@ save_config() {
- 			new_config+="DNS = $address"$'\n'
- 		done
- 	fi
-+	for address in "${DNS_SEARCH[@]}"; do
-+		new_config+="DNS = $address"$'\n'
-+	done
- 	[[ -n $MTU ]] && new_config+="MTU = $MTU"$'\n'
- 	[[ -n $TABLE ]] && new_config+="Table = $TABLE"$'\n'
- 	[[ $SAVE_CONFIG -eq 0 ]] || new_config+=$'SaveConfig = true\n'
+diff --git a/tun/tun_windows.go b/tun/tun_windows.go
+index de65fb4..6bf98c6 100644
+--- a/tun/tun_windows.go
++++ b/tun/tun_windows.go
+@@ -16,6 +16,7 @@ import (
+ 
+ 	"golang.org/x/sys/windows"
+ 	"golang.zx2c4.com/wintun"
++	"golang.zx2c4.com/wireguard/conn"
+ )
+ 
+ const (
+@@ -138,8 +139,7 @@ func (tun *NativeTun) ForceMTU(mtu int) {
+ }
+ 
+ func (tun *NativeTun) BatchSize() int {
+-	// TODO: implement batching with wintun
+-	return 1
++	return conn.IdealBatchSize
+ }
+ 
+ // Note: Read() and Write() assume the caller comes only from a single thread; there's no locking.
+@@ -160,11 +160,23 @@ retry:
+ 		packet, err := tun.session.ReceivePacket()
+ 		switch err {
+ 		case nil:
+-			n := copy(bufs[0][offset:], packet)
+-			sizes[0] = n
+-			tun.session.ReleaseReceivePacket(packet)
+-			tun.rate.update(uint64(n))
+-			return 1, nil
++			// Take what else is already in the ring, without waiting, up to len(bufs).
++			count := 0
++			for {
++				n := copy(bufs[count][offset:], packet)
++				sizes[count] = n
++				tun.session.ReleaseReceivePacket(packet)
++				tun.rate.update(uint64(n))
++				count++
++				if count == len(bufs) {
++					return count, nil
++				}
++				packet, err = tun.session.ReceivePacket()
++				if err != nil {
++					// Errors other than an empty ring come back from the next call.
++					return count, nil
++				}
++			}
+ 		case windows.ERROR_NO_MORE_ITEMS:
+ 			if !shouldSpin || uint64(nanotime()-start) >= spinloopDuration {
+ 				windows.WaitForSingleObject(tun.readWait, windows.INFINITE)
 -- 
 2.56.1.windows.2
 
